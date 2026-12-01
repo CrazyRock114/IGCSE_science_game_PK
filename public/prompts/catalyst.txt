@@ -1,0 +1,22 @@
+CATALYST — Release Round 1.1, then start the Round 2 evidence pilot
+
+Repository: https://github.com/mkey1588-glitch/IGCSE_Science
+Production: https://igcse-science.vercel.app/
+Accepted PR #2 head: c77b54042f8d743ec3d042223d1e7d2b48bb0c64
+Current production baseline: 097449e9addb93d7f23becee06049f3949053a61
+
+Stage A — Release the independently accepted Round 1.1
+Keep PR #2 focused on the accepted diff. Confirm the head and its checks before merging with release authorization. On the public domain, identify the served build and reproduce the following with a fresh browser profile and captured legacy saves:
+1. Capture one correct conversion from a Round 1 save and a pre-Round 1 save. Replay each through direct loading and through an already-migrated save. Answer the same generated question again. The objective stays at practised (level 2), original XP and quest state survive reload, and a different question can reach mastery. A legacy placeholder can retain pre-existing credit without making a repeat look distinct.
+2. Hold temperature and lamp distance fixed in Pondweed. Record the Medium and High CO2 trials in both orders. The observed 42/61 pair gets the same explanation in either order. A confounded pair must fail.
+3. In Prism, answer first without performing the work. Submit an unqualified colour/angle combination. Neither may grant practical evidence. Perform the actual white-light dispersion and the qualifying red observation, then repeat. Each objective receives its proper credit once.
+4. Complete the first chapter using real Tab, arrows, Enter, Space, WASD, and E. Confirm Enter on a number box leaves feedback visible. At 390 × 844 verify the eyepiece does not overlap the panel and can be used with touch emulation.
+
+Stage B — One additional evidence-led inquiry
+After Stage A passes on production, choose one existing lab beyond the first chapter for a teacher-reviewable inquiry. Reuse a Lumen Lab NPC, the Constellation, and existing experiment code. Require two independently valid controlled observations, one explanation that cites those observations, and one distinct assessment item. Provide specific feedback for a missing, confounded or reused observation. Verify that reading, repeating a generated item or toggling tiers does not grant a hands-on or Supplement credit. Review the chosen lab's practical-objective mapping with a teacher or flag it for review.
+
+Scope and regressions
+Preserve the story, XP balances, version-2 save compatibility, and existing valid master's evidence. Keep deployment acceptance and Round 2 feature work in separate commits or PRs. Add real captured-save positive and negative fixtures and include an older tab or interrupted-save check for any newly scored evidence you introduce. If persistence can replace already confirmed work, hold scored use and document the exact failure. Keep broader migrations, map redesigns and content expansion out of this pass.
+
+Release gate
+Pass the full component, production build, link, and browser suites. Record exact commit and domain, one clean keyboard chapter, both Pondweed orders, genuine Prism credit, and all four old-save paths. Enter Round 2 development after Stage A passes on production. Recommend a scored Stage B classroom pilot only after its normal and negative evidence paths persist consistently and a teacher has reviewed the inquiry.

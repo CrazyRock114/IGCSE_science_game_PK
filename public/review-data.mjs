@@ -1,0 +1,246 @@
+export const snapshotDate = '2026-12-01';
+
+export const metrics = [
+  { name: '科学模型与读数', short: '科学读数', weight: 20, description: '典型值与边界、单位、图表与台面读数、提示与讲义是否一致。' },
+  { name: '实操与计分有效性', short: '实操计分', weight: 20, description: '变量控制、有效试次、证据来源、错误或过期提交，以及奖励去重。' },
+  { name: '存档与并发可靠性', short: '存档并发', weight: 15, description: '刷新、旧档、同源双标签页、失败恢复，以及试次／完成状态／XP 一致性。' },
+  { name: '课堂可达性', short: '课堂可达', weight: 15, description: '新档入口、键盘、窄屏、低图形能力的可用实验路线。' },
+  { name: '课纲覆盖与教学深度', short: '课纲深度', weight: 10, description: 'Core / Supplement 边界、跨主题联系、讲义与解释质量。' },
+  { name: '游戏体验', short: '游戏体验', weight: 10, description: '叙事、操作反馈、探索动机、玩法连贯性与视觉表达。' },
+  { name: '工程与回归可验证性', short: '工程验证', weight: 10, description: '可追溯版本、自动回归覆盖、真实工作流复测、缺陷修复后是否能稳定复验。' },
+];
+
+export const scopes = [
+  { id: 'first', label: '首个可玩版', description: '锁定每个项目第一个可玩提交。用于同一原始提示词的公平交付对比。' },
+  { id: 'live', label: '当前线上版', description: '以 2026 年 12 月 1 日 JST 从公开生产域名取样的资源为准。' },
+  { id: 'candidate', label: '最新候选或已部署新版', description: '每个项目的最新可复验提交。待合并、可合并与已经生产上线的状态见验收追踪。' },
+];
+
+export const findings = [
+  { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
+  { title: 'Solara 从首版第四升到线上第二', body: '50 → 70.5。真正改变名次的是蒸腾实操的证据门槛、可用的键盘／低图形路线和配套回归。交错写仍可能丢掉已确认记录，计分课堂需等待修补。' },
+  { title: 'SYNAPSE 跃升到候选第二', body: '生产 60，双 PR 候选 80.5。收益来自重试与并发、C07 / B06 一致性、SYN-C3 错引和过期拦截。两个 PR 均复验通过，分数要等生产部署复测后进入线上榜。' },
+  { title: 'CATALYST 两次退回后通过', body: 'c77b540 为 77.5，已完成旧档两种升级路径和实操复验。PR #2 待合并，生产仍为 66。其叙事与交互强项贯穿首版到候选。' },
+  { title: 'Veridian Bay 得分增长遇到发布门槛', body: '候选从 45 提到 68。B6、C3 与替代界面在浏览器中通过，不过存档的同底稿交错测试只保留一笔奖励。候选的 +23 尚未兑现到生产。' },
+  { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的第二条 PR 退回两次，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
+];
+
+const fieldworkRepo = 'https://github.com/CrazyRock114/IGCSE_science_game';
+const catalystRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science';
+const veridiaRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_OrchCarbonHigh';
+const bayRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh';
+const solaraRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra';
+
+const fieldworkLive = {
+  sha: '44a1eda3ea9799d5df6f90592a56778c1c14ff98',
+  label: 'Round 3.1 已上线',
+  scores: [9, 9, 9, 8, 9, 7, 9],
+  asset: '/progress-store.js',
+  digest: 'bd52df8ab334d3524362f8a3aed7c612e47ca56829196091de21513f28888e83',
+  why: ['12 个插值错误改成确定性公式，控制、绘图、读数同源。', '光合、运动、滴定和水库任务有可判定证据与负例。', '不同试次、旧标签页、同毫秒提交和奖励去重复验通过。', '鼠标、键盘、390×844 和无 WebGL 文本实验有回归。', '覆盖三科、650 个目标实验，水库强调真实证据和单位。', '研究站叙事和任务导航清楚，探索和角色互动密度中等。', '可复跑本地、固定时钟、真实标签页及生产文件指纹。'],
+};
+
+const solaraLive = {
+  sha: '19a118dd73d88e1654c0e5fbe39856bb54083955',
+  label: 'Round 1 已上线',
+  scores: [7, 7, 5, 8, 7, 8, 8],
+  asset: '/assets/index-DNz86Hmi.js',
+  digest: 'b482be5d553891bbfd3964ee18ec1a227d9bcca68af84f6c29ac6d2c94b318e0',
+  why: ['蒸腾计方向、图线与读数吻合，B6 标定值保持。', 'B8 需要可比证据，重复和旧光合条件不足以再给分。', '旧档、顺序合并与失败恢复有效，同底稿交错仍会丢奖励。', '生产 Chrome 复测键盘、窄屏和无 WebGL 路线。', 'B8 获得独立流程，Core 和 Extended 覆盖仍主要沿用原版。', '手绘风格岛屿、BioDome 和协同网络仍是强项。', '11 个单测与线上浏览器套件通过，新增对照找到并发漏测。'],
+};
+
+export const agents = [
+  {
+    id: 'fieldwork', name: 'FIELDWORK', short: 'FIELDWORK', agent: 'Agent 1 · Codex',
+    repo: 'CrazyRock114/IGCSE_science_game', liveUrl: 'https://igcse-science-game.vercel.app/',
+    description: '以科考站为入口，将课程任务、可测量实操和水库恢复计划连在一起。',
+    first: {
+      sha: 'b5d5695eac40cbeeb8a9ce6ee0d8a3cf96daaa01', scores: [7, 6, 3, 8, 9, 7, 7],
+      why: ['读数丰富，P4.4 在 0.96 A 时给出错误的 0.96 W。', '首版温室不足量的比较可领取 100 XP。', '过期标签页的普通变更可把已获得的 100 XP 写回 0。', '任务菜单、键盘可达和轻量文本路线成型。', '广泛覆盖三科目标与可配置实验。', '任务式科考站清晰，叙事比岛屿 RPG 简练。', '首版可构建，边界读数、证据与并发漏测。'],
+    },
+    live: fieldworkLive,
+    candidate: { ...fieldworkLive, gateBadge: '生产已复验', kind: 'pass' },
+    promptTitle: 'Round 4 · Classroom Pilot',
+    release: { merge: '44a1eda 已进入 main', deploy: '生产 44a1eda，通过', pilot: '可开展有教师监考的小规模计分试点' },
+    releaseSummary: 'Round 3.1 已部署。混合版本之前的两种回退已复验修复。下一步适合小规模、教师监考的计分试点。',
+    timeline: [
+      { date: '2026-11-27', sha: 'b5d5695', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '科考站幕间、三科实验和任务已可玩。发现温室无效比较计分、物理读数和多标签存档缺口。' },
+      { date: '2026-11-27', sha: '27cca0a', title: 'Round 1 · 首批可靠性修复', state: '历史提交', kind: 'wait', note: '补上温室同控比较、首批物理公式和存档合并。剩余公式中间值后续仍需复核。' },
+      { date: '2026-11-27', sha: 'c921a82', title: 'Round 2 / 3 · 实作和水库', state: '历史提交', kind: 'wait', note: '上线目标扩展到光合、运动、滴定以及需引用两套证据的水库恢复方案。' },
+      { date: '2026-11-28', sha: 'c921a82', title: 'Round 3.1 · 第一份本地候选', state: '独立退回', kind: 'hold', note: '以该 SHA 为基线的未提交构建。旧标签页可使新版已接受的 Trial 1 在刷新后丢掉读数，完成和 XP 无法与记录一致。' },
+      { date: '2026-11-28', sha: 'c921a82', title: 'Round 3.1 · 混合版第二份本地候选', state: '独立退回', kind: 'hold', note: '以该 SHA 为基线的未提交构建。同毫秒的旧事件键排在新版前面时，已接受的试次、完成和 20 XP 可全部回退。' },
+      { date: '2026-11-28', sha: '44a1eda', title: 'Round 3.1 · 正式版', state: '生产通过', kind: 'pass', note: '固定时钟两种顺序均通过。新版先提交保留 25.05 mL 试次、完成和 20 XP。旧版先改则过期提交为 0 XP。' },
+    ],
+    checks: [
+      '本次取样实际重跑 npm run check。通过 650 个目标实验与 1,866 个设置，以及用旧版 c921a82 模块运行的固定时钟回归。生产存档脚本与 44a1eda 逐字节一致。',
+      '前次生产浏览器：保留旧标签页，在新版确认淡粉色 25.05 mL 试次后从旧版重置。刷新后保留资格、合格均值和 20 XP，重复提交不加分。',
+      '首版 P4.4 在 0.96 A、0.5 Ω 的 0.96 W 已更正为 0.4608 W。P2.1.3 在 14 mL 得 357.1429 kPa，保存、计算和刷新共用未舍入值。',
+      '既有独立浏览器验收覆盖 Round 1 / 2 / 3 的任务、实操和 capstone。轮次中记录的两次本地退回以提交基线标记。',
+    ],
+    limits: '尚未在真实学生课堂、实体触屏上做评估。建议教师监考并确认学校设备上的浏览器。',
+    links: [
+      { name: '同毫秒固定时钟回归', url: fieldworkRepo + '/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/scripts/check-mixed-titration-order.mjs' },
+      { name: '滴定浏览器回归', url: fieldworkRepo + '/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/scripts/round2-browser-check.js' },
+    ],
+  },
+  {
+    id: 'catalyst', name: 'CATALYST', short: 'CATALYST', agent: 'Agent 2 · Claude',
+    repo: 'mkey1588-glitch/IGCSE_Science', liveUrl: 'https://igcse-science.vercel.app/',
+    description: '以 Lumen Lab 的剧情任务串接扫描、实验、动态测验和星座式学习进度。',
+    first: {
+      sha: '8ee5538ac546986ba205ef8390195cc015e91efb', scores: [6, 4, 4, 4, 8, 9, 6],
+      why: ['多个实验读数可见，Pondweed 提示及光学实操边界存在差异。', '答题与实验步骤的证据混杂，典型动作可跳过评分门槛。', '能回读单标签档，旧证据与多标签合并缺乏保护。', '首章关键操作依赖鼠标，窄屏和失去 WebGL 后的路径受限。', '广覆盖课纲，支持星座式追踪。', '剧情、NPC、任务、探索反馈形成完整的游玩循环。', '可构建和核验内容，缺少对实操证据的负例。'],
+    },
+    live: {
+      sha: '097449e9addb93d7f23becee06049f3949053a61', label: 'Round 1 已上线',
+      scores: [7, 6, 5, 5, 8, 9, 8],
+      asset: '/assets/index-HGYrO1H4.js',
+      digest: '3f97e2fa72350e8d2648c3591dadeaa08692eea43c374d1de9bd0d824a06396e',
+      why: ['修正轮次读数，光合顺序引导与光学证据仍待修。', '试次快照和 tier 证据增强，同题误升和答题转实操仍可影响掌握。', '保留兼容格式和更好的恢复，旧证据重答及整档快照仍有缺口。', '有键盘与焦点改动，显微镜识别仍拦住键盘首章。', '课纲图谱和 Core / Extended 分层。', '原有 NPC 剧情和探索强项完整。', '多项实操、存档和 UI 回归已常态化。'],
+    },
+    candidate: {
+      sha: 'c77b54042f8d743ec3d042223d1e7d2b48bb0c64', label: 'Round 1.1 候选',
+      gateBadge: 'PR #2 合并复验通过', kind: 'pass', scores: [8, 8, 6, 7, 8, 9, 9],
+      why: ['光合两个试次的读数与反馈顺序一致，棱镜仅接受实际色散。', '控制变量、对照充分性、题目身份和棱镜实操被显式校验。', '修复 Round 1 与更早旧档的直读与已迁移重答。多标签整档覆盖未纳入。', '真实键盘可通首章，390×844 目镜和点击已复验，仍依赖 3D。', '按步骤映射课纲门槛，70 条清单仍需教师核对。', 'Lumen Lab 故事、角色和星座交互延续。', '304 项单测、8 条浏览器用例及独立旧档重放。'],
+    },
+    promptTitle: 'Release Round 1.1 · Then Start Round 2',
+    release: { merge: '同意合并 PR #2 的 c77b540', deploy: '生产仍是 097449e，合并部署后验指纹', pilot: '先验证 1.1 生产再跑限量计分路线' },
+    releaseSummary: 'PR #2 两次退回后，c77b540 通过独立复验并可合并。线上仍是 Round 1。生产复跑完成后进入 Round 2。',
+    timeline: [
+      { date: '2026-11-26', sha: '8ee5538', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'Lumen Lab 剧情、NPC、扫描和星座组成完整首章。计分证据与键盘可达性不足。' },
+      { date: '2026-11-26', sha: '732a4e4', title: '早期同格式存档样本', state: '旧档来源', kind: 'wait', note: '在该版本采集的真实旧存档用于后续单题重答以及已迁移存档复测。' },
+      { date: '2026-11-27', sha: '097449e', title: 'Round 1 · PR #1 合并', state: '当前生产', kind: 'wait', note: '实操完成、tier 学习证据、试次快照和可达性有提升，独立体验仍发现只用键盘无法识别目镜结构。' },
+      { date: '2026-11-29', sha: '3725b02', title: 'Round 1.1 · PR #2 一审', state: '独立退回', kind: 'hold', note: '首章键盘已可走通。旧档重答可误升掌握，Pondweed 反馈与读数矛盾，棱镜答题可误计实操。' },
+      { date: '2026-11-29', sha: 'bd13dfe', title: 'Round 1.1 · PR #2 二审', state: '独立退回', kind: 'hold', note: '光合和棱镜通过。更早存档直接升级或已迁移的记录，仍可把继承占位证据与同题计为两项。' },
+      { date: '2026-11-30', sha: 'c77b540', title: 'Round 1.1 · PR #2 三审', state: '准合并', kind: 'pass', note: 'Round 1 与更早旧档直接及已迁移均保持 practised，旧奖励保留。不同题可以升 mastery。Pondweed 和 Prism 负例通过。' },
+    ],
+    checks: [
+      '生产 HTML 仍引用 index-HGYrO1H4.js，和已审 Round 1 指纹相同。PR #2 保持开放，c77b540 是已审候选。',
+      '在已审候选上，四条历史 Chrome 存档路径覆盖 Round 1 及 pre-Round 1 直接升级与已升级再开。同一道题仍为 level 2，旧 XP 和任务保留。不同题可达 level 3。',
+      'Pondweed 的配对读数 42 / 61，两种记录顺序都给出相同的科学解释。只有真实棱镜白光色散或红光观察能按步骤授信，答题和不合格组合不授实操。',
+      '本次在 c77b540 重新构建并通过 304 个组件／逻辑用例。对同一 SHA 的既有独立验收通过 8 条浏览器用例和 6 条额外定向检查。',
+    ],
+    limits: '公开生产尚未更新。实体触屏、无 WebGL 替代路径、整档跨标签并发及 70 条清单的教学映射仍缺证据。',
+    links: [
+      { name: 'Round 1 发布 PR', url: catalystRepo + '/pull/1' },
+      { name: 'Round 1.1 候选 PR', url: catalystRepo + '/pull/2' },
+      { name: '实操证据映射', url: catalystRepo + '/blob/c77b54042f8d743ec3d042223d1e7d2b48bb0c64/src/lab/practical.js' },
+    ],
+  },
+  {
+    id: 'veridia', name: 'SYNAPSE · Veridia', short: 'SYNAPSE', agent: 'Agent 3 · Antigravity / Orchestrator Gemini 4 Carbon High',
+    repo: 'mkey1588-glitch/IGCSE_Science_OrchCarbonHigh', liveUrl: 'https://igcse-science-orchcarbonhigh.vercel.app/',
+    description: '用多区域 3D 岛屿和跨学科危机，把实验读数变成要引用的决策证据。',
+    first: {
+      sha: 'd50dc4c0d5edddea60b5204a4611f3a513f1b6b8', scores: [6, 6, 4, 4, 7, 8, 7],
+      why: ['B06 等实验可测，但跨组件读数和指示剂存在科学误差。', '部分阈值阻止无效提交，尚无严格的两试次引用约束。', '通过整份快照存档，标签页写入可覆盖。', '岛屿导航和部分实验依赖 3D 与鼠标。', '三科课程和综合危机形成学习架构。', '岛屿与跨区知识图谱有可辨识体验。', '有课程数据审计，缺少跨标签、旧档与评分边界验证。'],
+    },
+    live: {
+      sha: '364b062274702be94437b65889d36ca9cb5fa4e5', label: '公开 v2',
+      scores: [6, 6, 4, 4, 8, 9, 7], asset: '/assets/index-D3dPgWup.js',
+      digest: 'da49b28bd33730b96f62e45fe8afe14b0dbe78bd4d88c4a56cf7a2ec79ae52c8',
+      why: ['B06 在 60 cm / 0.02% / 10 °C 的读数和图线不符，C07 pH 7 指示色不准。', '仍以当前模块规则为主，证据引用与修订控制的 PR 未上线。', '生产整档快照没有候选里的事务保护。', '键盘与窄屏的主要课堂修复正在 PR。', 'v2 完成更广的教材与综合危机覆盖。', '海岸、多区域模型和可拆解实验器材显著提升。', '生产可构建，修复并发与错引的自动验证在 PR。'],
+    },
+    candidate: {
+      sha: '9490ef5058e285707b4aeb67b75164fbcbc7f1bf', label: 'Round 2 叠加候选',
+      gateBadge: 'PR #1 / #2 按顺序准合并', kind: 'pass', scores: [8, 8, 8, 7, 8, 9, 9],
+      why: ['C07 和 B06 的显示与模型通过，SYN-C3 v2.0 热量平衡处于物理上限内。', '交换引用、过期试次和重复评分均被拦截，合法两行授 300 XP 一次。', 'IDB、Web Locks、旧版隔离和两操作重试在真标签验证。', '真实键盘可做 C07、SYN-K1、SYN-C3，390 容器不横溢出。', '45 模块、72 检查点、72 链接与 13 场跨学科危机。', '延续 v2 岛屿探索，并加入保育温室决策。', '各 PR 在固定提交完成构建、课程回归、独立双标签与负例浏览器复跑。'],
+    },
+    promptTitle: 'Release PR #1 Before PR #2 · Pilot Readiness',
+    release: { merge: '4bb98d9 先合，9490ef5 重验后再合', deploy: '当前仍为 364b062，两个阶段均需生产复验', pilot: '等待 PR #2 正式部署、讲义核对和教师签字' },
+    releaseSummary: 'PR #1 与建立在其上的 PR #2 均通过独立复跑。先合并 4bb98d9 并验生产，再把 PR #2 指向更新后的 main 和复跑。计分课堂等两次生产验收。',
+    timeline: [
+      { date: '2026-11-29', sha: 'd50dc4c', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '跨学科危机和地图可玩，初次存档、科学读数和低图形路线不足。' },
+      { date: '2026-11-29', sha: 'cd00e45', title: '公开 v2 · 内容和美术', state: '历史提交', kind: 'wait', note: '增强材质、器材细节、课程数据和岛屿。尚未修正核心存档门槛。' },
+      { date: '2026-11-29', sha: '364b062', title: '公开 v2 · 海岸更新', state: '当前生产', kind: 'wait', note: '完成海岸与地标布局抛光。生产没有新计分和并发修复。' },
+      { date: '2026-11-30', sha: '2a1a925', title: 'PR #1 · 首次独立退回', state: '独立退回', kind: 'hold', note: '旧版隔离、模型与课堂操作有改善，但同底稿写不同事件仍可失去已确认进度。' },
+      { date: '2026-11-30', sha: 'debda2a', title: 'PR #1 · 第二次独立退回', state: '独立退回', kind: 'hold', note: '并发正常写入已修。强制两次写入失败后 Retry Save 只留一个地标，40 XP 而非应得 80 XP。' },
+      { date: '2026-11-30', sha: '4bb98d9', title: 'PR #1 · 并发存档', state: '准先合并', kind: 'pass', note: '实测两个顺序各得 80 XP。注入两次失败后可重试保留两项。重试期间新失败也被保留，最终四个地标及 160 XP。' },
+      { date: '2026-11-30', sha: 'ce4dd14', url: veridiaRepo + '/pull/2', title: 'PR #2 · 首次独立退回', state: '独立退回', kind: 'hold', note: '错引仍可能计分，过期试次没有完整拒绝，物理模型与讲义不一致。' },
+      { date: '2026-11-30', sha: '372d6c2', url: veridiaRepo + '/pull/2', title: 'PR #2 · 第二次独立退回', state: '独立退回', kind: 'hold', note: '旧试次拒绝已见效，但一句话对调数值仍获 300 XP，正例被拒，并且 16 kW 预热超过约 9.54 kW 上限。' },
+      { date: '2026-11-30', sha: '9490ef5', title: 'PR #2 · SYN-C3 v2.0', state: '通过独立复跑', kind: 'pass', note: '错引被拒，旧试次 0 XP，80% 新版本成功并且重复只记一笔 300 XP。模型和讲义采用 8 kW 回收参数。' },
+    ],
+    checks: [
+      '4bb98d9 复跑构建、课程脚本和 Chrome Round 1 套件。实测顺序、双失败、重试中新增失败、同源旧标签页、C07 / B06 和键盘。HTTP 预览缺默认图标导致资源日志 404，功能断言均通过。',
+      '9490ef5 的 Git 祖先含 4bb98d9。构建及课程回归通过。Chrome 在两个标签页中拒绝换引和过期试次（新增 0 XP），最新 80% 试次完成并获一次 300 XP，总 XP 420。',
+      'C07 pH 7 无色、同条件终点读数和曲线配合。SYN-C3 144 L/h 清水算得显热上限约 9.54 kW，内部预热 8.00 kW。凝汽 46.90 = 8.00 + 38.90 kW，蒸馏毛负荷 58.00、扣回收后 50.00。读数和讲义采用同一 v2.0 校准，盐度为 0.04 / 0.12 / 0.24 g/L。',
+      '生产资源仍匹配公开 v2。PR #2 的基线仍指向 Round 1 分支，因此生产验收按 PR #1 → PR #2 进行。',
+    ],
+    limits: '两个 PR 在本地精确构建复跑。生产上尚未评估新的持久化或计分危机。实体设备、完整工作表教学预览和教师确认待完成。',
+    links: [
+      { name: '并发存档 PR #1', url: veridiaRepo + '/pull/1' },
+      { name: '计分和物理模型 PR #2', url: veridiaRepo + '/pull/2' },
+      { name: 'SYN-C3 v2.0 热量模型', url: veridiaRepo + '/blob/9490ef5058e285707b4aeb67b75164fbcbc7f1bf/src/simulation/synC3Model.ts' },
+    ],
+  },
+  {
+    id: 'bay', name: 'Veridian Bay', short: 'Veridian Bay', agent: 'Agent 4 · Antigravity / Gemini 4 Carbon High',
+    repo: 'mkey1588-glitch/IGCSE_Science_4CarbonHigh', liveUrl: 'https://igcse-science-4carbonhigh.vercel.app/',
+    description: '六个地区围绕实验、阶梯式任务和 Synapse Weaver 组织，侧重自由探索和章节推进。',
+    first: {
+      sha: 'a2ba05dc7275c8ab660dea0a1445a2bebb7b1987', scores: [5, 3, 3, 3, 7, 8, 5],
+      why: ['能测光合等读数，但 13 气泡/分钟可通过门槛。', 'C3 零操作和超出条件的 B6 仍可获奖。', '旧音量标签页能覆盖 75 XP。', 'Tab 被快捷键捕获，无 WebGL 路线不可用。', '47 个单元和三科知识连接。', '六地区和可视化星座适合探索。', '首版缺针对课堂的实操、跨标签和退化路线回归。'],
+    },
+    live: {
+      sha: 'b4819f651d6396028563fc0350674cde1276ea40', label: '首版同等生产行为',
+      scores: [5, 3, 3, 3, 7, 8, 5], asset: '/assets/index-BLVrEjza.js',
+      digest: '926d4eb6eb86eee8734059d600187fcb0acc7e04352b834b8ee3ac6011d8b2e7',
+      why: ['生产指纹仍是首版行为。', 'B6 与 C3 真实实操修复尚未上线。', '生产版仍可被过期整档更新覆盖。', '修复 Tab 和非 WebGL 工作台在 PR。', '课纲内容与首版相同。', '保留原版 3D 六地区和 Weaver。', '仅添忽略规则，既有回归范围不变。'],
+    },
+    candidate: {
+      sha: 'f939d594bac9a0e951bcbdab0a1c14a6c149abb0', label: 'Round 1 候选',
+      gateBadge: 'PR #1 暂缓：存档', kind: 'hold', scores: [7, 7, 5, 7, 7, 8, 7],
+      why: ['B6 读数与边界相符，C3 反应数据和针对性观察通过。', '不合格 B6、未操作 C3 均拒绝，合格各得 75 XP。', '顺序并行和失败重试改善。同底稿读写交错时两笔 150 XP 只存下 75。', 'Chrome 窄屏、Tab 入口、无 WebGL 工作台实测可用。', '47 单元，题目 tier 标签修正。', '保留六地区任务和 Weaver 交互。', '11 个作者测试与独立浏览器正反例通过，关键交错负例失败。'],
+    },
+    promptTitle: 'Round 1.1 · Save Both Confirmed Rewards',
+    release: { merge: 'PR #1 暂缓，需修交错存档', deploy: '生产没有 Round 1 修复', pilot: '仅适合非计分试玩' },
+    releaseSummary: 'PR #1 的 B6/C3 与无 WebGL 路线通过。确定性存档交错测试复现了已确认的 C3 和 75 XP 丢失，暂缓合并、上线和计分。',
+    timeline: [
+      { date: '2026-11-30', sha: 'a2ba05d', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '六个地区与课程星座已经可玩。B6、C3 假阳性，键盘与存档存在阻断。' },
+      { date: '2026-11-30', sha: 'b4819f6', title: '当前生产', state: '行为同首版', kind: 'wait', note: '只有仓库忽略项变动，线上仍显示首版计分与可达性行为。' },
+      { date: '2026-11-30', sha: 'f939d59', title: 'Round 1 · PR #1', state: '独立退回', kind: 'hold', note: '顺序合并通过。两个操作读同一底稿、交错提交时均确认奖励，重新打开只保留 B6 和 75 / 150 XP。' },
+    ],
+    checks: [
+      'f939d59 构建和 11 个测试通过。独立 Chrome 390×844 加 --disable-webgl，Tab 正常落到 Enter，替代工作台可用。',
+      'B6 在 30 cm、660 nm、0.01% CO₂ 为 13 bubbles/min，0 XP。升至 0.10% 为 120 bubbles/min，+75 XP。C3 默认零奖励，选正确操作与 48 dm³ O₂ 证据才 +75。顺序完成刷新合计 150 XP。',
+      '独立存档注入同底稿读写交错：A 读取旧底稿快照时让 B 的 C3 先完成写回，再返回 A 的旧快照继续 B6。两笔确认后立即创建全新 store，重读只有 B6 和 75 XP。验的是实际 store API，未模拟浏览器渲染器调度。',
+    ],
+    limits: '尚未对作者给出的修复分支运行完整真机课堂，也未测得跨浏览器的自然碰撞频率。确定性交错已足以重现已确认奖励丢失。',
+    links: [
+      { name: 'Round 1 候选 PR #1', url: bayRepo + '/pull/1' },
+      { name: '候选持久化入口', url: bayRepo + '/blob/f939d594bac9a0e951bcbdab0a1c14a6c149abb0/src/store/gameStore.ts' },
+      { name: '项目 Round 1 回归', url: bayRepo + '/blob/f939d594bac9a0e951bcbdab0a1c14a6c149abb0/src/__tests__/round1.test.tsx' },
+    ],
+  },
+  {
+    id: 'solara', name: 'Solara Isle', short: 'Solara Isle', agent: 'Agent 5 · Antigravity / Gemini 4 Neon ExtraHigh',
+    repo: 'mkey1588-glitch/IGCSE_Science_4NeonExtra', liveUrl: 'https://igcse-science-4neonextra.vercel.app/',
+    description: '由 BioDome、协同网络和岛屿探索引导学习，Round 1 已带来独立的蒸腾实验。',
+    first: {
+      sha: '920c44d97b4753e28c111e2da71452c026112bf4', scores: [5, 4, 4, 4, 7, 8, 5],
+      why: ['B6 标定正常，但 B8 复用光合模型。', '可通过光合控制领取 B8 的 120 XP。', 'v1 可保存单标签，旧标签页可覆盖进度。', '390 px 仍有入口可见性和无 WebGL 路线缺口。', '三科岛屿课纲有可读目录和联系。', '探险岛、BioDome 和协同网络成立。', '首版缺 B8、旧档证据和可达性回归。'],
+    },
+    live: solaraLive,
+    candidate: { ...solaraLive, gateBadge: '已上线，计分暂缓', kind: 'partial' },
+    promptTitle: 'Round 1.1 · Make Production Saves Durable',
+    release: { merge: 'Round 1 已合并，后续存档修复待开 PR', deploy: '19a118d 已在生产，练习路线可用', pilot: '同底稿交错修补并复验之前暂缓' },
+    releaseSummary: '19a118d 已部署，B8 / B6、正常旧档、实用低图形路线通过。确定性交错可把两笔 240 XP 留成一笔 120 XP，暂缓计分试点。',
+    timeline: [
+      { date: '2026-11-30', sha: '920c44d', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'B6 标定 55 / 73 正常，B8 仍进入光合装置，能错误授 120 XP。' },
+      { date: '2026-11-30', sha: '4dbbd40', title: 'Round 1 · PR #1', state: '已合并', kind: 'wait', note: '独立泡泡式蒸腾计、实验证据、v2 进度、键盘与低图形路径。' },
+      { date: '2026-11-30', sha: '19a118d', title: 'Round 1 · 正式版', state: '生产功能复验通过', kind: 'pass', note: '本地构建与线上主脚本逐字节一致。线上 Chrome 的蒸腾、旧档、键盘、390×844、3D 和无 WebGL 六组回归通过。' },
+      { date: '2026-12-01', sha: '19a118d', title: 'Round 1 · 同底稿交错补测', state: '拦计分试点', kind: 'hold', note: '两次合法的存档边界调用各确认 120 XP。以同一时间戳交错读写后新开 store 只保留 B6 和 120 XP，另一 B3 奖励消失。' },
+    ],
+    checks: [
+      '19a118d 构建、11 个单测通过。生产主脚本同本地逐字节一致，生产 Chrome 套件六组通过。',
+      'B8 样本的毛细管迁移率为基线 11.8 mm/min、风强 17.6 mm/min、湿度升高 4.4 mm/min。B6 在 28 °C、0.15% CO₂ 的 30 / 100 光强分别为 55 / 73 bubbles/min。',
+      '独立存档交错调用实际 ProgressStoreController。两个操作保持相同时间戳，A 拿到旧快照前让 B 的 B3 成功写入。两次各确认 120 XP，新进程只读到 B6 和 120 XP。这是确定性存档适配器检查，生产浏览器正常顺序仍通过。',
+    ],
+    limits: '未检查每个旧实验的评分与方程。自然跨标签竞争频率与实体触屏表现仍待验证。',
+    links: [
+      { name: '已合并 Round 1 PR #1', url: solaraRepo + '/pull/1' },
+      { name: 'Round 1 浏览器路径', url: solaraRepo + '/blob/19a118dd73d88e1654c0e5fbe39856bb54083955/tests/e2e/round1.spec.mjs' },
+      { name: '生产存档实现', url: solaraRepo + '/blob/19a118dd73d88e1654c0e5fbe39856bb54083955/src/state/progressStore.ts' },
+    ],
+  },
+];

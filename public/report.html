@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b22">
+  <meta name="description" content="IGCSE Science Lab 五版本横评报告：复验范围、七维分数、验收追踪和版本证据。">
+  <title>横评报告 · IGCSE Science Lab</title>
+  <link rel="icon" href="/assets/mark.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body data-page="report">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="IGCSE Science Lab 首页"><span class="brand-mark" aria-hidden="true"></span><span>IGCSE<span class="brand-light"> / Science Lab</span></span></a>
+      <nav aria-label="主导航"><a href="/#projects">作品</a><a href="/#scores">评分</a><a href="/#evolution">演进</a><a href="/#prompts">提示词</a></nav>
+      <a class="nav-report" href="/report.html" aria-current="page">完整报告</a>
+    </div>
+  </header>
+  <main id="main" class="report">
+    <section class="report-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> 2026 年 12 月 1 日 · JST</p>
+        <h1>五个科学游戏横评报告</h1>
+        <p>从首个可玩提交到线上版与最新候选，比较可观测的学习质量、发布可靠性和迭代成效。</p>
+      </div>
+    </section>
+    <div class="wrap report-layout">
+      <aside class="report-sidebar">
+        <nav aria-label="报告目录">
+          <a href="#findings">结论</a>
+          <a href="#method">评分方法</a>
+          <a href="#rankings">三组排名</a>
+          <a href="#release">验收追踪</a>
+          <a href="#evidence">逐项目证据</a>
+          <a href="#tracking">后续跟踪</a>
+        </nav>
+        <button class="button outline" id="print-report" type="button">打印报告 / PDF</button>
+        <button class="button outline" id="export-scores" type="button">下载评分 CSV</button>
+        <button class="button outline" id="export-gates" type="button">下载验收 CSV</button>
+      </aside>
+      <div class="report-content">
+        <section id="findings">
+          <h2>横评结论</h2>
+          <div id="report-findings" class="finding-grid"></div>
+        </section>
+        <section id="method">
+          <h2>评分方法</h2>
+          <p>每项 0–10 分，总分 = Σ（维度分 × 权重 ÷ 10），满分 100。得分是按已观察样本作出的专业判断。排名并列时共享名次。</p>
+          <div id="rubric"></div>
+          <p>首版锁定第一个可玩提交，保留此前对同一 SHA 的复测证据。线上榜以生产入口的静态资源指纹为准。候选榜选择每个项目最新的可辨识迭代，路线检查和纯逻辑回归的覆盖范围在项目证据中列出。</p>
+          <p>0–3 表示基础路径缺失或存在严重错误，4–5 表示典型场景仍不可靠，6–7 表示已形成可用流程并有明确缺口，8–9 表示关键样本在正反例与主要边界上经受复验，10 需要更广泛的浏览器、设备与内容证据。一次发布阻断可独立于综合分改变放行结论。</p>
+          <p>实地课堂、实体触屏与全课纲逐题审计超出这次样本覆盖。历史没有完整七维复测的候选保留验收结果和提交，显示的分数快照均可在报告里找到对应证据。</p>
+        </section>
+        <section id="rankings">
+          <h2>三组排名</h2>
+          <p>关注同一列的相对排名，及同一项目在各列的可交付收益。候选分数包含待解决的阻断。</p>
+          <div id="report-rankings"></div>
+          <h3>从首版到线上，各维度变化</h3>
+          <div id="report-deltas"></div>
+          <h3>从线上到最新候选，各维度变化</h3>
+          <div id="report-candidate-deltas"></div>
+        </section>
+        <section id="release">
+          <h2>验收追踪</h2>
+          <p>返工按已经独立看到阻断的提交分别计数。SYNAPSE 的两条 PR 各自有一道放行门槛。未审版本与由作者自报的状态保留在演进记录中。</p>
+          <div id="gate-board"></div>
+          <div id="gate-entries"></div>
+        </section>
+        <section id="evidence">
+          <h2>逐项目证据</h2>
+          <div id="evidence-list"></div>
+        </section>
+        <section id="tracking">
+          <h2>后续跟踪</h2>
+          <p>下一次取样保留日期、生产指纹、候选 SHA、七项得分和验收裁决。每条阻断保留原始复现、修复提交、复验环境以及首次通过的版本。最新候选通过后，从生产站复跑同一条放行链路，再更新线上分。</p>
+          <p>每个项目的最新任务包含复现、改动边界、回归和放行标准。汇总表与验收表都可导出 CSV，供后续按提交追踪。</p>
+          <a class="button primary" href="/#prompts">查看五份英文提示词</a>
+        </section>
+        <noscript><p class="noscript">启用 JavaScript 可读取分数表、验收记录和逐项目证据。</p></noscript>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>IGCSE<span class="brand-light"> / Science Lab</span></span></a><a href="https://github.com/CrazyRock114/IGCSE_science_game_PK">展示站源码</a><p>独立版本评审 · 2026 年 12 月 1 日</p></div></footer>
+</body>
+</html>

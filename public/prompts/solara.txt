@@ -1,0 +1,25 @@
+Solara Isle Round 1.1 — Make the deployed progress ledger durable
+
+Start from the deployed Round 1 merge 19a118dd73d88e1654c0e5fbe39856bb54083955.
+Repository: https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra
+Production: https://igcse-science-4neonextra.vercel.app/
+
+Release blocker
+Production passed the B8 potometer, B6 calibration, normal save, keyboard, mobile and no-WebGL paths. A deterministic test at the actual ProgressStoreController boundary still retained only 120 of 240 XP after two successful concurrent operations. Hold scored classroom use until the acknowledged records are durable.
+
+Reproduce
+1. Construct two controllers on a new shared storage fixture, both reading the same initial v2 state. Start a B6 lab completion in A and capture its old disk read.
+2. Before returning that saved read, commit a distinct B3 completion in B, using the same timestamp and shared storage. Both commits report success and 120 XP. Return A's old value, finish A and open a third controller directly from disk. The production code retains only B6 and 120 XP.
+3. Reverse the order and test a verified B8 result plus another lab. In the real UI use separate same-origin tabs and a controlled transaction interleave. Verify immediate confirmation, cold reload, and the evidence record as well as the total.
+
+Scope
+Protect distinct events and their evidence through overlaps, failures and replay. Make reward acknowledgment match durable state. Keep v1-to-v2 compatibility, prior XP, and the label for legacy B8 credit. Genuine B8 verification of a legacy profile must add the appropriate evidence while awarding the practical at most once. Keep BioDome, the existing potometer and chart, the island, Nexus and 2D route. Use the smallest durable fix and include a clear retry state for unavailable storage.
+
+Regressions
+- Force both interleaving orders and tie timestamps. Verify full records and 240 XP across fresh tabs with no further write. Concurrent duplicate completion gives 120 XP once. Include a concurrent sound change and browser storage failures with multiple pending operations and repeated retry.
+- Verify separation of preference changes from scoring, compatibility with a valid v1 profile that remains open, and a cold reload without a repair action. Old B8 photosynthesis-derived credit remains historical and unverified.
+- On the ordinary route prove increasing airflow raises B8 uptake, increasing humidity lowers it, and chart and readout agree. Reject duplicate or confounded readings. Verify B6 55/73 bubbles/min at 28 °C and 0.15% CO2 for light settings 30/100.
+- Run npm test, npm run build, and the existing Chrome suite. Add the new overlap test before the implementation and retain keyboard focus restoration, 390 × 844 navigation, no-WebGL B6/B8 and 3D Nexus/C7 smoke paths.
+
+Release gate
+Open a focused PR and attach baseline failure, fixed results, and the exact commit. Merge and deploy with release authorization after independent verification. Fingerprint production, repeat the browser and durability gates from the public build, and confirm a graded pilot only after the expected evidence and XP survive the forced overlap, retry and fresh reload.
