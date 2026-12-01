@@ -1,0 +1,29 @@
+{
+  "project": "solara",
+  "author": "CrazyRock114",
+  "task": {
+    "version": 2,
+    "round": "Round 1.2 · Durable Profile Reset",
+    "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+    "base_sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+    "base_ref": "refs/heads/main",
+    "target": {
+      "mode": "new_pr",
+      "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+      "pr": null
+    },
+    "requires": [],
+    "risk": "high",
+    "risk_reason": "Fix cross-tab resurrection of old quest credit after a confirmed reset",
+    "review_snapshot": "2026-12-02.3",
+    "review_scope": "live",
+    "release_gate": {
+      "merge": "PR #2 已合并，重置修复待下一份候选",
+      "deploy": "d6d959c 已在生产，常规交错修复通过",
+      "pilot": "重置后复活旧任务与 XP，计分暂缓"
+    },
+    "prompt_url": "/prompts/releases/solara/v0002.txt",
+    "sha256": "e10502533d10067a43aba2bde0f2caba1f54f768f2540f822288094795d7524d"
+  },
+  "body": "Project: solara\nRepository: mkey1588-glitch/IGCSE_Science_4NeonExtra\nVersion: v0002\nBase SHA: d6d959cbaf55e7405c2ec08cc14701f9d3b6816a\n\n# Solara Isle Round 1.2 — Keep an intentional reset durable across tabs\n\nStart a small new PR from the pinned production main commit. Keep the improved event ledger, B8 potometer and fair-test evidence, keyboard routes, and the no-WebGL workbench. Focus on the profile reset boundary.\n\n## Reproduce before editing\n\n1. Use a disposable Chrome profile on one origin. Complete B3 at zero external salt. Complete B6 at 28 °C, 0.15% dissolved CO2 and 100% LED. For B8, record the baseline at 0.5 m/s and the second reading at 3 m/s, holding other variables fixed. The three lab records and the completed first quest q1 give 810 XP.\n2. Open tab B to that same profile. In tab A choose Reset progress and confirm. Check that A shows 0 XP and no lab or quest records remain on disk.\n3. Keep B open and use only its sound toggle. Open a cold third tab. At this SHA it shows q1 and 450 XP, while B3, B6 and B8 stay deleted. Record the XP and event IDs before reset, after reset, and after the stale preference write.\n\n## Scope and compatibility\n\nTreat a successful explicit reset as a durable boundary for progress and evidence. Stale in-memory snapshots, preference changes and old pending writes must be unable to restore older rewards or remove valid work earned after reset. Allow legitimate post-reset labs to earn credit once. Keep legitimate legacy imports and historical B8 credit readable before any intentional reset, with existing XP deduplication. Retain the successful distinct-event interleavings and honest pending status on storage failure. Review the reset result after a failed operation and after recovery. Limit changes to reset, replay, synchronization and their tests.\n\n## Required regression and release gates\n\n- Replay the exact browser path with two existing tabs and a cold third tab. Expect 0 XP, no q1 and no older B8 evidence after the stale sound toggle. After reload and a further preference change the cleared profile stays clear.\n- Cover a pre-reset pending operation retried late, both orderings around a legitimate post-reset lab, another same-reward attempt, and conversion of a legacy save with and without a confirmed reset. The valid new lab earns its expected XP once while the old records stay cleared. Check lab state, evidence, quest state and XP together.\n- Keep B3/B6 and B8/B6 forced overlap at 240 XP after cold load, failure/retry without inflated durable XP, the open-v1 compatibility path and B8 evidence gates. Run `npm test`, `npm run build`, `npm run test:e2e` and `git diff --check`. State where the browser result is measured and which cases are controlled storage fixtures.\n- Merge review requires valid post-reset credit and a durable cleared profile on the exact candidate. After deployment, fingerprint production assets and rerun the stale-sound path under a disposable profile. A scored classroom pilot can proceed only after production passes the reset and existing evidence gates and the teacher checks the classroom devices.\n"
+}
