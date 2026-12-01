@@ -18,10 +18,10 @@ export const scopes = [
 
 export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
-  { title: 'Solara 首版到已复验线上版增加 20.5 分', body: '50 → 70.5。关键提升是蒸腾实操证据门槛、键盘与低图形路线和配套回归。上次复验发现交错写会丢掉已确认记录，计分课堂需等待后续版本复验。' },
+  { title: 'Solara 修复交错写，重置仍拦计分', body: '线上 70.5 → 72，两项实操交错后均冷读 240 XP。成功重置后，旧标签页切换音效可恢复 450 XP 的任务奖励，计分试点暂缓。' },
   { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交复验。计分课堂等待教师确认。' },
   { title: 'CATALYST 两次退回后通过', body: 'c77b540 为 77.5，已完成旧档两种升级路径和实操复验。PR #2 待合并，生产仍为 66。其叙事与交互强项贯穿首版到候选。' },
-  { title: 'Veridian Bay 得分增长遇到发布门槛', body: '候选从 45 提到 68。B6、C3 与替代界面在浏览器中通过，不过存档的同底稿交错测试只保留一笔奖励。候选的 +23 尚未兑现到生产。' },
+  { title: 'Veridian Bay 修复不同奖励互相覆盖', body: '候选 68 → 69.5。两种交错顺序冷读均保留 B6、C3 共 150 XP。旧标签页仍可覆盖重置后确认的 B6，PR #1 暂缓合并。' },
   { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的第二条 PR 退回两次，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
 ];
 
@@ -50,12 +50,12 @@ const veridiaLive = {
 };
 
 const solaraLive = {
-  sha: '19a118dd73d88e1654c0e5fbe39856bb54083955',
-  label: 'Round 1 已上线',
-  scores: [7, 7, 5, 8, 7, 8, 8],
-  asset: '/assets/index-DNz86Hmi.js',
-  digest: 'b482be5d553891bbfd3964ee18ec1a227d9bcca68af84f6c29ac6d2c94b318e0',
-  why: ['蒸腾计方向、图线与读数吻合，B6 标定值保持。', 'B8 需要可比证据，重复和旧光合条件不足以再给分。', '旧档、顺序合并与失败恢复有效，同底稿交错仍会丢奖励。', '生产 Chrome 复测键盘、窄屏和无 WebGL 路线。', 'B8 获得独立流程，Core 和 Extended 覆盖仍主要沿用原版。', '手绘风格岛屿、BioDome 和协同网络仍是强项。', '11 个单测与线上浏览器套件通过，新增对照找到并发漏测。'],
+  sha: 'd6d959cbaf55e7405c2ec08cc14701f9d3b6816a',
+  label: 'Round 1.1 已上线',
+  scores: [7, 7, 6, 8, 7, 8, 8],
+  asset: '/assets/index-Bv5W_04h.js',
+  digest: '4df4f684e6d3d332b69464f313aac488845e5b79db5dba8a2c0dd6c609f576a4',
+  why: ['蒸腾计方向、图线与读数吻合，B6 标定值保持。', 'B8 需要可比证据，重复和旧光合条件不足以再给分。', '两组同底稿交错各保留 240 XP，写入失败可重试。重置后，旧标签页的普通音效操作能恢复 450 XP 的旧任务。', '生产 Chrome 复测键盘、窄屏和无 WebGL 路线。', 'B8 获得独立流程，Core 和 Extended 覆盖仍主要沿用原版。', '手绘风格岛屿、BioDome 和协同网络仍是强项。', '构建、14 个单测和生产浏览器六组复验通过，额外独立浏览器用例发现重置边界。'],
 };
 
 export const agents = [
@@ -190,28 +190,30 @@ export const agents = [
       why: ['生产指纹仍是首版行为。', 'B6 与 C3 真实实操修复尚未上线。', '生产版仍可被过期整档更新覆盖。', '修复 Tab 和非 WebGL 工作台在 PR。', '课纲内容与首版相同。', '保留原版 3D 六地区和 Weaver。', '仅添忽略规则，既有回归范围不变。'],
     },
     candidate: {
-      sha: 'f939d594bac9a0e951bcbdab0a1c14a6c149abb0', label: 'Round 1 候选',
-      gateBadge: 'PR #1 暂缓：存档', kind: 'hold', scores: [7, 7, 5, 7, 7, 8, 7],
-      why: ['B6 读数与边界相符，C3 反应数据和针对性观察通过。', '不合格 B6、未操作 C3 均拒绝，合格各得 75 XP。', '顺序并行和失败重试改善。同底稿读写交错时两笔 150 XP 只存下 75。', 'Chrome 窄屏、Tab 入口、无 WebGL 工作台实测可用。', '47 单元，题目 tier 标签修正。', '保留六地区任务和 Weaver 交互。', '11 个作者测试与独立浏览器正反例通过，关键交错负例失败。'],
+      sha: '8eb0f449bfd7fd386e579a2a47fab17608d60a71', label: 'Round 1 · PR #1 最新候选',
+      gateBadge: 'PR #1 暂缓：重置后存档', kind: 'hold', scores: [7, 7, 6, 7, 7, 8, 7],
+      why: ['B6 读数与边界相符，C3 反应数据和针对性观察通过。', '不合格 B6、未操作 C3 均拒绝，合格各得 75 XP。', '两项不同实操的交错写入保留 150 XP。重置前挂起的同项奖励仍可抹掉重置后已确认的 75 XP。', 'Chrome 窄屏、Tab 入口、无 WebGL 工作台实测可用。', '47 单元，题目 tier 标签修正。', '保留六地区任务和 Weaver 交互。', '当前候选构建、19 项测试和两个不同奖励的浏览器交错通过，跨重置同项写入复验失败。'],
     },
-    promptTitle: 'Round 1.1 · Save Both Confirmed Rewards',
-    release: { merge: 'PR #1 暂缓，需修交错存档', deploy: '生产没有 Round 1 修复', pilot: '仅适合非计分试玩' },
-    releaseSummary: 'PR #1 的 B6/C3 与无 WebGL 路线通过。确定性存档交错测试复现了已确认的 C3 和 75 XP 丢失，暂缓合并、上线和计分。',
+    promptTitle: 'Round 1.1 · Preserve Post-Reset Rewards',
+    release: { merge: 'PR #1 暂缓，需修跨重置的同项写入', deploy: '生产保持 b4819f6，候选待修复', pilot: '暂缓计分试点，可供非计分试玩' },
+    releaseSummary: '8eb0f44 保留正常双标签页的两个不同奖励。重置前挂起的 B6 写入晚于重置后已确认的 B6 时，冷读从 B6 和 75 XP 回退为无记录和 0 XP。暂缓合并、上线和计分。',
     timeline: [
       { date: '2026-11-30', sha: 'a2ba05d', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '六个地区与课程星座已经可玩。B6、C3 假阳性，键盘与存档存在阻断。' },
       { date: '2026-11-30', sha: 'b4819f6', title: '当前生产', state: '行为同首版', kind: 'wait', note: '只有仓库忽略项变动，线上仍显示首版计分与可达性行为。' },
       { date: '2026-11-30', sha: 'f939d59', title: 'Round 1 · PR #1', state: '独立退回', kind: 'hold', note: '顺序合并通过。两个操作读同一底稿、交错提交时均确认奖励，重新打开只保留 B6 和 75 / 150 XP。' },
+      { date: '2026-12-02', sha: '8eb0f44', title: 'Round 1.1 · PR #1 复验', state: '独立退回', kind: 'hold', note: 'B6/C3 两种交错顺序均冷读 150 XP。重置后再确认 B6 为 75 XP，释放重置前的 B6 写入后，冷读回到 0 XP。' },
     ],
     checks: [
       'f939d59 构建和 11 个测试通过。独立 Chrome 390×844 加 --disable-webgl，Tab 正常落到 Enter，替代工作台可用。',
       'B6 在 30 cm、660 nm、0.01% CO₂ 为 13 bubbles/min，0 XP。升至 0.10% 为 120 bubbles/min，+75 XP。C3 默认零奖励，选正确操作与 48 dm³ O₂ 证据才 +75。顺序完成刷新合计 150 XP。',
       '独立存档注入同底稿读写交错：A 读取旧底稿快照时让 B 的 C3 先完成写回，再返回 A 的旧快照继续 B6。两笔确认后立即创建全新 store，重读只有 B6 和 75 XP。验的是实际 store API，未模拟浏览器渲染器调度。',
+      '当前 8eb0f44 构建和 19 项测试通过。隔离 Chrome 双标签页用候选内置的 QA 暂停控制定序。B6 与 C3 依次交换暂停顺序，第三标签页均读到 150 XP。先保存 C3，暂停旧 B6，另一标签页重置并重新确认 B6 为 75 XP。释放旧写入后第三标签页在新档世代读到 0 XP 和空实操记录。',
     ],
-    limits: '尚未对作者给出的修复分支运行完整真机课堂，也未测得跨浏览器的自然碰撞频率。确定性交错已足以重现已确认奖励丢失。',
+    limits: '用 Chrome 与候选的测试控制确定写入顺序。实体设备课堂和自然碰撞频率待验证。',
     links: [
       { name: 'Round 1 候选 PR #1', url: bayRepo + '/pull/1' },
-      { name: '候选持久化入口', url: bayRepo + '/blob/f939d594bac9a0e951bcbdab0a1c14a6c149abb0/src/store/gameStore.ts' },
-      { name: '项目 Round 1 回归', url: bayRepo + '/blob/f939d594bac9a0e951bcbdab0a1c14a6c149abb0/src/__tests__/round1.test.tsx' },
+      { name: '候选持久化实现', url: bayRepo + '/blob/8eb0f449bfd7fd386e579a2a47fab17608d60a71/src/store/persistence.ts' },
+      { name: '项目存档回归', url: bayRepo + '/blob/8eb0f449bfd7fd386e579a2a47fab17608d60a71/src/__tests__/round1_1_durability.test.tsx' },
     ],
   },
   {
@@ -224,25 +226,29 @@ export const agents = [
     },
     live: solaraLive,
     candidate: { ...solaraLive, gateBadge: '已上线，计分暂缓', kind: 'partial' },
-    promptTitle: 'Round 1.1 · Make Production Saves Durable',
-    release: { merge: 'Round 1 已合并，后续存档修复待开 PR', deploy: '19a118d 已在生产，练习路线可用', pilot: '同底稿交错修补并复验之前暂缓' },
-    releaseSummary: '19a118d 已部署，B8 / B6、正常旧档、实用低图形路线通过。确定性交错可把两笔 240 XP 留成一笔 120 XP，暂缓计分试点。',
+    promptTitle: 'Round 1.2 · Prevent Progress From Returning After Reset',
+    release: { merge: 'PR #2 已合并，重置修复待下一份候选', deploy: 'd6d959c 已在生产，常规交错修复通过', pilot: '重置后复活旧任务与 XP，计分暂缓' },
+    releaseSummary: 'd6d959c 的两组生产交错写入均保留 240 XP，旧档和失败重试回归通过。实际重置成功后，旧标签页切换音效让已删除的 q1 奖励在新标签页恢复 450 XP，暂缓计分试点。',
     timeline: [
       { date: '2026-11-30', sha: '920c44d', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'B6 标定 55 / 73 正常，B8 仍进入光合装置，能错误授 120 XP。' },
       { date: '2026-11-30', sha: '4dbbd40', title: 'Round 1 · PR #1', state: '已合并', kind: 'wait', note: '独立泡泡式蒸腾计、实验证据、v2 进度、键盘与低图形路径。' },
       { date: '2026-11-30', sha: '19a118d', title: 'Round 1 · 正式版', state: '生产功能复验通过', kind: 'pass', note: '本地构建与线上主脚本逐字节一致。线上 Chrome 的蒸腾、旧档、键盘、390×844、3D 和无 WebGL 六组回归通过。' },
       { date: '2026-12-01', sha: '19a118d', title: 'Round 1 · 同底稿交错补测', state: '拦计分试点', kind: 'hold', note: '两次合法的存档边界调用各确认 120 XP。以同一时间戳交错读写后新开 store 只保留 B6 和 120 XP，另一 B3 奖励消失。' },
+      { date: '2026-12-02', sha: 'd6d959c', title: 'Round 1.1 · PR #2 生产复验', state: '拦计分试点', kind: 'hold', note: '真实 Chrome 双标签定序，两项实操交错后均保留。另测常规页面操作，成功重置到 0 XP，旧标签页仅切换音效后冷读恢复 q1 和 450 XP，三个实操仍为空。' },
     ],
     checks: [
       '19a118d 构建、11 个单测通过。生产主脚本同本地逐字节一致，生产 Chrome 套件六组通过。',
       'B8 样本的毛细管迁移率为基线 11.8 mm/min、风强 17.6 mm/min、湿度升高 4.4 mm/min。B6 在 28 °C、0.15% CO₂ 的 30 / 100 光强分别为 55 / 73 bubbles/min。',
       '独立存档交错调用实际 ProgressStoreController。两个操作保持相同时间戳，A 拿到旧快照前让 B 的 B3 成功写入。两次各确认 120 XP，新进程只读到 B6 和 120 XP。这是确定性存档适配器检查，生产浏览器正常顺序仍通过。',
+      'd6d959c 构建、14 个单测通过，生产主脚本与该提交重建结果逐字节一致。生产 Chrome 套件六组通过，两组强制交错在新标签页各保留 240 XP，并保留 B8 记录。故障状态为 0 确认 XP，恢复后为 240 XP。',
+      '另测生产普通操作，无需人工暂停写入。做完 B3、B6、B8 和 q1，开两个标签页共有 810 XP。A 点击 Reset progress 后为 0 XP，B 只切换音效，新开 C 只显示 q1 和 450 XP，三个实验均无记录。',
     ],
     limits: '未检查每个旧实验的评分与方程。自然跨标签竞争频率与实体触屏表现仍待验证。',
     links: [
       { name: '已合并 Round 1 PR #1', url: solaraRepo + '/pull/1' },
-      { name: 'Round 1 浏览器路径', url: solaraRepo + '/blob/19a118dd73d88e1654c0e5fbe39856bb54083955/tests/e2e/round1.spec.mjs' },
-      { name: '生产存档实现', url: solaraRepo + '/blob/19a118dd73d88e1654c0e5fbe39856bb54083955/src/state/progressStore.ts' },
+      { name: 'Round 1.1 存档 PR #2', url: solaraRepo + '/pull/2' },
+      { name: 'Round 1.1 浏览器回归', url: solaraRepo + '/blob/d6d959cbaf55e7405c2ec08cc14701f9d3b6816a/tests/e2e/round1.spec.mjs' },
+      { name: '生产存档实现', url: solaraRepo + '/blob/d6d959cbaf55e7405c2ec08cc14701f9d3b6816a/src/state/progressStore.ts' },
     ],
   },
 ];

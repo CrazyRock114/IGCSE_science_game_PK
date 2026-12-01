@@ -464,6 +464,380 @@
           }
         }
       }
+    },
+    {
+      "id": "2026-12-02.2",
+      "date": "2026-12-02",
+      "review": {
+        "project": "bay",
+        "scope": "candidate",
+        "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+        "note": "8eb0f44 构建及 19 项测试通过，真实 Chrome 双标签用 QA 控制定序，B6/C3 两个交错顺序均冷读 150 XP。跨重置旧 B6 覆盖新 B6，冷读 75→0 XP，暂缓合并与计分。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线",
+            "gateBadge": "生产已复验"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "44a1eda 已进入 main",
+            "deploy": "生产 44a1eda，通过",
+            "pilot": "可开展有教师监考的小规模计分试点"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "097449e9addb93d7f23becee06049f3949053a61",
+            "scores": [
+              7,
+              6,
+              5,
+              5,
+              8,
+              9,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+            "scores": [
+              8,
+              8,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 候选",
+            "gateBadge": "PR #2 合并复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "同意合并 PR #2 的 c77b540",
+            "deploy": "生产仍是 097449e，合并部署后验指纹",
+            "pilot": "先验证 1.1 生产再跑限量计分路线"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线",
+            "gateBadge": "生产通过，待教师确认"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "PR #1 5305c67 先合，PR #2 08fc53b 后合",
+            "deploy": "08fc53b 已上线并通过生产复验",
+            "pilot": "待教师核对讲义和课堂设备并签字"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+            "scores": [
+              7,
+              7,
+              6,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 · PR #1 最新候选",
+            "gateBadge": "PR #1 暂缓：重置后存档"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #1 暂缓，需修跨重置的同项写入",
+            "deploy": "生产保持 b4819f6，候选待修复",
+            "pilot": "暂缓计分试点，可供非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+            "scores": [
+              7,
+              7,
+              5,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+            "scores": [
+              7,
+              7,
+              5,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 1,
+          "release": {
+            "merge": "Round 1 已合并，后续存档修复待开 PR",
+            "deploy": "19a118d 已在生产，练习路线可用",
+            "pilot": "同底稿交错修补并复验之前暂缓"
+          }
+        }
+      }
+    },
+    {
+      "id": "2026-12-02.3",
+      "date": "2026-12-02",
+      "review": {
+        "project": "solara",
+        "scope": "live",
+        "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+        "note": "d6d959c 生产入口匹配重建，两个强制交错冷读各 240 XP。正常重置后 0 XP，旧标签页切换音效后冷读出现已删除的 q1 与 450 XP，继续暂缓计分。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线",
+            "gateBadge": "生产已复验"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "44a1eda 已进入 main",
+            "deploy": "生产 44a1eda，通过",
+            "pilot": "可开展有教师监考的小规模计分试点"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "097449e9addb93d7f23becee06049f3949053a61",
+            "scores": [
+              7,
+              6,
+              5,
+              5,
+              8,
+              9,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+            "scores": [
+              8,
+              8,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 候选",
+            "gateBadge": "PR #2 合并复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "同意合并 PR #2 的 c77b540",
+            "deploy": "生产仍是 097449e，合并部署后验指纹",
+            "pilot": "先验证 1.1 生产再跑限量计分路线"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线",
+            "gateBadge": "生产通过，待教师确认"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "PR #1 5305c67 先合，PR #2 08fc53b 后合",
+            "deploy": "08fc53b 已上线并通过生产复验",
+            "pilot": "待教师核对讲义和课堂设备并签字"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+            "scores": [
+              7,
+              7,
+              6,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 · PR #1 最新候选",
+            "gateBadge": "PR #1 暂缓：重置后存档"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #1 暂缓，需修跨重置的同项写入",
+            "deploy": "生产保持 b4819f6，候选待修复",
+            "pilot": "暂缓计分试点，可供非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #2 已合并，重置修复待下一份候选",
+            "deploy": "d6d959c 已在生产，常规交错修复通过",
+            "pilot": "重置后复活旧任务与 XP，计分暂缓"
+          }
+        }
+      }
     }
   ]
 }
