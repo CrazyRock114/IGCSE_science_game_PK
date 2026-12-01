@@ -3,8 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, open, readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import {
-  archived, atomicWrite, checkManifest, digest, manifestPath, output, projects, readGitRefs, shaPattern,
+  archived, atomicWrite, checkManifest, digest, manifestPath, output, projects, promptHeader, publisherManifestUrl, readGitRefs, shaPattern,
   showcaseOrigin, targetProblem, versionTag,
 } from './prompt-protocol.mjs';
 
@@ -46,9 +47,15 @@ async function stage(context, state, command, args) {
     return { status: 'paused', task_id: job.id };
   }
 
-  const manifest = await context.readManifest();
+  const [manifest, publisher] = await Promise.all([context.readManifest(), context.readPublisherManifest()]);
   checkManifest(manifest);
+  checkManifest(publisher);
   const entry = manifest.projects[project];
+  const published = publisher.projects[project];
+  if (!isDeepStrictEqual(entry, published)) {
+    return { status: 'stale_feed', reason: 'Vercel and GitHub disagree',
+      version: entry.version, revision: entry.revision, expected_version: published.version, expected_revision: published.revision };
+  }
   if (!observe(state, entry)) return { status: 'stale_feed', revision: entry.revision };
   if (entry.state !== 'ready') {
     if (job?.version === entry.version) job.lease = null;
@@ -76,7 +83,9 @@ async function stage(context, state, command, args) {
 
   if (command === 'claim') {
     const bytes = await context.readPrompt(entry.prompt_url);
-    assert.equal(digest(bytes), entry.sha256, 'The prompt digest does not match its manifest.');
+    const issue = digest(bytes) !== entry.sha256 ? 'digest'
+      : bytes.toString('utf8').startsWith(promptHeader(project, entry)) ? null : 'identity';
+    if (issue) return { status: 'prompt_mismatch', reason: issue, task_id: taskId(project, entry.version) };
     const id = taskId(project, entry.version);
     const promptFile = join(context.stateDir, project + '-' + versionTag(entry.version) + '.txt');
     await atomicWrite(promptFile, bytes);
@@ -152,12 +161,14 @@ export async function runPromptCommand(context, command, args = []) {
   }
 }
 
-async function get(path, type) {
-  const response = await fetch(showcaseOrigin + path, {
-    cache: 'no-store', redirect: 'error', headers: { 'Cache-Control': 'no-cache' },
+async function get(address, type) {
+  const url = new URL(address);
+  if (type === 'json') url.searchParams.set('fresh', randomUUID());
+  const response = await fetch(url, {
+    cache: 'no-store', redirect: 'error', headers: { 'Cache-Control': 'no-cache, no-store' },
     signal: AbortSignal.timeout(15_000),
   });
-  assert.ok(response.ok, 'Could not read the production prompt feed (HTTP ' + response.status + ').');
+  assert.ok(response.ok, 'Could not read the public prompt data at ' + url.origin + url.pathname + ' (HTTP ' + response.status + ').');
   return type === 'json' ? response.json() : Buffer.from(await response.arrayBuffer());
 }
 
@@ -178,8 +189,9 @@ async function main([command, project, stateDir, repoDir, ...args]) {
   }
   const context = {
     stateDir: resolve(stateDir), project, now: Date.now,
-    readManifest: () => get(manifestPath, 'json'),
-    readPrompt: (path) => get(path, 'bytes'),
+    readManifest: () => get(showcaseOrigin + manifestPath, 'json'),
+    readPublisherManifest: () => get(publisherManifestUrl, 'json'),
+    readPrompt: (path) => get(showcaseOrigin + path, 'bytes'),
     readRefs: (entry) => readGitRefs(entry.repo, [...new Set([entry.base_ref, entry.target.ref, ...entry.requires.map(({ ref }) => ref)])]),
     checkCommit: (entry, sha) => {
       assert.equal(git('rev-parse', 'HEAD'), sha, 'Use the tested worktree HEAD.');

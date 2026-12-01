@@ -2,36 +2,39 @@
   "schema_version": 1,
   "projects": {
     "fieldwork": {
-      "version": 1,
-      "revision": 1,
-      "round": "Round 4 · Classroom Pilot",
-      "state": "hold",
-      "state_reason": "Enrollment baseline imported from the published review",
-      "published_at": "2026-12-01T15:25:18.083Z",
-      "updated_at": "2026-12-01T15:25:18.083Z",
+      "version": 3,
+      "round": "Round 3.1 · Unscored classroom dry run",
       "repo": "CrazyRock114/IGCSE_science_game",
       "base_sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
       "base_ref": "refs/heads/main",
       "target": {
         "mode": "new_pr",
-        "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0001",
+        "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0003",
         "pr": null
       },
       "requires": [],
-      "risk": "high",
-      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
-      "review_snapshot": "2026-12-01.1",
-      "review_scope": "candidate",
-      "approval": {
-        "kind": "baseline"
-      },
+      "risk": "low",
+      "risk_reason": "Documentation-only unscored rehearsal on the verified deployed build",
+      "review_snapshot": "2026-12-02.1",
+      "review_scope": "live",
       "release_gate": {
         "merge": "44a1eda 已进入 main",
         "deploy": "生产 44a1eda，通过",
         "pilot": "可开展有教师监考的小规模计分试点"
       },
-      "prompt_url": "/prompts/releases/fieldwork/v0001.txt",
-      "sha256": "c47c665bd9c955152d4695c75857d8db5dad09912fd9c1c05970fac10477883f"
+      "prompt_url": "/prompts/releases/fieldwork/v0003.txt",
+      "sha256": "90c233b2a0f54b9c68c00184951122b0891110b1d4bed5bafd0246e5231fd02e",
+      "revision": 3,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-01T18:26:39.330Z",
+      "updated_at": "2026-12-01T18:26:39.330Z",
+      "approval": {
+        "kind": "primary",
+        "primary": "CrazyRock114",
+        "published_by": "CrazyRock114",
+        "draft_sha256": "52157f5e1118136cf3667910822fc07953ac9858c9986f377e08bd56e745d1c8"
+      }
     },
     "catalyst": {
       "version": 1,
@@ -66,36 +69,39 @@
       "sha256": "76172ea169ce0d5a504e7657b316407d853e460bf5eba3565c1d99b4b6d47b98"
     },
     "veridia": {
-      "version": 1,
-      "revision": 1,
-      "round": "Release PR #1 Before PR #2 · Pilot Readiness",
-      "state": "hold",
-      "state_reason": "Enrollment baseline imported from the published review",
-      "published_at": "2026-12-01T15:25:18.083Z",
-      "updated_at": "2026-12-01T15:25:18.083Z",
+      "version": 2,
+      "round": "Round 2 · Unscored SYN-C3 rehearsal",
       "repo": "mkey1588-glitch/IGCSE_Science_OrchCarbonHigh",
-      "base_sha": "9490ef5058e285707b4aeb67b75164fbcbc7f1bf",
-      "base_ref": "refs/heads/round-2/conservatory-evidence-crisis",
+      "base_sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+      "base_ref": "refs/heads/main",
       "target": {
-        "mode": "existing_pr",
-        "ref": "refs/heads/round-2/conservatory-evidence-crisis",
-        "pr": 2
+        "mode": "new_pr",
+        "ref": "refs/heads/codex/igcse-prompts/veridia/v0002",
+        "pr": null
       },
       "requires": [],
-      "risk": "high",
-      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
-      "review_snapshot": "2026-12-01.1",
-      "review_scope": "candidate",
-      "approval": {
-        "kind": "baseline"
-      },
+      "risk": "low",
+      "risk_reason": "Documentation-only rehearsal using the verified production model and existing worked examples",
+      "review_snapshot": "2026-12-02.1",
+      "review_scope": "live",
       "release_gate": {
-        "merge": "4bb98d9 先合，9490ef5 重验后再合",
-        "deploy": "当前仍为 364b062，两个阶段均需生产复验",
-        "pilot": "等待 PR #2 正式部署、讲义核对和教师签字"
+        "merge": "PR #1 5305c67 先合，PR #2 08fc53b 后合",
+        "deploy": "08fc53b 已上线并通过生产复验",
+        "pilot": "待教师核对讲义和课堂设备并签字"
       },
-      "prompt_url": "/prompts/releases/veridia/v0001.txt",
-      "sha256": "ca578d7e3ea70cb12a9fe9aaaa90d730f6d0be8a034973ca89f6b099d1cd1c70"
+      "prompt_url": "/prompts/releases/veridia/v0002.txt",
+      "sha256": "cb2f509b16edfb56db7e9c8146335f0578c51c6a55adabe6f00c7b6de1b1512b",
+      "revision": 2,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-01T18:26:41.651Z",
+      "updated_at": "2026-12-01T18:26:41.651Z",
+      "approval": {
+        "kind": "primary",
+        "primary": "CrazyRock114",
+        "published_by": "CrazyRock114",
+        "draft_sha256": "9dbd5e7144b6d47de948cab585bef37180016d1c155af6c74c7957d01730345d"
+      }
     },
     "bay": {
       "version": 1,

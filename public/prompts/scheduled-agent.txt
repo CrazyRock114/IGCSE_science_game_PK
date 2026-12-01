@@ -10,7 +10,7 @@ solara     mkey1588-glitch/IGCSE_Science_4NeonExtra
 
 Set PROJECT_ID to the matching first column. If the task already pins PROJECT_ID, verify the match. Use one scheduled task and one persistent writable STATE_DIR for this project. Use the task's approved storage outside the game source tree. If your task has access to your home directory, a default is $HOME/.local/state/igcse-prompts/PROJECT_ID, with PROJECT_ID replaced by the key above. Keep state, logs, and isolated worktrees across runs. Preserve unrelated changes in the configured checkout.
 
-Keep a clean control checkout of https://github.com/CrazyRock114/IGCSE_science_game_PK.git. Set CONTROL to "$STATE_DIR/control" and REPO_DIR to the configured game checkout. Use Node.js 20 or newer, Git, and the authenticated GitHub CLI. Clone the control repository on the first run and fast-forward it on later runs. Use only the trusted origin and main branch. The runner reads https://igcse-science-game-pk.vercel.app/prompts/manifest.json and validates the project, release status, exact refs, and prompt digest.
+Keep a clean control checkout of https://github.com/CrazyRock114/IGCSE_science_game_PK.git. Set CONTROL to "$STATE_DIR/control" and REPO_DIR to the configured game checkout. Use Node.js 20 or newer and Git. Prompt retrieval uses public endpoints and requires no login. Authenticate GitHub CLI for branch and PR submission. Clone the control repository on the first run and fast-forward it on later runs. End the run if this refresh fails. Use only the trusted origin and main branch. The runner compares the Vercel manifest with the public GitHub publisher manifest and validates the project, release status, exact refs, prompt digest and prompt header.
 
 git clone --branch main --single-branch https://github.com/CrazyRock114/IGCSE_science_game_PK.git "$CONTROL"
 git -C "$CONTROL" pull --ff-only origin main
@@ -19,7 +19,7 @@ git -C "$CONTROL" pull --ff-only origin main
 
 node "$CONTROL/scripts/prompt-runner.mjs" claim "$PROJECT_ID" "$STATE_DIR" "$REPO_DIR"
 
-Use only a result with status "claimed" or "resumed". The result gives you task_id, lease, prompt_file, base_sha, base_ref, and target. For hold, duplicate, or busy, stop quietly. For revoked, stale_sha, target_exists, prerequisite, superseded, stale_feed, or an error, preserve existing work and report actionable changes once. Keep the specified SHA, project, and prompt.
+Use only a result with status "claimed" or "resumed". The result gives you task_id, lease, prompt_file, base_sha, base_ref, and target. For hold, duplicate, or busy, stop quietly. For revoked, stale_sha, target_exists, prerequisite, superseded, stale_feed, prompt_mismatch, or an error, preserve existing work and report actionable changes once. Keep the specified SHA, project, and prompt.
 
 2. Work
 

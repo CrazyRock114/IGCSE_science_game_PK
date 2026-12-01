@@ -12,6 +12,8 @@
 
 脚本在 review/drafts/ 生成版本文件并打印复核标记。继续现有 PR 时，把其工作分支作为 --base-ref 并加上 --target-pr NUMBER。已实测但尚未评分的 SHA 可通过 --base-sha FULL_SHA 指定，须已被快照记录。使用可重复的 --require refs/heads/BRANCH=FULL_SHA 指定前置条件。
 
+英文正文从四行固定标识开始，依次为 `Project: <id>`、`Repository: <owner/repo>`、`Version: <vNNNN>`、`Base SHA: <full SHA>`，然后空一行。版本默认使用当前版本加一。已有草案占用该编号时，用 `--version NUMBER` 指定更高的未用版本，正式发布后按清单中的版本和修订号判断先后。
+
 科学模型、实操评分、旧档、并发、XP、课堂放行和公用规则需要双签。展示、文案或导航等低风险改动使用 --risk low，并记录原因。一起受审的是正文、目标、风险说明、前置条件和评分依据。
 
 ## 独立复核
@@ -41,3 +43,5 @@
 ## Agent 定时任务
 
 将 [全英文模板](https://igcse-science-game-pk.vercel.app/prompts/scheduled-agent.txt) 粘贴到各游戏自身的定时任务。每个项目用一个持久可写的状态目录和工作树。领取租约为 30 分钟，verify 可续期。旧执行在推送和 PR 动作前重新验证租约及清单。已成功的推送按准备记录恢复，继续使用同一分支和 PR。
+
+GitHub 的公开 main 清单用于时效校验。Vercel 与 GitHub 中对应项目的记录一致，目标仓库的分支仍在基准 SHA，正文的摘要及四行标识吻合，才能领取。`stale_feed` 表示清单版本不一致或回退，`stale_sha` 表示基准分支移动，`prompt_mismatch` 表示正文摘要或标识不符。领取和验证可匿名访问，推送和 PR 操作使用开发账号。

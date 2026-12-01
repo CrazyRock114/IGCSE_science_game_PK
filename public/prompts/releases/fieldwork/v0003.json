@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "round": "Round 3.1 · Unscored classroom dry run",
+  "repo": "CrazyRock114/IGCSE_science_game",
+  "base_sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0003",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "low",
+  "risk_reason": "Documentation-only unscored rehearsal on the verified deployed build",
+  "review_snapshot": "2026-12-02.1",
+  "review_scope": "live",
+  "release_gate": {
+    "merge": "44a1eda 已进入 main",
+    "deploy": "生产 44a1eda，通过",
+    "pilot": "可开展有教师监考的小规模计分试点"
+  },
+  "prompt_url": "/prompts/releases/fieldwork/v0003.txt",
+  "sha256": "90c233b2a0f54b9c68c00184951122b0891110b1d4bed5bafd0246e5231fd02e",
+  "published_at": "2026-12-01T18:26:39.330Z",
+  "approval": {
+    "kind": "primary",
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "52157f5e1118136cf3667910822fc07953ac9858c9986f377e08bd56e745d1c8"
+  }
+}

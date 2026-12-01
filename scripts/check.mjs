@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { access, readFile } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { agents, findings, metrics, scopes, snapshotDate } from '../public/review-data.mjs';
 import { compareHistory, historyScopes } from '../public/review-history.mjs';
 import { archiveFile, captureBaseline, captureProjects, rubric, snapshotId, validDate } from './review-snapshots.mjs';
-import { archivePath, archived, checkEntry, checkManifest, digest, manifestFile, output, publicRoot } from './prompt-protocol.mjs';
+import { archivePath, archived, checkEntry, checkManifest, digest, manifestFile, output, promptHeader, publicRoot, versionTag } from './prompt-protocol.mjs';
 
 assert.ok(validDate(snapshotDate));
 assert.equal(agents.length, 5);
@@ -92,7 +92,13 @@ const reviewed = new Map(history.snapshots.map((entry) => [entry.id, entry]));
 for (const [id, current] of Object.entries(feed.projects)) {
   const latest = await readFile(new URL('prompts/' + id + '.txt', publicRoot));
   assert.equal(digest(latest), current.sha256, 'The fixed TXT link must match the issued version.');
-  for (let version = 1; version <= current.version; version += 1) {
+  const names = await readdir(new URL('prompts/releases/' + id + '/', publicRoot));
+  const versions = names.filter((name) => /^v\d{4,}\.json$/.test(name))
+    .map((name) => Number(name.slice(1, -5))).sort((a, b) => a - b);
+  assert.equal(versions[0], 1, 'Keep the first archived version.');
+  assert.equal(versions.at(-1), current.version, 'The manifest must point at the newest archive.');
+  assert.deepEqual(names.sort(), versions.flatMap((version) => [versionTag(version) + '.json', versionTag(version) + '.txt']).sort());
+  for (const version of versions) {
     const metadata = JSON.parse(await readFile(new URL('.' + archivePath(id, version, 'json'), publicRoot), 'utf8'));
     const text = await readFile(new URL('.' + archivePath(id, version), publicRoot), 'utf8');
     assert.equal(metadata.version, version);
@@ -100,6 +106,7 @@ for (const [id, current] of Object.entries(feed.projects)) {
     checkEntry(id, { ...metadata, revision: version, state, state_reason: 'Archived issuance', updated_at: metadata.published_at });
     assert.equal(digest(text), metadata.sha256);
     assert.ok(text.includes(metadata.base_sha), id + ' prompt must name its pinned base.');
+    if (state === 'ready') assert.ok(text.startsWith(promptHeader(id, metadata)), 'Issued prompt identity does not match its metadata.');
     assert.doesNotMatch(text, /[\u{4e00}-\u{9fff}]/u);
     const evidence = reviewed.get(metadata.review_snapshot);
     const scope = metadata.review_scope;

@@ -1,0 +1,14 @@
+Project: veridia
+Repository: mkey1588-glitch/IGCSE_Science_OrchCarbonHigh
+Version: v0002
+Base SHA: 08fc53b388054fcca8a5bd81aa6d8f606cf63131
+
+# SYNAPSE Round 2 — Unscored SYN-C3 rehearsal checklist
+
+Extend docs/SYN-C3-Teacher-Run-Sheet.md with one short unscored rehearsal section for the production Round 2 build at https://igcse-science-orchcarbonhigh.vercel.app/. Start from the pinned main commit. PR #1 and PR #2 are already merged. Open a new documentation PR on the branch named by the manifest.
+
+Use the existing SYN-C3-v2.0 controlled reference pair. Walk the teacher through opening the crisis, recording the 20% and 60% trials with lamp distance, CO2, and feed salinity held fixed, and confirming the two citations in a disposable profile. Include a mismatched citation as a negative check and a brief keyboard or narrow-screen check. Verify the current labels and readings against the production UI or an exact local build. Record what you actually observed and any physical-device or teacher review still pending.
+
+Keep the change to the teacher run sheet. Leave the existing scientific constants, worked values, worksheet rubric, application code, scoring, saves, and prior-credit rules intact. The checklist supports an unscored rehearsal. It should leave a teacher able to repeat the check with no learner data.
+
+Run npm run verify and git diff --check. The handoff should include the observed positive and negative checks, exact base SHA, and PR URL. Use the scheduled runner's exact branch, SHA and PR checks.

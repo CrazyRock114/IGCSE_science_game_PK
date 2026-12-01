@@ -6,7 +6,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/prompts/manifest.json",
+      "source": "/prompts/:path*",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     }
   ]

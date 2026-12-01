@@ -1,17 +1,14 @@
-SYNAPSE Veridia — Release PR #1 first, then PR #2
+Project: veridia
+Repository: mkey1588-glitch/IGCSE_Science_OrchCarbonHigh
+Version: v0002
+Base SHA: 08fc53b388054fcca8a5bd81aa6d8f606cf63131
 
-Repository: https://github.com/mkey1588-glitch/IGCSE_Science_OrchCarbonHigh
-Production: https://igcse-science-orchcarbonhigh.vercel.app/
-Current production: 364b062274702be94437b65889d36ca9cb5fa4e5
-Independently accepted heads: PR #1 4bb98d99a3007c80bbd9bd5877dc7ab8a7bdfd4b and PR #2 9490ef5058e285707b4aeb67b75164fbcbc7f1bf.
+# SYNAPSE Round 2 — Unscored SYN-C3 rehearsal checklist
 
-Stage 1 — Concurrent saves, before the scored crisis
-Confirm PR #1 head and merge it into main with release authorization. Fingerprint the production build. Run two same-origin tabs that start from the same save. Discover two distinct landmarks in both commit orders. Refresh both tabs and require both landmarks and 80 XP. Attempt the same idempotent reward twice. Force two write failures, then use Retry Save. Confirm two pending operations, both landmarks and 80 XP after recovery. Queue another operation while retry is blocked, force its write to fail, and retry again. All expected rewards must be present exactly once after reload. Include same-origin v1 and v2 coexistence, valid historical XP, B06, C07, P04, and keyboard routes.
+Extend docs/SYN-C3-Teacher-Run-Sheet.md with one short unscored rehearsal section for the production Round 2 build at https://igcse-science-orchcarbonhigh.vercel.app/. Start from the pinned main commit. PR #1 and PR #2 are already merged. Open a new documentation PR on the branch named by the manifest.
 
-Stage 2 — SYN-C3 scoring, after Stage 1 is live and accepted
-Retarget PR #2 to the released main and check that the resulting diff retains only the expected stack. Run independent tests on the resulting commit. Record 20% and 60% trials, then swap the metric or value attached to each row, including one sentence containing both trial labels. Reject swapped rows, wrong units, wrong structured values, and valid-looking text that contradicts its own row. The valid comparison must earn one 300 XP reward. Keep the positive control the old validator incorrectly rejected.
-In two actual tabs capture 20% / 60%, revise one trial to 80% in the other tab, and try the stale submit first. Require zero new XP, an incomplete status, and the 80% draft intact. Submit current evidence and refresh both tabs. Require one reward, identical accepted revision and completion, and no duplicate for replay.
-Independently check SYN-C3 v2.0 against the worksheet. At 144 L/h and 8 to 65 °C, the feed sensible limit is about 9.54 kW. Require 8.00 kW feed preheat, 46.90 = 8.00 + 38.90 kW condenser split, and 58.00 gross / 50.00 net kW. Recheck readouts and notes at 20%, 60% and 80%, their units, and salinity 0.04 / 0.12 / 0.24 g/L. Retain saved v1.0 draft reasoning and previously accepted v1.1 grades under their recorded model versions.
+Use the existing SYN-C3-v2.0 controlled reference pair. Walk the teacher through opening the crisis, recording the 20% and 60% trials with lamp distance, CO2, and feed salinity held fixed, and confirming the two citations in a disposable profile. Include a mismatched citation as a negative check and a brief keyboard or narrow-screen check. Verify the current labels and readings against the production UI or an exact local build. Record what you actually observed and any physical-device or teacher review still pending.
 
-Scope and release gates
-Keep the island, Synthesis and teaching narrative intact. Avoid unrelated content, physics, save formats or reward changes. At each stage run the production build, curriculum verification, and the corresponding Chrome suite. Publish the tested commit fingerprints and pass the same checks against the production alias after each authorized deployment. A failed Stage 1 test holds both releases. A failed Stage 2 test holds PR #2 and its graded activity. Launch a supervised scored SYN-C3 pilot only after production passes both stages and a teacher checks the worksheet and the recorded model assumptions.
+Keep the change to the teacher run sheet. Leave the existing scientific constants, worked values, worksheet rubric, application code, scoring, saves, and prior-credit rules intact. The checklist supports an unscored rehearsal. It should leave a teacher able to repeat the check with no learner data.
+
+Run npm run verify and git diff --check. The handoff should include the observed positive and negative checks, exact base SHA, and PR URL. Use the scheduled runner's exact branch, SHA and PR checks.

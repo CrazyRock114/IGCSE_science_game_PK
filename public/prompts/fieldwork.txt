@@ -1,24 +1,14 @@
-FIELDWORK Round 4 — Prepare a supervised classroom pilot
+Project: fieldwork
+Repository: CrazyRock114/IGCSE_science_game
+Version: v0003
+Base SHA: 44a1eda3ea9799d5df6f90592a56778c1c14ff98
 
-Start from the deployed Round 3.1 commit 44a1eda3ea9799d5df6f90592a56778c1c14ff98.
-Production: https://igcse-science-game.vercel.app/
-Repository: https://github.com/CrazyRock114/IGCSE_science_game
+# FIELDWORK Round 3.1 — Unscored classroom dry run
 
-Objective
-Produce a teacher run sheet, student instructions, and a short feedback form for the three practicals and the reservoir capstone. Make the activities usable in a short supervised session. Keep FIELDWORK's research-station narrative, instrument-based practicals, text route, and evidence-led reservoir decision.
+Prepare a short teacher dry-run checklist for the deployed Round 3.1 build at https://igcse-science-game.vercel.app/. Use the pinned source and a disposable profile to confirm the visible task labels and entry points.
 
-1. Establish the production baseline.
-Use a fresh profile and a compatible restored profile. Note the deployed commit or matching asset fingerprints. Complete the ordinary menu-driven route for photosynthesis, motion graphs, titration, and the reservoir capstone. Record clicks or keystrokes, expected reading units, an acceptable submission, and one common invalid submission for each. Capture the actual labels and current scoring thresholds. In titration, distinguish initial and final burette readings, titre, indicator endpoint, rough and valid repeats, the selected qualifying mean, and recorded units.
+Deliver one English Markdown file at docs/classroom-dry-run.md. Cover the greenhouse photosynthesis practical, the motion practical, titration, and the reservoir capstone in their normal classroom order. For each, give the student action, the observation the teacher should see, and a short recovery instruction if the route fails. Include keyboard access, the text-first route without WebGL, and three anonymous feedback questions. Use the same terminology as the application. Mark any route you cannot reproduce as pending.
 
-2. Deliver the classroom material.
-Write a one-page teacher run sheet with preparation, pacing, checkpoint answers, an accessible route, scoring decisions and recovery. Write separate student instructions that ask students to make a controlled comparison, choose and justify graph intervals, record and select useful titration trials, and support the reservoir recommendation with two evidence sets. Keep worked answers in teacher material. Provide a short anonymous feedback form covering clarity, confidence in measurements, persistence, device and input mode, and one open response. Use synthetic profiles for testing. Keep student identifiers and telemetry out of the release.
+Keep the PR scoped to that documentation file. Leave models, grading, XP, saves, fixtures, and existing classroom materials intact. Keep student identities and real student records out of the file. This rehearsal is unscored. Record physical device checks as pending until run on those devices.
 
-3. Protect the accepted release.
-Keep science formulas, units, scoring, persistence format, and world navigation in scope only if a pilot-blocking regression is reproduced. If a fix is necessary, isolate it with a failing test and a narrow commit. Retain old attempts, completed state and earned XP. Preserve guided, independent, keyboard, and no-WebGL routes. Route any change to scoring thresholds through a separate evidence review.
-
-Regression and release gates
-- On the exact candidate or unchanged production build, run npm run check, npm run build, and the Round 1, Round 2 and Round 3 browser suites.
-- Retest the accepted c921a82 / Round 3.1 mixed-version case using real tabs and the fixed-clock regression. A new tab's accepted pale-pink 25.05 mL titre and one 20 XP reward must survive an old tab resetting the trial and a reload. Reverse the write order and expect zero new XP for stale evidence.
-- Show one guided and one independent pilot run. Verify that invalid, repeated and stale submissions do not gain extra rewards and a valid reservoir approval persists.
-- Test a keyboard-only session, 390 × 844 with touch emulation, and the text route with WebGL disabled. Record a physical school-device check if one is available and label simulated input accurately.
-- Hand off the three materials, the version under test, measured timings, and the go/hold decision. Invite a small teacher-supervised scored pilot only after these criteria hold.
+Run npm run check and git diff --check. In a disposable browser profile, spot-check the entry points and record the observed results in the PR. Apply the scheduled runner's exact branch, SHA and PR checks. The acceptance gate for this task is a reviewable, accurate dry-run document and successful checks. Report the PR and pending classroom checks.

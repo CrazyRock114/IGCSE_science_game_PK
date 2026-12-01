@@ -10,6 +10,7 @@ export const showcaseOrigin = 'https://igcse-science-game-pk.vercel.app';
 export const publicRoot = new URL('../public/', import.meta.url);
 export const manifestPath = '/prompts/manifest.json';
 export const manifestFile = new URL('.' + manifestPath, publicRoot);
+export const publisherManifestUrl = 'https://raw.githubusercontent.com/' + showcaseRepo + '/refs/heads/main/public' + manifestPath;
 export const projects = Object.fromEntries(agents.map(({ id, repo }) => [id, repo]));
 export const shaPattern = /^[a-f0-9]{40}$/;
 export const hashPattern = /^[a-f0-9]{64}$/;
@@ -17,6 +18,10 @@ export const versionTag = (version) => 'v' + String(version).padStart(4, '0');
 export const archivePath = (id, version, extension = 'txt') =>
   '/prompts/releases/' + id + '/' + versionTag(version) + '.' + extension;
 export const digest = (value) => createHash('sha256').update(value).digest('hex');
+
+export function promptHeader(project, task) {
+  return `Project: ${project}\nRepository: ${task.repo}\nVersion: ${versionTag(task.version)}\nBase SHA: ${task.base_sha}\n\n`;
+}
 
 export function checkRef(ref) {
   assert.equal(typeof ref, 'string', 'A full Git ref is required.');

@@ -1,4 +1,4 @@
-export const snapshotDate = '2026-12-01';
+export const snapshotDate = '2026-12-02';
 
 export const metrics = [
   { name: '科学模型与读数', short: '科学读数', weight: 20, description: '典型值与边界、单位、图表与台面读数、提示与讲义是否一致。' },
@@ -12,14 +12,14 @@ export const metrics = [
 
 export const scopes = [
   { id: 'first', label: '首个可玩版', description: '锁定每个项目第一个可玩提交。用于同一原始提示词的公平交付对比。' },
-  { id: 'live', label: '当前线上版', description: '以 2026 年 12 月 1 日 JST 从公开生产域名取样的资源为准。' },
+  { id: 'live', label: '当前线上版', description: '以 2026 年 12 月 2 日 JST 从公开生产域名取样的资源为准。' },
   { id: 'candidate', label: '最新候选或已部署新版', description: '每个项目的最新可复验提交。待合并、可合并与已经生产上线的状态见验收追踪。' },
 ];
 
 export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
-  { title: 'Solara 从首版第四升到线上第二', body: '50 → 70.5。真正改变名次的是蒸腾实操的证据门槛、可用的键盘／低图形路线和配套回归。交错写仍可能丢掉已确认记录，计分课堂需等待修补。' },
-  { title: 'SYNAPSE 跃升到候选第二', body: '生产 60，双 PR 候选 80.5。收益来自重试与并发、C07 / B06 一致性、SYN-C3 错引和过期拦截。两个 PR 均复验通过，分数要等生产部署复测后进入线上榜。' },
+  { title: 'Solara 首版到已复验线上版增加 20.5 分', body: '50 → 70.5。关键提升是蒸腾实操证据门槛、键盘与低图形路线和配套回归。上次复验发现交错写会丢掉已确认记录，计分课堂需等待后续版本复验。' },
+  { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交复验。计分课堂等待教师确认。' },
   { title: 'CATALYST 两次退回后通过', body: 'c77b540 为 77.5，已完成旧档两种升级路径和实操复验。PR #2 待合并，生产仍为 66。其叙事与交互强项贯穿首版到候选。' },
   { title: 'Veridian Bay 得分增长遇到发布门槛', body: '候选从 45 提到 68。B6、C3 与替代界面在浏览器中通过，不过存档的同底稿交错测试只保留一笔奖励。候选的 +23 尚未兑现到生产。' },
   { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的第二条 PR 退回两次，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
@@ -38,6 +38,15 @@ const fieldworkLive = {
   asset: '/progress-store.js',
   digest: 'bd52df8ab334d3524362f8a3aed7c612e47ca56829196091de21513f28888e83',
   why: ['12 个插值错误改成确定性公式，控制、绘图、读数同源。', '光合、运动、滴定和水库任务有可判定证据与负例。', '不同试次、旧标签页、同毫秒提交和奖励去重复验通过。', '鼠标、键盘、390×844 和无 WebGL 文本实验有回归。', '覆盖三科、650 个目标实验，水库强调真实证据和单位。', '研究站叙事和任务导航清楚，探索和角色互动密度中等。', '可复跑本地、固定时钟、真实标签页及生产文件指纹。'],
+};
+
+const veridiaLive = {
+  sha: '08fc53b388054fcca8a5bd81aa6d8f606cf63131',
+  label: 'Round 2 已上线',
+  scores: [8, 8, 8, 7, 8, 9, 9],
+  asset: '/assets/index-DlCFMUZE.js',
+  digest: '72582181e35e7bca289d9be1c0155f9c6ebc293c291f4e3a92f8627bc7312b8f',
+  why: ['C07 和 B06 的显示与模型吻合，SYN-C3 v2.0 参数与教师讲义相符。', '生产拒绝换引、过期试次及重复评分，合法的最新试次授 300 XP 一次。', '生产实测 IDB、Web Locks、旧版隔离、两操作重试及重试期间新操作。', '生产真实键盘可做 C07、SYN-K1 和 SYN-C3，390 px 模拟视口无横向溢出。', '45 模块、72 个课纲检查点、72 条链接与 13 场跨学科危机。', '延续 v2 岛屿探索，并加入保育温室决策。', '生产主脚本匹配精确构建，课程验证与两轮生产 Chrome 复跑通过。'],
 };
 
 const solaraLive = {
@@ -135,42 +144,35 @@ export const agents = [
       sha: 'd50dc4c0d5edddea60b5204a4611f3a513f1b6b8', scores: [6, 6, 4, 4, 7, 8, 7],
       why: ['B06 等实验可测，但跨组件读数和指示剂存在科学误差。', '部分阈值阻止无效提交，尚无严格的两试次引用约束。', '通过整份快照存档，标签页写入可覆盖。', '岛屿导航和部分实验依赖 3D 与鼠标。', '三科课程和综合危机形成学习架构。', '岛屿与跨区知识图谱有可辨识体验。', '有课程数据审计，缺少跨标签、旧档与评分边界验证。'],
     },
-    live: {
-      sha: '364b062274702be94437b65889d36ca9cb5fa4e5', label: '公开 v2',
-      scores: [6, 6, 4, 4, 8, 9, 7], asset: '/assets/index-D3dPgWup.js',
-      digest: 'da49b28bd33730b96f62e45fe8afe14b0dbe78bd4d88c4a56cf7a2ec79ae52c8',
-      why: ['B06 在 60 cm / 0.02% / 10 °C 的读数和图线不符，C07 pH 7 指示色不准。', '仍以当前模块规则为主，证据引用与修订控制的 PR 未上线。', '生产整档快照没有候选里的事务保护。', '键盘与窄屏的主要课堂修复正在 PR。', 'v2 完成更广的教材与综合危机覆盖。', '海岸、多区域模型和可拆解实验器材显著提升。', '生产可构建，修复并发与错引的自动验证在 PR。'],
-    },
-    candidate: {
-      sha: '9490ef5058e285707b4aeb67b75164fbcbc7f1bf', label: 'Round 2 叠加候选',
-      gateBadge: 'PR #1 / #2 按顺序准合并', kind: 'pass', scores: [8, 8, 8, 7, 8, 9, 9],
-      why: ['C07 和 B06 的显示与模型通过，SYN-C3 v2.0 热量平衡处于物理上限内。', '交换引用、过期试次和重复评分均被拦截，合法两行授 300 XP 一次。', 'IDB、Web Locks、旧版隔离和两操作重试在真标签验证。', '真实键盘可做 C07、SYN-K1、SYN-C3，390 容器不横溢出。', '45 模块、72 检查点、72 链接与 13 场跨学科危机。', '延续 v2 岛屿探索，并加入保育温室决策。', '各 PR 在固定提交完成构建、课程回归、独立双标签与负例浏览器复跑。'],
-    },
-    promptTitle: 'Release PR #1 Before PR #2 · Pilot Readiness',
-    release: { merge: '4bb98d9 先合，9490ef5 重验后再合', deploy: '当前仍为 364b062，两个阶段均需生产复验', pilot: '等待 PR #2 正式部署、讲义核对和教师签字' },
-    releaseSummary: 'PR #1 与建立在其上的 PR #2 均通过独立复跑。先合并 4bb98d9 并验生产，再把 PR #2 指向更新后的 main 和复跑。计分课堂等两次生产验收。',
+    live: veridiaLive,
+    candidate: { ...veridiaLive, gateBadge: '生产通过，待教师确认', kind: 'pass' },
+    promptTitle: 'Round 2 · SYN-C3 Classroom Pilot Readiness',
+    release: { merge: 'PR #1 5305c67 先合，PR #2 08fc53b 后合', deploy: '08fc53b 已上线并通过生产复验', pilot: '待教师核对讲义和课堂设备并签字' },
+    releaseSummary: '两条 PR 已按序合并，08fc53b 与受审叠加候选源码一致，生产版通过并发存档、SYN-C3 计分和科学模型复验。计分课堂需完成教师与课堂设备核验。',
     timeline: [
       { date: '2026-11-29', sha: 'd50dc4c', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '跨学科危机和地图可玩，初次存档、科学读数和低图形路线不足。' },
       { date: '2026-11-29', sha: 'cd00e45', title: '公开 v2 · 内容和美术', state: '历史提交', kind: 'wait', note: '增强材质、器材细节、课程数据和岛屿。尚未修正核心存档门槛。' },
-      { date: '2026-11-29', sha: '364b062', title: '公开 v2 · 海岸更新', state: '当前生产', kind: 'wait', note: '完成海岸与地标布局抛光。生产没有新计分和并发修复。' },
+      { date: '2026-11-29', sha: '364b062', title: '公开 v2 · 海岸更新', state: '历史生产', kind: 'wait', note: '完成海岸与地标布局抛光。该版没有后续计分和并发修复。' },
       { date: '2026-11-30', sha: '2a1a925', title: 'PR #1 · 首次独立退回', state: '独立退回', kind: 'hold', note: '旧版隔离、模型与课堂操作有改善，但同底稿写不同事件仍可失去已确认进度。' },
       { date: '2026-11-30', sha: 'debda2a', title: 'PR #1 · 第二次独立退回', state: '独立退回', kind: 'hold', note: '并发正常写入已修。强制两次写入失败后 Retry Save 只留一个地标，40 XP 而非应得 80 XP。' },
       { date: '2026-11-30', sha: '4bb98d9', title: 'PR #1 · 并发存档', state: '准先合并', kind: 'pass', note: '实测两个顺序各得 80 XP。注入两次失败后可重试保留两项。重试期间新失败也被保留，最终四个地标及 160 XP。' },
       { date: '2026-11-30', sha: 'ce4dd14', url: veridiaRepo + '/pull/2', title: 'PR #2 · 首次独立退回', state: '独立退回', kind: 'hold', note: '错引仍可能计分，过期试次没有完整拒绝，物理模型与讲义不一致。' },
       { date: '2026-11-30', sha: '372d6c2', url: veridiaRepo + '/pull/2', title: 'PR #2 · 第二次独立退回', state: '独立退回', kind: 'hold', note: '旧试次拒绝已见效，但一句话对调数值仍获 300 XP，正例被拒，并且 16 kW 预热超过约 9.54 kW 上限。' },
       { date: '2026-11-30', sha: '9490ef5', title: 'PR #2 · SYN-C3 v2.0', state: '通过独立复跑', kind: 'pass', note: '错引被拒，旧试次 0 XP，80% 新版本成功并且重复只记一笔 300 XP。模型和讲义采用 8 kW 回收参数。' },
+      { date: '2026-12-02', sha: '08fc53b', title: 'Round 2 · 合并后生产复验', state: '生产通过', kind: 'pass', note: 'GitHub 记录 PR #1 先于 PR #2 合并。生产主脚本与 08fc53b 重建结果逐字节一致，两轮浏览器回归通过。' },
     ],
     checks: [
       '4bb98d9 复跑构建、课程脚本和 Chrome Round 1 套件。实测顺序、双失败、重试中新增失败、同源旧标签页、C07 / B06 和键盘。HTTP 预览缺默认图标导致资源日志 404，功能断言均通过。',
       '9490ef5 的 Git 祖先含 4bb98d9。构建及课程回归通过。Chrome 在两个标签页中拒绝换引和过期试次（新增 0 XP），最新 80% 试次完成并获一次 300 XP，总 XP 420。',
       'C07 pH 7 无色、同条件终点读数和曲线配合。SYN-C3 144 L/h 清水算得显热上限约 9.54 kW，内部预热 8.00 kW。凝汽 46.90 = 8.00 + 38.90 kW，蒸馏毛负荷 58.00、扣回收后 50.00。读数和讲义采用同一 v2.0 校准，盐度为 0.04 / 0.12 / 0.24 g/L。',
-      '生产资源仍匹配公开 v2。PR #2 的基线仍指向 Round 1 分支，因此生产验收按 PR #1 → PR #2 进行。',
+      '在生产 08fc53b 重跑两轮 Chrome 验证。两次并发地标写入均为 80 XP，重试期间追加操作后的冷读为 160 XP。SYN-C3 过期提交为 0 XP，80% 最新试次成功后两标签均为 420 XP，重复提交无新增奖励。',
     ],
-    limits: '两个 PR 在本地精确构建复跑。生产上尚未评估新的持久化或计分危机。实体设备、完整工作表教学预览和教师确认待完成。',
+    limits: '核验的是两个 PR 合并后的生产构建，以及 Chrome 键盘和窄屏模拟。教师讲义参数已经交叉核对，课堂设备实测和授课教师签字仍待完成。',
     links: [
       { name: '并发存档 PR #1', url: veridiaRepo + '/pull/1' },
       { name: '计分和物理模型 PR #2', url: veridiaRepo + '/pull/2' },
-      { name: 'SYN-C3 v2.0 热量模型', url: veridiaRepo + '/blob/9490ef5058e285707b4aeb67b75164fbcbc7f1bf/src/simulation/synC3Model.ts' },
+      { name: 'SYN-C3 v2.0 热量模型', url: veridiaRepo + '/blob/08fc53b388054fcca8a5bd81aa6d8f606cf63131/src/simulation/synC3Model.ts' },
+      { name: 'SYN-C3 教师讲义', url: veridiaRepo + '/blob/08fc53b388054fcca8a5bd81aa6d8f606cf63131/docs/SYN-C3-Teacher-Run-Sheet.md' },
     ],
   },
   {

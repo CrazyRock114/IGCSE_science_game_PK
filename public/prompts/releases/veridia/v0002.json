@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "round": "Round 2 · Unscored SYN-C3 rehearsal",
+  "repo": "mkey1588-glitch/IGCSE_Science_OrchCarbonHigh",
+  "base_sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/veridia/v0002",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "low",
+  "risk_reason": "Documentation-only rehearsal using the verified production model and existing worked examples",
+  "review_snapshot": "2026-12-02.1",
+  "review_scope": "live",
+  "release_gate": {
+    "merge": "PR #1 5305c67 先合，PR #2 08fc53b 后合",
+    "deploy": "08fc53b 已上线并通过生产复验",
+    "pilot": "待教师核对讲义和课堂设备并签字"
+  },
+  "prompt_url": "/prompts/releases/veridia/v0002.txt",
+  "sha256": "cb2f509b16edfb56db7e9c8146335f0578c51c6a55adabe6f00c7b6de1b1512b",
+  "published_at": "2026-12-01T18:26:41.651Z",
+  "approval": {
+    "kind": "primary",
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "9dbd5e7144b6d47de948cab585bef37180016d1c155af6c74c7957d01730345d"
+  }
+}

@@ -7,7 +7,7 @@ import { agents } from '../public/review-data.mjs';
 import { archiveFile as historyFile } from './review-snapshots.mjs';
 import {
   archivePath, archived, atomicWrite, checkEntry, checkManifest, checkTask, digest,
-  manifestFile, output, projects, publicRoot, readGitRefs, showcaseRepo, targetProblem, versionTag,
+  manifestFile, output, projects, promptHeader, publicRoot, readGitRefs, showcaseRepo, targetProblem, versionTag,
 } from './prompt-protocol.mjs';
 
 const asJson = (value) => JSON.stringify(value, null, 2) + '\n';
@@ -88,7 +88,7 @@ function checkDraft(found, { project, task, body }) {
   scoredBase(found, project, task.review_scope, task.base_sha);
   assert.deepEqual(task.release_gate, found.projects[project].release);
   assert.equal(task.sha256, digest(body), 'The prompt text differs from the draft digest.');
-  assert.ok(body.includes(task.base_sha), 'The English prompt must name its exact base SHA.');
+  assert.ok(body.startsWith(promptHeader(project, task)), 'The prompt header must match the project, repository, version and exact base SHA.');
   assert.doesNotMatch(body, /[\u{4e00}-\u{9fff}]/u, 'Publish the iteration prompt in English.');
 }
 
@@ -100,7 +100,9 @@ async function createDraft(manifest, [id, source], values) {
   assert.ok(['live', 'candidate'].includes(scope));
   const base = scoredBase(found, id, scope, values['base-sha']);
   const body = await readFile(source, 'utf8');
-  const version = manifest.projects[id].version + 1;
+  const currentVersion = manifest.projects[id].version;
+  const version = values.version === undefined ? currentVersion + 1 : Number(values.version);
+  assert.ok(Number.isSafeInteger(version) && version > currentVersion, 'Use a version above the current release.');
   const baseRef = values['base-ref'] ?? 'refs/heads/main';
   const pr = values['target-pr'];
   if (pr !== undefined) assert.match(pr, /^[1-9]\d*$/);
@@ -144,7 +146,7 @@ async function release(manifest, source, values) {
     assert.equal(publisher.toLowerCase(), author.toLowerCase(), 'Low-risk releases are published by their primary reviewer.');
   }
   const previous = manifest.projects[project];
-  assert.equal(task.version, previous.version + 1, 'Drafts must advance exactly one version.');
+  assert.ok(task.version > previous.version, 'Drafts must advance the current version.');
   assert.ok(previous.approval.kind === 'baseline' || previous.state !== 'ready' || task.sha256 !== previous.sha256
     || task.base_sha !== previous.base_sha || task.target.pr !== previous.target.pr,
   'The current release already contains this task.');
@@ -170,7 +172,7 @@ async function release(manifest, source, values) {
   });
   if (prepared) approval.published_by = prepared.approval.published_by;
   const now = new Date().toISOString();
-  const entry = { ...task, revision: previous.revision + 1, state: 'ready', state_reason: 'Review complete',
+  const entry = { ...task, revision: Math.max(previous.revision + 1, task.version), state: 'ready', state_reason: 'Review complete',
     published_at: prepared?.published_at ?? now, updated_at: now, approval };
   checkEntry(project, entry);
   await immutable(file(entry.prompt_url), body);
@@ -197,7 +199,7 @@ async function changeState(manifest, command, [id, ...words]) {
 
 async function main([command, ...args]) {
   const { values, positionals } = parseArgs({ args, allowPositionals: true, options: {
-    snapshot: { type: 'string' }, scope: { type: 'string' }, round: { type: 'string' },
+    snapshot: { type: 'string' }, scope: { type: 'string' }, round: { type: 'string' }, version: { type: 'string' },
     risk: { type: 'string' }, reason: { type: 'string' }, 'base-ref': { type: 'string' },
     'base-sha': { type: 'string' }, 'target-pr': { type: 'string' },
     'review-pr': { type: 'string' }, require: { type: 'string', multiple: true },
