@@ -1,0 +1,29 @@
+{
+  "project": "fieldwork",
+  "author": "CrazyRock114",
+  "task": {
+    "version": 2,
+    "round": "Round 4 — Supervised Pilot Validation",
+    "repo": "CrazyRock114/IGCSE_science_game",
+    "base_sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+    "base_ref": "refs/heads/main",
+    "target": {
+      "mode": "new_pr",
+      "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0002",
+      "pr": null
+    },
+    "requires": [],
+    "risk": "high",
+    "risk_reason": "Validating classroom scoring, mixed-version saves, and readiness for a supervised pilot",
+    "review_snapshot": "2026-12-01.1",
+    "review_scope": "live",
+    "release_gate": {
+      "merge": "44a1eda 已进入 main",
+      "deploy": "生产 44a1eda，通过",
+      "pilot": "可开展有教师监考的小规模计分试点"
+    },
+    "prompt_url": "/prompts/releases/fieldwork/v0002.txt",
+    "sha256": "927115f67c17892334b9700fd238f552799dcfcf55ce155e8f723d0e73b5f702"
+  },
+  "body": "FIELDWORK Round 4 v0002 — Validate the supervised classroom pilot pack\n\nRepository: https://github.com/CrazyRock114/IGCSE_science_game\nProduction: https://igcse-science-game.vercel.app/\nPinned game base: 44a1eda3ea9799d5df6f90592a56778c1c14ff98 (refs/heads/main)\nReview snapshot: 2026-12-01.1\n\nGoal\nRun a synthetic, teacher-supervised dry run of the current three practicals and the reservoir capstone. Compare the observed game behavior with the existing bilingual teacher run sheet, student instructions, and anonymous feedback form. Preserve FIELDWORK's research-station context and its menu, keyboard, and text lab routes.\n\nScope\n- Inspect the existing materials in classroom-pilot/round-4 when they are available in the configured workspace. Preserve the originals and keep worked answers in teacher guidance. Record discrepancies and proposed corrections in a tracked classroom-pilot/round-4/pilot-validation.md. If the pack is unavailable in an isolated checkout, complete the game evidence and report the document check as pending. Keep locally owned DOCX files out of the submission unless their publication has been authorized.\n- Use disposable profiles and anonymous test data. Identify the exact browser or device and distinguish keyboard, viewport or touch emulation, and physical device observations.\n- Keep this submission focused on the validation note and any authorized classroom materials. If a formula, scoring, save, or navigation regression blocks the route, capture the minimal failing reproduction and hold that activity for a separate fix review. Preserve the accepted gameplay and save format.\n\nVerification\n1. Confirm the production app.js, progress-store.js, practical-titration.js, and practical-view.js against the pinned game SHA. Run npm run check and npm run build. Run the relevant existing browser suites and report any route or environment you could not exercise.\n2. Walk one guided and one independent route. For photosynthesis, record a matched comparison and a confounded pair. For motion, record the selected interval, its calculation and units, and a rejected answer using a wrong interval. For the reservoir capstone, record a valid recommendation backed by two evidence sets and a rejection with missing or wrong evidence. Record the checkpoints, thresholds actually shown, timings, and recovery steps needed by a teacher.\n3. Re-test the mixed-version titration gate with c921a82281e00897d60f51082b8f2159ccb8f0f4 and the pinned build. Run node scripts/check-mixed-titration-order.mjs to pin the same-millisecond ordering, then repeat both write orders with real same-origin tabs on isolated builds. If the new tab submits first, a later old-tab reset must leave the pale-pink 25.05 mL titre, the qualifying selection, completion, and one 20 XP award intact after reload. An unchanged replay adds 0 XP. If the old tab changes the evidence first, reject the stale submission, award 0 new XP, and leave the latest saved trial state intact. In the materials, distinguish the single titre from the 25.15 mL qualifying mean.\n4. Exercise keyboard-only input, a 390 × 844 viewport, and the text-lab route with WebGL disabled. Record one physical school-device observation if available. A device or materials check that could not be run remains pending.\n\nDelivery and release\nSubmit the validation note on the designated iteration branch and PR. Include exact SHA and production fingerprints, test commands and evidence, the three materials' readiness, and separate go or hold judgments for a synthetic dry run and a teacher-supervised scored pilot. The scored pilot requires verified material instructions, the accepted scoring and save cases, and teacher confirmation on the intended devices. This iteration is complete when the PR contains a reproducible validation note, including any remaining holds.\n"
+}
