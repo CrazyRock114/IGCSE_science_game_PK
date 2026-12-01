@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b22">
+  <meta name="description" content="五个 IGCSE 科学游戏的历史评分趋势、版本快照、返工和放行结论。">
+  <title>历史评分趋势 · IGCSE Science Lab</title>
+  <link rel="icon" href="/assets/mark.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body data-page="history">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="IGCSE Science Lab 首页"><span class="brand-mark" aria-hidden="true"></span><span>IGCSE<span class="brand-light"> / Science Lab</span></span></a>
+      <nav aria-label="主导航"><a href="/#projects">作品</a><a href="/#scores">评分</a><a href="/#evolution">演进</a><a href="/history.html" aria-current="page">历史趋势</a><a href="/#prompts">提示词</a></nav>
+      <a class="nav-report" href="/report.html">完整报告</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="report-hero">
+      <div class="wrap">
+        <h1>历史评分趋势</h1>
+        <p>按项目查看线上版和候选版的七维评分、名次变化与放行记录。</p>
+      </div>
+    </section>
+    <div class="wrap history-layout">
+      <div class="history-toolbar">
+        <div id="history-controls" class="filters" role="group" aria-label="选择历史评分项目"></div>
+        <button class="button outline" id="history-export" type="button" disabled>下载历史 CSV</button>
+      </div>
+      <p id="history-status" class="history-note" role="status">正在载入历史快照。</p>
+      <div id="history-content" hidden>
+        <figure class="history-chart">
+          <div class="history-heading">
+            <h2>加权总分趋势</h2>
+            <ul class="history-legend" aria-label="图例">
+              <li><span class="history-mark baseline" aria-hidden="true"></span>首版基线</li>
+              <li><span class="history-mark live" aria-hidden="true"></span>线上版</li>
+              <li><span class="history-mark candidate" aria-hidden="true"></span>候选版</li>
+            </ul>
+          </div>
+          <canvas id="history-chart" role="img" aria-describedby="history-chart-caption"></canvas>
+          <figcaption id="history-chart-caption" class="history-note">总分满分为 100。横轴按复验顺序，同日记录以序号区分。</figcaption>
+        </figure>
+        <section class="history-section" aria-labelledby="history-list-title">
+          <div class="history-heading">
+            <div>
+              <h2 id="history-list-title">历次快照</h2>
+              <p class="history-note">线上和候选各自按五个项目排名。首条快照与首版相比，之后与上一条同阶段记录相比。</p>
+            </div>
+          </div>
+          <div id="history-index"></div>
+        </section>
+        <section class="history-section" aria-labelledby="history-detail-title">
+          <div class="history-heading">
+            <h2 id="history-detail-title">快照明细</h2>
+            <label class="history-select">选择快照 <select id="history-snapshot"></select></label>
+          </div>
+          <p id="history-review" class="history-note" aria-live="polite"></p>
+          <div id="history-versions" class="history-versions"></div>
+          <div id="history-dimensions"></div>
+          <h3 class="history-release-title">放行结论</h3>
+          <div id="history-release"></div>
+        </section>
+      </div>
+      <noscript><p class="noscript">启用 JavaScript 可查看趋势与快照明细，或下载 <a href="/review-history.json">原始评分记录</a>。</p></noscript>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>IGCSE<span class="brand-light"> / Science Lab</span></span></a><a href="https://github.com/CrazyRock114/IGCSE_science_game_PK">展示站源码</a><p>独立版本评审 · JST</p></div></footer>
+</body>
+</html>

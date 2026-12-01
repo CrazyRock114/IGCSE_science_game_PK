@@ -1,4 +1,7 @@
 import { agents, findings, metrics, scopes, snapshotDate } from './review-data.mjs';
+import { rankVersions, score } from './review-scoring.mjs';
+import { compareHistory, historyScopes } from './review-history.mjs';
+import { drawHistoryChart } from './history-chart.mjs';
 
 const $ = (id) => document.getElementById(id);
 const html = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -10,12 +13,9 @@ const source = (agent, version) => version.url ?? url(agent) + '/commit/' + vers
 const sha = (agent, version) => '<a class="hash" href="' + html(source(agent, version))
   + '" aria-label="' + html(agent.name + ' 提交 ' + version.sha) + '">' + html(version.sha.slice(0, 7)) + '</a>';
 const badge = (label, kind) => '<span class="tag ' + html(kind) + '">' + html(label) + '</span>';
-const score = (values) => values.reduce((sum, value, i) => sum + value * metrics[i].weight, 0) / 10;
-const byScope = (scope) => agents.map((agent) => ({ agent, total: score(agent[scope].scores) }))
-  .sort((a, b) => b.total - a.total)
-  .map((row, index, rows) => ({
-    ...row, rank: rows.findIndex((other) => other.total === row.total) + 1,
-  }));
+const byScope = (scope) =>
+  rankVersions(agents.map(({ id, [scope]: version }) => ({ id, scores: version.scores })))
+    .map((row) => ({ ...row, agent: agents.find(({ id }) => id === row.id) }));
 const rankOf = (scope, id) => byScope(scope).find((row) => row.agent.id === id).rank;
 
 const wrapper = (table, name) => '<div tabindex="0" role="region" aria-label="' + html(name) + '" class="table-wrap">' + table + '</div>';
@@ -207,12 +207,12 @@ function evidenceCard(agent) {
     + '</div></details>';
 }
 
-function downloadCsv(filename, rows) {
+function downloadCsv(filename, rows, date = snapshotDate) {
   const csv = '\uFEFF' + rows.map((row) => row.map((value) => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
   const href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const anchor = document.createElement('a');
   anchor.href = href;
-  anchor.download = filename + '-' + snapshotDate + '.csv';
+  anchor.download = filename + '-' + date + '.csv';
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
@@ -251,5 +251,146 @@ function initReport() {
   ]));
 }
 
+const historyReleaseLabels = [
+  ['merge', '候选合并'],
+  ['deploy', '生产上线'],
+  ['pilot', '计分课堂'],
+];
+
+function rankChange(change) {
+  if (change === 0) return '名次持平';
+  return (change > 0 ? '上升 ' : '下降 ') + Math.abs(change) + ' 名';
+}
+
+function historyRank(version) {
+  return '<span class="history-rank"><strong>' + fmt(version.total) + '</strong> · 第 ' + version.rank + ' 名'
+    + '<small>分数 ' + delta(version.totalDelta) + ' · ' + rankChange(version.rankDelta) + '</small></span>';
+}
+
+function historyIndex(snapshots, agent) {
+  const table = '<table class="data-table history-index"><thead><tr>' + th('JST 快照')
+    + th('线上版', 'data-numeric') + th('候选版', 'data-numeric') + th('累计返工', 'data-numeric')
+    + '</tr></thead><tbody>' + [...snapshots].reverse().map(({ id, date, review, projects }) => {
+      const { live, candidate, reworks, reworkDelta } = projects[agent.id];
+      const status = !review ? '首批归档' : review.project === agent.id ? '本次复验' : '沿用上次';
+      const added = reworkDelta ? ' <small>(' + delta(reworkDelta) + ')</small>' : '';
+      return '<tr><th scope="row"><time datetime="' + date + '">' + date + '</time><small>第 ' + id.split('.').at(-1)
+        + ' 条 · ' + status + '</small></th><td data-numeric>' + historyRank(live) + '</td><td data-numeric>'
+        + historyRank(candidate) + '</td><td data-numeric>' + reworks + added + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  return wrapper(table, agent.name + ' 历次快照');
+}
+
+function versionCards(entry, agent) {
+  return historyScopes.map(({ id, label }) => {
+    const version = entry[id];
+    const exactSha = '<a class="hash" href="' + html(source(agent, version)) + '">' + html(version.sha) + '</a>';
+    return '<article class="history-version ' + id + '"><h3>' + label + '</h3><p>' + html(version.label)
+      + (version.gateBadge ? ' · ' + html(version.gateBadge) : '') + '</p><p>' + exactSha + '</p></article>';
+  }).join('');
+}
+
+function historyDimensions(baseline, { live, candidate }, comparison) {
+  function cell(version, i) {
+    const change = version.dimensionDeltas[i];
+    const style = change > 0 ? 'gain' : change < 0 ? 'history-down' : 'steady';
+    return '<td data-numeric>' + fmt(version.scores[i]) + ' <span class="' + style + '">(' + delta(change) + ')</span></td>';
+  }
+  const table = '<table class="data-table history-dimensions"><thead><tr>' + th('维度') + th('权重', 'data-numeric')
+    + th('首版', 'data-numeric') + th('线上版', 'data-numeric') + th('候选版', 'data-numeric') + '</tr></thead><tbody>'
+    + metrics.map(({ short, weight }, i) => '<tr>' + rowTitle(short) + numeric(weight + '%')
+      + numeric(fmt(baseline.scores[i])) + cell(live, i) + cell(candidate, i) + '</tr>').join('')
+    + '</tbody></table>';
+  return '<p class="history-note">各维度满分为 10。括号内为' + comparison + '的变化。</p>' + wrapper(table, '七维历史分数');
+}
+
+function historyReview(snapshot, selected) {
+  if (!snapshot.review) return '首批归档。保留 ' + snapshot.date + ' 已核验的评分与放行记录。';
+  const { project, scope, sha: observed, note } = snapshot.review;
+  const tested = agents.find(({ id }) => id === project);
+  const label = historyScopes.find(({ id }) => id === scope).label;
+  if (tested.id !== selected.id) return '本次复验 ' + html(tested.name) + ' 的' + label + '。所选项目沿用上次记录。';
+  const scored = snapshot.projects[project][scope].sha;
+  return label + '复验 · ' + sha(tested, { sha: observed }) + '。' + html(note)
+    + (scored === observed ? '' : ' 该阶段评分仍对应 ' + sha(tested, { sha: scored }) + '。');
+}
+
+function historyCsv(history, view) {
+  const headers = ['快照编号', '日期 JST', '作品', '阶段', '评分 SHA', ...metrics.map(({ name }) => name),
+    '总分', '较前分差', '名次', '较前名次上升', '累计返工', '新增返工', ...historyReleaseLabels.map(([, label]) => label),
+    '本次复验 SHA', '复验说明'];
+  const baseline = agents.map(({ name, id }) => {
+    const { sha: version, scores, total, rank } = view.baseline[id];
+    return ['首版基线', history.baseline.date, name, '首版', version, ...scores, total, '', rank, '', '', '', '', '', '', '', ''];
+  });
+  const recorded = view.snapshots.flatMap((snapshot) => agents.flatMap((agent) => {
+    const entry = snapshot.projects[agent.id];
+    return historyScopes.map(({ id: scope, label }) => {
+      const { sha: version, scores, total, totalDelta, rank, rankDelta } = entry[scope];
+      const review = snapshot.review?.project === agent.id && snapshot.review.scope === scope ? snapshot.review : null;
+      return [snapshot.id, snapshot.date, agent.name, label, version, ...scores, total, totalDelta, rank, rankDelta,
+        entry.reworks, entry.reworkDelta ?? '', ...historyReleaseLabels.map(([key]) => entry.release[key]),
+        review?.sha ?? '', review?.note ?? ''];
+    });
+  }));
+  return [headers, ...baseline, ...recorded];
+}
+
+async function initHistory() {
+  let history;
+  let view;
+  try {
+    const response = await fetch('/review-history.json');
+    if (!response.ok) throw new Error('History unavailable');
+    history = await response.json();
+    view = compareHistory(history);
+  } catch {
+    $('history-status').textContent = '历史记录载入失败，请刷新重试。';
+    return;
+  }
+
+  const { baseline, snapshots } = view;
+  const select = $('history-snapshot');
+  const canvas = $('history-chart');
+  const last = snapshots.at(-1);
+  let agent = agents[0];
+  const selection = () => snapshots[Number(select.value)];
+  function renderChart() {
+    const entry = selection().projects[agent.id];
+    canvas.setAttribute('aria-label', agent.name + '。首版 ' + fmt(baseline[agent.id].total) + ' 分。'
+      + selection().date + ' 线上版 ' + fmt(entry.live.total) + ' 分，候选版 ' + fmt(entry.candidate.total) + ' 分。');
+    drawHistoryChart(canvas, baseline[agent.id].total, snapshots.map(({ id, projects }) => ({
+      id, live: projects[agent.id].live.total, candidate: projects[agent.id].candidate.total,
+    })), Number(select.value));
+  }
+  function renderDetail() {
+    const snapshot = selection();
+    const current = snapshot.projects[agent.id];
+    $('history-review').innerHTML = historyReview(snapshot, agent);
+    $('history-versions').innerHTML = versionCards(current, agent);
+    $('history-dimensions').innerHTML = '<p class="history-note history-baseline">首个可玩提交 '
+      + sha(agent, baseline[agent.id]) + ' · ' + fmt(baseline[agent.id].total) + ' 分</p>'
+      + historyDimensions(baseline[agent.id], current, snapshot.comparedWith ? '上次同阶段' : '首版');
+    $('history-release').innerHTML = '<dl class="history-gates">' + historyReleaseLabels.map(([key, label]) =>
+      '<div><dt>' + label + '</dt><dd>' + html(current.release[key]) + '</dd></div>').join('') + '</dl>';
+    renderChart();
+  }
+
+  select.replaceChildren(...snapshots.map(({ id }, index) => new Option(id, index)).reverse());
+  select.value = snapshots.length - 1;
+  $('history-content').hidden = false;
+  controlGroup('history-controls', agents.map(({ id, short }) => ({ id, label: short })), agent.id, (id) => {
+    agent = agents.find((entry) => entry.id === id);
+    $('history-status').textContent = agent.name + ' · ' + snapshots.length + ' 个已存快照';
+    $('history-index').innerHTML = historyIndex(snapshots, agent);
+    renderDetail();
+  });
+  select.addEventListener('change', renderDetail);
+  new ResizeObserver(renderChart).observe(canvas);
+  $('history-export').disabled = false;
+  $('history-export').addEventListener('click', () => downloadCsv('igcse-review-history', historyCsv(history, view), last.date));
+}
+
 if (document.body.dataset.page === 'home') initHome();
 if (document.body.dataset.page === 'report') initReport();
+if (document.body.dataset.page === 'history') initHistory();

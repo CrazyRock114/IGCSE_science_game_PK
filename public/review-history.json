@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "rubric": [
+    {
+      "name": "科学模型与读数",
+      "weight": 20
+    },
+    {
+      "name": "实操与计分有效性",
+      "weight": 20
+    },
+    {
+      "name": "存档与并发可靠性",
+      "weight": 15
+    },
+    {
+      "name": "课堂可达性",
+      "weight": 15
+    },
+    {
+      "name": "课纲覆盖与教学深度",
+      "weight": 10
+    },
+    {
+      "name": "游戏体验",
+      "weight": 10
+    },
+    {
+      "name": "工程与回归可验证性",
+      "weight": 10
+    }
+  ],
+  "baseline": {
+    "date": "2026-12-01",
+    "projects": {
+      "fieldwork": {
+        "sha": "b5d5695eac40cbeeb8a9ce6ee0d8a3cf96daaa01",
+        "scores": [
+          7,
+          6,
+          3,
+          8,
+          9,
+          7,
+          7
+        ]
+      },
+      "catalyst": {
+        "sha": "8ee5538ac546986ba205ef8390195cc015e91efb",
+        "scores": [
+          6,
+          4,
+          4,
+          4,
+          8,
+          9,
+          6
+        ]
+      },
+      "veridia": {
+        "sha": "d50dc4c0d5edddea60b5204a4611f3a513f1b6b8",
+        "scores": [
+          6,
+          6,
+          4,
+          4,
+          7,
+          8,
+          7
+        ]
+      },
+      "bay": {
+        "sha": "a2ba05dc7275c8ab660dea0a1445a2bebb7b1987",
+        "scores": [
+          5,
+          3,
+          3,
+          3,
+          7,
+          8,
+          5
+        ]
+      },
+      "solara": {
+        "sha": "920c44d97b4753e28c111e2da71452c026112bf4",
+        "scores": [
+          5,
+          4,
+          4,
+          4,
+          7,
+          8,
+          5
+        ]
+      }
+    }
+  },
+  "snapshots": [
+    {
+      "id": "2026-12-01.1",
+      "date": "2026-12-01",
+      "review": null,
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线",
+            "gateBadge": "生产已复验"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "44a1eda 已进入 main",
+            "deploy": "生产 44a1eda，通过",
+            "pilot": "可开展有教师监考的小规模计分试点"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "097449e9addb93d7f23becee06049f3949053a61",
+            "scores": [
+              7,
+              6,
+              5,
+              5,
+              8,
+              9,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+            "scores": [
+              8,
+              8,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 候选",
+            "gateBadge": "PR #2 合并复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "同意合并 PR #2 的 c77b540",
+            "deploy": "生产仍是 097449e，合并部署后验指纹",
+            "pilot": "先验证 1.1 生产再跑限量计分路线"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "364b062274702be94437b65889d36ca9cb5fa4e5",
+            "scores": [
+              6,
+              6,
+              4,
+              4,
+              8,
+              9,
+              7
+            ],
+            "label": "公开 v2"
+          },
+          "candidate": {
+            "sha": "9490ef5058e285707b4aeb67b75164fbcbc7f1bf",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 叠加候选",
+            "gateBadge": "PR #1 / #2 按顺序准合并"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "4bb98d9 先合，9490ef5 重验后再合",
+            "deploy": "当前仍为 364b062，两个阶段均需生产复验",
+            "pilot": "等待 PR #2 正式部署、讲义核对和教师签字"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "f939d594bac9a0e951bcbdab0a1c14a6c149abb0",
+            "scores": [
+              7,
+              7,
+              5,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 候选",
+            "gateBadge": "PR #1 暂缓：存档"
+          },
+          "reworks": 1,
+          "release": {
+            "merge": "PR #1 暂缓，需修交错存档",
+            "deploy": "生产没有 Round 1 修复",
+            "pilot": "仅适合非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+            "scores": [
+              7,
+              7,
+              5,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+            "scores": [
+              7,
+              7,
+              5,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 1,
+          "release": {
+            "merge": "Round 1 已合并，后续存档修复待开 PR",
+            "deploy": "19a118d 已在生产，练习路线可用",
+            "pilot": "同底稿交错修补并复验之前暂缓"
+          }
+        }
+      }
+    }
+  ]
+}

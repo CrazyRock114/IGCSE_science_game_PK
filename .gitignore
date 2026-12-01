@@ -1,2 +1,4 @@
 .DS_Store
 .vercel/
+public/.review-history.lock
+public/.review-history.*.tmp
