@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "projects": {
+    "fieldwork": {
+      "version": 1,
+      "revision": 1,
+      "round": "Round 4 · Classroom Pilot",
+      "state": "hold",
+      "state_reason": "Enrollment baseline imported from the published review",
+      "published_at": "2026-12-01T15:25:18.083Z",
+      "updated_at": "2026-12-01T15:25:18.083Z",
+      "repo": "CrazyRock114/IGCSE_science_game",
+      "base_sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+      "base_ref": "refs/heads/main",
+      "target": {
+        "mode": "new_pr",
+        "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0001",
+        "pr": null
+      },
+      "requires": [],
+      "risk": "high",
+      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+      "review_snapshot": "2026-12-01.1",
+      "review_scope": "candidate",
+      "approval": {
+        "kind": "baseline"
+      },
+      "release_gate": {
+        "merge": "44a1eda 已进入 main",
+        "deploy": "生产 44a1eda，通过",
+        "pilot": "可开展有教师监考的小规模计分试点"
+      },
+      "prompt_url": "/prompts/releases/fieldwork/v0001.txt",
+      "sha256": "c47c665bd9c955152d4695c75857d8db5dad09912fd9c1c05970fac10477883f"
+    },
+    "catalyst": {
+      "version": 1,
+      "revision": 1,
+      "round": "Release Round 1.1 · Then Start Round 2",
+      "state": "hold",
+      "state_reason": "Enrollment baseline imported from the published review",
+      "published_at": "2026-12-01T15:25:18.083Z",
+      "updated_at": "2026-12-01T15:25:18.083Z",
+      "repo": "mkey1588-glitch/IGCSE_Science",
+      "base_sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+      "base_ref": "refs/heads/claude/round-1-1",
+      "target": {
+        "mode": "existing_pr",
+        "ref": "refs/heads/claude/round-1-1",
+        "pr": 2
+      },
+      "requires": [],
+      "risk": "high",
+      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+      "review_snapshot": "2026-12-01.1",
+      "review_scope": "candidate",
+      "approval": {
+        "kind": "baseline"
+      },
+      "release_gate": {
+        "merge": "同意合并 PR #2 的 c77b540",
+        "deploy": "生产仍是 097449e，合并部署后验指纹",
+        "pilot": "先验证 1.1 生产再跑限量计分路线"
+      },
+      "prompt_url": "/prompts/releases/catalyst/v0001.txt",
+      "sha256": "76172ea169ce0d5a504e7657b316407d853e460bf5eba3565c1d99b4b6d47b98"
+    },
+    "veridia": {
+      "version": 1,
+      "revision": 1,
+      "round": "Release PR #1 Before PR #2 · Pilot Readiness",
+      "state": "hold",
+      "state_reason": "Enrollment baseline imported from the published review",
+      "published_at": "2026-12-01T15:25:18.083Z",
+      "updated_at": "2026-12-01T15:25:18.083Z",
+      "repo": "mkey1588-glitch/IGCSE_Science_OrchCarbonHigh",
+      "base_sha": "9490ef5058e285707b4aeb67b75164fbcbc7f1bf",
+      "base_ref": "refs/heads/round-2/conservatory-evidence-crisis",
+      "target": {
+        "mode": "existing_pr",
+        "ref": "refs/heads/round-2/conservatory-evidence-crisis",
+        "pr": 2
+      },
+      "requires": [],
+      "risk": "high",
+      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+      "review_snapshot": "2026-12-01.1",
+      "review_scope": "candidate",
+      "approval": {
+        "kind": "baseline"
+      },
+      "release_gate": {
+        "merge": "4bb98d9 先合，9490ef5 重验后再合",
+        "deploy": "当前仍为 364b062，两个阶段均需生产复验",
+        "pilot": "等待 PR #2 正式部署、讲义核对和教师签字"
+      },
+      "prompt_url": "/prompts/releases/veridia/v0001.txt",
+      "sha256": "ca578d7e3ea70cb12a9fe9aaaa90d730f6d0be8a034973ca89f6b099d1cd1c70"
+    },
+    "bay": {
+      "version": 1,
+      "revision": 1,
+      "round": "Round 1.1 · Save Both Confirmed Rewards",
+      "state": "hold",
+      "state_reason": "Enrollment baseline imported from the published review",
+      "published_at": "2026-12-01T15:25:18.083Z",
+      "updated_at": "2026-12-01T15:25:18.083Z",
+      "repo": "mkey1588-glitch/IGCSE_Science_4CarbonHigh",
+      "base_sha": "f939d594bac9a0e951bcbdab0a1c14a6c149abb0",
+      "base_ref": "refs/heads/round-1/trustworthy-practical-credit",
+      "target": {
+        "mode": "existing_pr",
+        "ref": "refs/heads/round-1/trustworthy-practical-credit",
+        "pr": 1
+      },
+      "requires": [],
+      "risk": "high",
+      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+      "review_snapshot": "2026-12-01.1",
+      "review_scope": "candidate",
+      "approval": {
+        "kind": "baseline"
+      },
+      "release_gate": {
+        "merge": "PR #1 暂缓，需修交错存档",
+        "deploy": "生产没有 Round 1 修复",
+        "pilot": "仅适合非计分试玩"
+      },
+      "prompt_url": "/prompts/releases/bay/v0001.txt",
+      "sha256": "c3bd9f9d43f62e26faed33426aeadff63f3cec1e9c0676144b0a5381e95ef252"
+    },
+    "solara": {
+      "version": 1,
+      "revision": 1,
+      "round": "Round 1.1 · Make Production Saves Durable",
+      "state": "hold",
+      "state_reason": "Enrollment baseline imported from the published review",
+      "published_at": "2026-12-01T15:25:18.083Z",
+      "updated_at": "2026-12-01T15:25:18.083Z",
+      "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+      "base_sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+      "base_ref": "refs/heads/main",
+      "target": {
+        "mode": "new_pr",
+        "ref": "refs/heads/codex/igcse-prompts/solara/v0001",
+        "pr": null
+      },
+      "requires": [],
+      "risk": "high",
+      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+      "review_snapshot": "2026-12-01.1",
+      "review_scope": "candidate",
+      "approval": {
+        "kind": "baseline"
+      },
+      "release_gate": {
+        "merge": "Round 1 已合并，后续存档修复待开 PR",
+        "deploy": "19a118d 已在生产，练习路线可用",
+        "pilot": "同底稿交错修补并复验之前暂缓"
+      },
+      "prompt_url": "/prompts/releases/solara/v0001.txt",
+      "sha256": "d9b49674c7ee44d961a20a814b3a2238d570beabbac5e703b74964a624693869"
+    }
+  }
+}

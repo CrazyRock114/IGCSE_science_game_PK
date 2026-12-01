@@ -3,5 +3,11 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "public",
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/prompts/manifest.json",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
 }

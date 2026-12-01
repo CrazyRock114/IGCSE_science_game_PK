@@ -1,0 +1,168 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { selectIndependentReview } from './prompt-release.mjs';
+import { runPromptCommand } from './prompt-runner.mjs';
+import { archivePath, digest, manifestFile, manifestPath, output, parseRefs, projects, publicRoot, versionTag } from './prompt-protocol.mjs';
+
+const source = resolve(process.argv[2] ?? '.');
+const project = 'fieldwork';
+const repo = projects[project];
+const original = JSON.parse(await readFile(new URL('.' + archivePath(project, 1, 'json'), publicRoot), 'utf8'));
+const body = await readFile(new URL('.' + archivePath(project, 1), publicRoot));
+const nowIso = new Date(Date.parse(original.published_at) + 1_000).toISOString();
+let clock = Date.parse(nowIso);
+const fixture = await mkdtemp(join(tmpdir(), 'fieldwork-prompt-flow-'));
+const remote = join(fixture, 'fieldwork.git');
+const checkout = join(fixture, 'worktree');
+const runGit = (directory, ...args) => output('git', args, directory).trim();
+const git = (...args) => runGit(checkout, ...args);
+const bare = (...args) => runGit(fixture, '--git-dir=' + remote, ...args);
+const feed = JSON.parse(await readFile(manifestFile, 'utf8'));
+const baseline = { ...original, revision: 1, state: 'hold', state_reason: 'Historical enrollment', updated_at: original.published_at };
+feed.projects[project] = baseline;
+
+const server = createServer((request, response) => {
+  if (request.url === manifestPath) {
+    response.setHeader('Content-Type', 'application/json');
+    response.end(JSON.stringify(feed));
+  } else if (request.url === feed.projects[project].prompt_url) {
+    response.end(body);
+  } else {
+    response.writeHead(404).end();
+  }
+});
+
+function issue(version) {
+  return { ...baseline, version, revision: version, state: 'ready', state_reason: 'Isolated workflow fixture',
+    updated_at: nowIso, published_at: nowIso,
+    target: { mode: 'new_pr', ref: 'refs/heads/codex/igcse-prompts/' + project + '/' + versionTag(version), pr: null },
+    prompt_url: archivePath(project, version),
+    approval: { kind: 'dual', primary: 'primary-fixture', draft_sha256: digest(body),
+      independent: { login: 'independent-fixture', pr: 1, review_id: 4, head: original.base_sha } },
+  };
+}
+
+try {
+  runGit(fixture, 'clone', '--bare', '--no-hardlinks', '--quiet', source, remote);
+  bare('cat-file', '-e', original.base_sha + '^{commit}');
+  bare('update-ref', original.base_ref, original.base_sha);
+  runGit(fixture, 'clone', '--quiet', remote, checkout);
+  git('switch', '--detach', '--quiet', original.base_sha);
+  assert.equal(git('rev-parse', 'HEAD'), original.base_sha);
+  git('-c', 'user.name=Isolated Prompt QA', '-c', 'user.email=prompt-qa@example.invalid',
+    'commit', '--allow-empty', '--quiet', '-m', 'Exercise the isolated release checkpoint');
+  const work = git('rev-parse', 'HEAD');
+  assert.notEqual(work, original.base_sha);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  async function get(path) {
+    const response = await fetch(origin + path);
+    assert.ok(response.ok);
+    return response;
+  }
+
+  const prNumber = 42;
+  const context = {
+    project, stateDir: join(fixture, 'state'), now: () => clock,
+    readManifest: async () => (await get(manifestPath)).json(),
+    readPrompt: async (path) => Buffer.from(await (await get(path)).arrayBuffer()),
+    readRefs: (entry) => parseRefs(git('ls-remote', remote, entry.base_ref, entry.target.ref)),
+    checkCommit: (entry, sha) => {
+      assert.equal(git('rev-parse', 'HEAD'), sha);
+      git('merge-base', '--is-ancestor', entry.base_sha, sha);
+    },
+    readPr: (_repo, number) => {
+      assert.equal(Number(number), prNumber);
+      const entry = feed.projects[project];
+      return {
+        number: prNumber, state: 'open', body: 'IGCSE-PROMPT fieldwork:' + versionTag(entry.version),
+        head: { sha: bare('rev-parse', entry.target.ref), ref: entry.target.ref.slice('refs/heads/'.length), repo: { full_name: repo } },
+        base: { ref: entry.base_ref.slice('refs/heads/'.length), repo: { full_name: repo } },
+      };
+    },
+  };
+  const command = (name, ...args) => runPromptCommand(context, name, args);
+  assert.equal((await command('claim')).status, 'hold');
+
+  const v2 = issue(2);
+  feed.projects[project] = v2;
+  bare('fetch', '--quiet', checkout, work);
+  bare('update-ref', v2.base_ref, work);
+  const stale = await command('claim');
+  assert.equal(stale.status, 'stale_sha');
+  assert.equal(stale.actual_sha, work);
+  assert.equal(stale.expected_sha, original.base_sha);
+  bare('update-ref', v2.base_ref, original.base_sha, work);
+
+  const claims = await Promise.all([command('claim'), command('claim')]);
+  assert.deepEqual(claims.map(({ status }) => status).sort(), ['busy', 'claimed']);
+  const first = claims.find(({ status }) => status === 'claimed');
+  assert.equal(first.task_id, 'fieldwork:v0002');
+  assert.equal(first.base_sha, original.base_sha);
+  assert.deepEqual(await readFile(first.prompt_file), body);
+  assert.equal((await command('verify', first.lease)).status, 'verified');
+  assert.equal((await command('prepare', first.lease, work)).status, 'prepared');
+  git('push', '--quiet', remote, work + ':' + first.target.ref);
+  assert.equal((await command('claim')).status, 'busy');
+
+  clock += 31 * 60_000;
+  const resumed = await command('claim');
+  assert.equal(resumed.status, 'resumed');
+  assert.equal(resumed.task_id, first.task_id);
+  assert.equal(resumed.prepared_sha, work);
+  assert.equal(resumed.pushed, true);
+  assert.notEqual(resumed.lease, first.lease);
+  assert.equal((await command('verify', first.lease)).status, 'lost_lease');
+  const done = await command('finish', resumed.lease, String(prNumber));
+  assert.equal(done.status, 'completed');
+  assert.equal(done.sha, work);
+  const duplicate = await command('claim');
+  assert.equal(duplicate.status, 'duplicate');
+  assert.equal(duplicate.completion.sha, work);
+  assert.equal(duplicate.completion.pr, 'https://github.com/' + repo + '/pull/' + prNumber);
+
+  const v3 = issue(3);
+  feed.projects[project] = v3;
+  const inProgress = await command('claim');
+  assert.equal(inProgress.status, 'claimed');
+  assert.equal((await command('pause', inProgress.lease)).status, 'paused');
+  const saved = await command('claim');
+  assert.equal(saved.status, 'resumed');
+  assert.equal(saved.task_id, inProgress.task_id);
+  feed.projects[project] = { ...v3, revision: 4, state: 'revoked', state_reason: 'Withdrawal fixture', updated_at: new Date(clock).toISOString() };
+  assert.equal((await command('verify', saved.lease)).status, 'revoked');
+  assert.equal((await command('prepare', saved.lease, work)).status, 'revoked');
+  assert.equal(git('ls-remote', remote, v3.target.ref), '');
+  feed.projects[project] = v3;
+  assert.equal((await command('claim')).status, 'stale_feed');
+
+  const review = { id: 13, user: { login: 'independent-fixture' }, state: 'APPROVED', commit_id: original.base_sha,
+    body: 'IGCSE-PROMPT-REVIEW fieldwork v0002 ' + v2.sha256
+      + '\nPositive: Valid ref submitted once.\nNegative: Moving ref blocked.\nScope: Pinned FIELDWORK checkout.' };
+  const reviewContext = { project, task: v2, author: 'primary-fixture', head: original.base_sha,
+    eligible: new Set(['primary-fixture', 'independent-fixture']) };
+  assert.equal(selectIndependentReview({ ...reviewContext, reviews: [review] }).id, 13);
+  assert.throws(() => selectIndependentReview({ ...reviewContext, reviews: [{ ...review, user: { login: reviewContext.author } }] }), /distinct eligible/);
+  assert.throws(() => selectIndependentReview({ ...reviewContext, head: work, reviews: [review] }), /exact draft head/);
+  assert.throws(() => selectIndependentReview({ ...reviewContext, reviews: [{ ...review, body: review.body.split('\n')[0] }] }), /evidence/);
+  assert.throws(() => selectIndependentReview({ ...reviewContext, reviews: [review, { ...review, id: 14, state: 'CHANGES_REQUESTED' }] }), /requested changes/);
+  console.log(JSON.stringify({
+    source_sha: original.base_sha,
+    claim: 'one claimed and one busy with verified prompt bytes',
+    duplicate: 'completed branch and PR receipt reused',
+    stale_sha: 'moving local remote head blocked',
+    resume: 'same prepared Git commit recovered after push and lease expiry',
+    revoke: 'active lease stopped and old feed rejected',
+    independent_review: 'separate reviewer and exact head required in fixture',
+    environment: 'real FIELDWORK Git clone, loopback HTTP, simulated GitHub review and PR receipts',
+  }, null, 2));
+} finally {
+  server.closeAllConnections();
+  await new Promise((resolve) => server.close(resolve));
+  await rm(fixture, { recursive: true, force: true });
+}

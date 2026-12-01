@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "round": "Round 1.1 · Save Both Confirmed Rewards",
+  "published_at": "2026-12-01T15:25:18.083Z",
+  "repo": "mkey1588-glitch/IGCSE_Science_4CarbonHigh",
+  "base_sha": "f939d594bac9a0e951bcbdab0a1c14a6c149abb0",
+  "base_ref": "refs/heads/round-1/trustworthy-practical-credit",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/round-1/trustworthy-practical-credit",
+    "pr": 1
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+  "review_snapshot": "2026-12-01.1",
+  "review_scope": "candidate",
+  "approval": {
+    "kind": "baseline"
+  },
+  "release_gate": {
+    "merge": "PR #1 暂缓，需修交错存档",
+    "deploy": "生产没有 Round 1 修复",
+    "pilot": "仅适合非计分试玩"
+  },
+  "prompt_url": "/prompts/releases/bay/v0001.txt",
+  "sha256": "c3bd9f9d43f62e26faed33426aeadff63f3cec1e9c0676144b0a5381e95ef252"
+}

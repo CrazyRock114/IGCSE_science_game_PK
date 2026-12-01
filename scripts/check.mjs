@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { agents, findings, metrics, scopes, snapshotDate } from '../public/review-data.mjs';
 import { compareHistory, historyScopes } from '../public/review-history.mjs';
 import { archiveFile, captureBaseline, captureProjects, rubric, snapshotId, validDate } from './review-snapshots.mjs';
+import { archivePath, archived, checkEntry, checkManifest, digest, manifestFile, output, publicRoot } from './prompt-protocol.mjs';
 
 assert.ok(validDate(snapshotDate));
 assert.equal(agents.length, 5);
@@ -23,11 +25,6 @@ for (const agent of agents) {
   assert.ok(agent.timeline.length >= 3);
   assert.ok(agent.timeline.some((entry) => agent.first.sha.startsWith(entry.sha)));
   assert.ok(agent.timeline.some((entry) => agent.candidate.sha.startsWith(entry.sha)));
-  const prompt = await readFile(new URL('../public/prompts/' + agent.id + '.txt', import.meta.url), 'utf8');
-  assert.ok(prompt.includes(agent.candidate.sha), agent.id + ' prompt must target its candidate');
-  assert.ok(prompt.includes(agent.liveUrl), agent.id + ' prompt must include production');
-  assert.doesNotMatch(prompt, /[\u{4e00}-\u{9fff}]/u);
-  assert.ok(prompt.length > 1200);
   await access(new URL('../public/assets/projects/' + agent.id + '.webp', import.meta.url));
 }
 
@@ -89,8 +86,36 @@ assert.equal(comparison.live.rankDelta, 0);
 assert.equal(comparison.live.totalDelta, 0);
 assert.equal(comparison.reworkDelta, 1);
 
+const feed = JSON.parse(await readFile(manifestFile, 'utf8'));
+checkManifest(feed);
+const reviewed = new Map(history.snapshots.map((entry) => [entry.id, entry]));
+for (const [id, current] of Object.entries(feed.projects)) {
+  const latest = await readFile(new URL('prompts/' + id + '.txt', publicRoot));
+  assert.equal(digest(latest), current.sha256, 'The fixed TXT link must match the issued version.');
+  for (let version = 1; version <= current.version; version += 1) {
+    const metadata = JSON.parse(await readFile(new URL('.' + archivePath(id, version, 'json'), publicRoot), 'utf8'));
+    const text = await readFile(new URL('.' + archivePath(id, version), publicRoot), 'utf8');
+    assert.equal(metadata.version, version);
+    const state = metadata.approval.kind === 'baseline' ? 'hold' : 'ready';
+    checkEntry(id, { ...metadata, revision: version, state, state_reason: 'Archived issuance', updated_at: metadata.published_at });
+    assert.equal(digest(text), metadata.sha256);
+    assert.ok(text.includes(metadata.base_sha), id + ' prompt must name its pinned base.');
+    assert.doesNotMatch(text, /[\u{4e00}-\u{9fff}]/u);
+    const evidence = reviewed.get(metadata.review_snapshot);
+    const scope = metadata.review_scope;
+    assert.ok(evidence);
+    assert.ok(evidence.projects[id][scope].sha === metadata.base_sha
+      || (evidence.review?.project === id && evidence.review.scope === scope && evidence.review.sha === metadata.base_sha));
+    assert.deepEqual(evidence.projects[id].release, metadata.release_gate);
+    if (version === current.version) assert.deepEqual(metadata, archived(current));
+  }
+}
+const archivedChanges = output('git', ['diff', '--name-only', '--diff-filter=DMR', 'HEAD', '--', 'public/prompts/releases'],
+  fileURLToPath(new URL('../', import.meta.url))).trim();
+assert.equal(archivedChanges, '', 'Previously committed prompt versions are immutable.');
+
 assert.ok(findings.length > 0);
-for (const path of ['index.html', 'report.html', 'history.html', 'styles.css', 'app.mjs', 'assets/mark.png', 'assets/fieldwork-outpost.webp']) {
+for (const path of ['index.html', 'report.html', 'history.html', 'styles.css', 'app.mjs', 'assets/mark.png', 'assets/fieldwork-outpost.webp', 'prompts/scheduled-agent.txt']) {
   await access(new URL('../public/' + path, import.meta.url));
 }
-console.log('Validated current rankings, ' + history.snapshots.length + ' archived snapshots, both stage comparisons, release records and 5 English prompts.');
+console.log('Validated current rankings, ' + history.snapshots.length + ' scoring snapshots, release records and 5 versioned prompt feeds.');

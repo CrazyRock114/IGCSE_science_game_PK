@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "round": "Release PR #1 Before PR #2 · Pilot Readiness",
+  "published_at": "2026-12-01T15:25:18.083Z",
+  "repo": "mkey1588-glitch/IGCSE_Science_OrchCarbonHigh",
+  "base_sha": "9490ef5058e285707b4aeb67b75164fbcbc7f1bf",
+  "base_ref": "refs/heads/round-2/conservatory-evidence-crisis",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/round-2/conservatory-evidence-crisis",
+    "pr": 2
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+  "review_snapshot": "2026-12-01.1",
+  "review_scope": "candidate",
+  "approval": {
+    "kind": "baseline"
+  },
+  "release_gate": {
+    "merge": "4bb98d9 先合，9490ef5 重验后再合",
+    "deploy": "当前仍为 364b062，两个阶段均需生产复验",
+    "pilot": "等待 PR #2 正式部署、讲义核对和教师签字"
+  },
+  "prompt_url": "/prompts/releases/veridia/v0001.txt",
+  "sha256": "ca578d7e3ea70cb12a9fe9aaaa90d730f6d0be8a034973ca89f6b099d1cd1c70"
+}

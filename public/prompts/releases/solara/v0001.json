@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "round": "Round 1.1 · Make Production Saves Durable",
+  "published_at": "2026-12-01T15:25:18.083Z",
+  "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+  "base_sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/solara/v0001",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+  "review_snapshot": "2026-12-01.1",
+  "review_scope": "candidate",
+  "approval": {
+    "kind": "baseline"
+  },
+  "release_gate": {
+    "merge": "Round 1 已合并，后续存档修复待开 PR",
+    "deploy": "19a118d 已在生产，练习路线可用",
+    "pilot": "同底稿交错修补并复验之前暂缓"
+  },
+  "prompt_url": "/prompts/releases/solara/v0001.txt",
+  "sha256": "d9b49674c7ee44d961a20a814b3a2238d570beabbac5e703b74964a624693869"
+}

@@ -2,3 +2,4 @@
 .vercel/
 public/.review-history.lock
 public/.review-history.*.tmp
+.prompt-release.lock

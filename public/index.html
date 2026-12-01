@@ -68,13 +68,20 @@
 
     <section id="prompts" class="section prompt-band" aria-labelledby="prompts-title">
       <div class="wrap">
-        <div class="section-heading"><div><h2 id="prompts-title">下一轮迭代提示词</h2><p>按最新候选或生产提交编写。可复制完整英文任务，或下载纯文本。</p></div></div>
+        <div class="section-heading">
+          <div><h2 id="prompts-title">下一轮迭代提示词</h2><p>查看已发布指令的版本、更新时间和领取状态。</p></div>
+          <div class="prompt-resources"><a href="/prompts/manifest.json">发布清单</a><a href="/prompts/scheduled-agent.txt">定时任务模板</a></div>
+        </div>
         <div class="prompt-layout">
           <div id="prompt-controls" class="prompt-nav" role="group" aria-label="选择提示词项目"></div>
           <div class="prompt-pane">
             <div class="prompt-top">
               <div><p id="prompt-project" class="micro"></p><h3 id="prompt-title"></h3></div>
-              <div class="prompt-actions"><button id="copy-prompt" class="button primary" type="button" disabled>复制英文提示词</button><a id="download-prompt" class="button outline" download>下载 TXT</a></div>
+              <div class="prompt-actions">
+                <label class="prompt-version">档案版本 <select id="prompt-version" disabled></select></label>
+                <button id="copy-prompt" class="button primary" type="button" disabled>复制英文提示词</button>
+                <a id="download-prompt" class="button outline" download>下载 TXT</a>
+              </div>
             </div>
             <p id="prompt-status" class="prompt-status" role="status"></p>
             <pre id="prompt-text" class="prompt-text" lang="en" tabindex="0" aria-label="英文迭代提示词"></pre>

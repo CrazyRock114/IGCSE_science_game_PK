@@ -32,3 +32,11 @@ node scripts/check.mjs
 `public/review-history.json` 追加保存全部五个项目在当时的两阶段数据。首批归档来自 2026 年 12 月 1 日已有的完整横评。后续同日复验按追加顺序编号。首条名次和分差以首版为参照，之后以同阶段的上一条快照为参照。即便结果持平，新的独立复验也追加一条。发布失败时按原提交恢复部署，以便记录与实际复验一一对应。
 
 五个作品独立运行在各自生产域名。入口图是对应生产站画面，首页背景素材来自 [FIELDWORK 的 Outpost](https://github.com/CrazyRock114/IGCSE_science_game/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/assets/outpost.webp)。
+
+## 版本化提示词
+
+[发布与独立复核手册](docs/prompt-release.md) 说明如何将一次复验转为新的可领取版本。五个 Agent 共用 [固定清单](https://igcse-science-game-pk.vercel.app/prompts/manifest.json) 和 [全英文定时任务模板](https://igcse-science-game-pk.vercel.app/prompts/scheduled-agent.txt)。
+
+使用本地 FIELDWORK 检出运行隔离演练。
+
+    node scripts/check-prompt-flow.mjs /path/to/fieldwork-checkout

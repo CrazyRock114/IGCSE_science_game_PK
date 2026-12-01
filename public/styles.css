@@ -185,6 +185,8 @@ a.hash:hover { text-decoration: underline; }
 
 .prompt-band { background: var(--night); color: #eaf1f0; border-top: 1px solid var(--night-line); }
 .prompt-band .section-heading p { color: #b9c9cb; }
+.prompt-resources { display: flex; flex-wrap: wrap; gap: 13px; color: #cde7bf; font-size: 13px; font-weight: 650; }
+.prompt-resources a { text-decoration: underline; text-underline-offset: 4px; }
 .prompt-layout { display: grid; grid-template-columns: 224px 1fr; gap: 16px; }
 .prompt-nav { display: flex; flex-direction: column; gap: 5px; }
 .prompt-nav button { background: transparent; color: #d5e2e0; text-align: left; padding: 10px 13px; border: 1px solid var(--night-line); border-radius: 7px; font-size: 13px; }
@@ -194,6 +196,8 @@ a.hash:hover { text-decoration: underline; }
 .prompt-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .micro { font-size: 11px; font-weight: 650; color: #c8ddca; letter-spacing: .06em; }
 .prompt-top h3 { font-size: 18px; }
+.prompt-version { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #d5e2e0; }
+.prompt-version select { padding: 6px; border-radius: 6px; border: 1px solid #6d8184; background: #18282f; color: #e8f2f1; font: inherit; }
 .prompt-pane .outline { border-color: #6d8184; color: #e8f2f1; }
 .prompt-pane .outline:hover { background: #2b4046; }
 .prompt-status { color: #c4e0bc; margin-top: 5px; font-size: 12px; min-height: 20px; }

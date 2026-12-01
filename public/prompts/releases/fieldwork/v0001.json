@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "round": "Round 4 · Classroom Pilot",
+  "published_at": "2026-12-01T15:25:18.083Z",
+  "repo": "CrazyRock114/IGCSE_science_game",
+  "base_sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0001",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+  "review_snapshot": "2026-12-01.1",
+  "review_scope": "candidate",
+  "approval": {
+    "kind": "baseline"
+  },
+  "release_gate": {
+    "merge": "44a1eda 已进入 main",
+    "deploy": "生产 44a1eda，通过",
+    "pilot": "可开展有教师监考的小规模计分试点"
+  },
+  "prompt_url": "/prompts/releases/fieldwork/v0001.txt",
+  "sha256": "c47c665bd9c955152d4695c75857d8db5dad09912fd9c1c05970fac10477883f"
+}

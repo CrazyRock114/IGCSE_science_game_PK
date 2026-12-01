@@ -113,46 +113,87 @@ function initHome() {
   controlGroup('timeline-controls', entries, agents[0].id, (id) => {
     $('timeline-view').innerHTML = timeline(agents.find((agent) => agent.id === id));
   });
+  initPromptArchive(entries);
+}
+
+function initPromptArchive(entries) {
   const pre = $('prompt-text');
   const copy = $('copy-prompt');
   const status = $('prompt-status');
+  const select = $('prompt-version');
+  const download = $('download-prompt');
+  const json = async (path) => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error('Prompt metadata unavailable');
+    return response.json();
+  };
+  const feed = json('/prompts/manifest.json').catch(() => null);
+  const stamp = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tokyo' });
+  const tag = (number) => 'v' + String(number).padStart(4, '0');
+  const stateLabels = { ready: '可领取', hold: '暂停领取', revoked: '已撤回' };
+  let selected = agents[0].id;
   let requestNumber = 0;
-  controlGroup('prompt-controls', entries, agents[0].id, async (id) => {
+  let releaseDetails = '';
+  async function display(id, version) {
     const agent = agents.find((agent) => agent.id === id);
     const request = ++requestNumber;
-    const path = '/prompts/' + id + '.txt';
-    $('prompt-project').textContent = agent.name + ' · ' + agent.candidate.sha.slice(0, 7) + ' 起步';
-    $('prompt-title').textContent = agent.promptTitle;
-    $('download-prompt').href = path;
-    $('download-prompt').download = id + '-next-iteration.txt';
+    $('prompt-project').textContent = agent.name;
+    $('prompt-title').textContent = '';
+    download.removeAttribute('href');
     copy.disabled = true;
+    select.disabled = true;
     status.textContent = '加载英文提示词…';
     pre.textContent = '';
     try {
-      const response = await fetch(path);
+      const latest = (await feed)?.projects[id];
+      if (!latest) throw new Error('Prompt feed unavailable');
+      const number = version ?? latest.version;
+      const path = '/prompts/releases/' + id + '/' + tag(number);
+      const current = number === latest.version;
+      const record = current ? latest : await json(path + '.json');
+      const response = await fetch(path + '.txt');
       if (!response.ok) throw new Error('Prompt unavailable');
       const prompt = await response.text();
       if (request !== requestNumber) return;
+      if (version === undefined) {
+        select.replaceChildren(...Array.from({ length: latest.version }, (_, i) => {
+          const value = latest.version - i;
+          return new Option(tag(value) + (i === 0 ? '（最新）' : ''), value);
+        }));
+      }
+      select.disabled = false;
+      select.value = number;
+      $('prompt-project').textContent = agent.name + ' · ' + record.base_sha.slice(0, 7) + ' 起步';
+      $('prompt-title').textContent = record.round;
+      download.href = current ? '/prompts/' + id + '.txt' : path + '.txt';
+      download.download = current ? id + '-next-iteration.txt' : id + '-' + tag(number) + '.txt';
       pre.textContent = prompt;
       pre.scrollTop = 0;
-      status.textContent = '';
+      releaseDetails = tag(number) + ' · ' + (current ? stateLabels[latest.state] : '历史归档')
+        + ' · ' + (current ? '更新 ' : '发布 ') + stamp.format(new Date(record.updated_at ?? record.published_at)) + ' JST';
+      status.textContent = releaseDetails;
       copy.disabled = false;
     } catch {
-      if (request === requestNumber) status.textContent = '无法读取提示词。可重试或选择下载。';
+      if (request === requestNumber) status.textContent = '无法读取发布档案，请刷新重试。';
     }
+  }
+  controlGroup('prompt-controls', entries, selected, (id) => {
+    selected = id;
+    display(id);
   });
+  select.addEventListener('change', () => display(selected, Number(select.value)));
   copy.addEventListener('click', async () => {
     const request = requestNumber;
     try {
       await navigator.clipboard.writeText(pre.textContent);
-      if (request === requestNumber) status.textContent = '完整英文提示词已复制。';
+      if (request === requestNumber) status.textContent = releaseDetails + ' · 已复制完整英文提示词。';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(pre);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = '已选中文字，可按系统快捷键复制。';
+      if (request === requestNumber) status.textContent = releaseDetails + ' · 已选中文字，可按系统快捷键复制。';
     }
   });
 }

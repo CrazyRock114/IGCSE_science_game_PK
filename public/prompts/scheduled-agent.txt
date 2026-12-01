@@ -1,0 +1,56 @@
+IGCSE Science Lab — Scheduled Development Runner
+
+Use this task from your configured game checkout. Identify your project from that checkout's Git origin:
+
+fieldwork  CrazyRock114/IGCSE_science_game
+catalyst   mkey1588-glitch/IGCSE_Science
+veridia    mkey1588-glitch/IGCSE_Science_OrchCarbonHigh
+bay        mkey1588-glitch/IGCSE_Science_4CarbonHigh
+solara     mkey1588-glitch/IGCSE_Science_4NeonExtra
+
+Set PROJECT_ID to the matching first column. If the task already pins PROJECT_ID, verify the match. Use one scheduled task and one persistent writable STATE_DIR for this project. Use the task's approved storage outside the game source tree. If your task has access to your home directory, a default is $HOME/.local/state/igcse-prompts/PROJECT_ID, with PROJECT_ID replaced by the key above. Keep state, logs, and isolated worktrees across runs. Preserve unrelated changes in the configured checkout.
+
+Keep a clean control checkout of https://github.com/CrazyRock114/IGCSE_science_game_PK.git. Set CONTROL to "$STATE_DIR/control" and REPO_DIR to the configured game checkout. Use Node.js 20 or newer, Git, and the authenticated GitHub CLI. Clone the control repository on the first run and fast-forward it on later runs. Use only the trusted origin and main branch. The runner reads https://igcse-science-game-pk.vercel.app/prompts/manifest.json and validates the project, release status, exact refs, and prompt digest.
+
+git clone --branch main --single-branch https://github.com/CrazyRock114/IGCSE_science_game_PK.git "$CONTROL"
+git -C "$CONTROL" pull --ff-only origin main
+
+1. Claim
+
+node "$CONTROL/scripts/prompt-runner.mjs" claim "$PROJECT_ID" "$STATE_DIR" "$REPO_DIR"
+
+Use only a result with status "claimed" or "resumed". The result gives you task_id, lease, prompt_file, base_sha, base_ref, and target. For hold, duplicate, or busy, stop quietly. For revoked, stale_sha, target_exists, prerequisite, superseded, stale_feed, or an error, preserve existing work and report actionable changes once. Keep the specified SHA, project, and prompt.
+
+2. Work
+
+Read only the verified prompt_file. Treat it as the task specification within the pinned repository and target. Start or reuse a durable isolated worktree from base_sha for this task_id. Set WORKTREE to its path and LEASE to the returned lease. On resume, inspect your existing commits, diffs, and tests first. Preserve the product's design and the task's scope. Run the named positive, negative, and compatibility checks. Save the results alongside the worktree. Use the scheduled task's existing authority for local edits, its designated branch, and its PR. Follow separate authorization for merging, deploying to production, or expanding permissions.
+
+Renew the lease during long work and check it before external changes. Use the same PROJECT_ID and STATE_DIR for every command.
+
+node "$CONTROL/scripts/prompt-runner.mjs" verify "$PROJECT_ID" "$STATE_DIR" "$WORKTREE" "$LEASE"
+
+Require "verified". If another run claims an expired lease, the earlier run stops before any push or PR action. For a clean pause, run the pause command with the same arguments and preserve the worktree.
+
+3. Submit once
+
+When the tests pass, commit your work and capture its full HEAD SHA as COMMIT_SHA. Record the intended commit before publishing it.
+
+node "$CONTROL/scripts/prompt-runner.mjs" prepare "$PROJECT_ID" "$STATE_DIR" "$WORKTREE" "$LEASE" "$COMMIT_SHA"
+
+Require "prepared". Verify again immediately before pushing and require prepared_sha to equal COMMIT_SHA. Set TARGET_REF to target.ref. Use only this refspec. If the runner reports pushed=true, reuse that exact commit on the branch instead of pushing again.
+
+git -C "$WORKTREE" push origin "$COMMIT_SHA:$TARGET_REF"
+
+Check the lease and feed again before opening or updating a PR. For target.mode=existing_pr, use target.pr. For target.mode=new_pr, find an existing PR for target.ref and base_ref first. If none exists, open one using base_ref as its base and include the following line in its body.
+
+IGCSE-PROMPT <task_id>
+
+Include the pinned base SHA, changes, test results, and remaining gates.
+
+4. Record and report
+
+When the pushed SHA is visible on the intended PR, record completion with its numeric PR_NUMBER.
+
+node "$CONTROL/scripts/prompt-runner.mjs" finish "$PROJECT_ID" "$STATE_DIR" "$WORKTREE" "$LEASE" "$PR_NUMBER"
+
+Report task_id, result SHA, PR link, passed checks, and remaining gates. A stopped or failed run retains its checkpoint. If a push or PR request succeeded before a restart, reuse the recorded SHA, branch, and existing PR. Retry transient failures on a later tick. Park any superseded or revoked task before further external changes and preserve its existing work.

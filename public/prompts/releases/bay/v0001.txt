@@ -1,0 +1,25 @@
+Veridian Bay Round 1.1 — Keep both confirmed practical rewards
+
+Continue in PR #1 from f939d594bac9a0e951bcbdab0a1c14a6c149abb0.
+Repository: https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh
+Production: https://igcse-science-4carbonhigh.vercel.app/
+
+Release blocker
+The Round 1 B6/C3 practical checks and browser fallback pass. A read-merge-write overlap still loses a previously confirmed practical. The independent persistence test reported both operations accepted, then a fresh store retained B6 and 75 XP among an expected B6 + C3 and 150 XP.
+
+Reproduce before fixing
+1. Use a disposable profile, one shared storage adapter and two separately constructed game stores. Begin with no B6/C3 rewards. Let A capture the old storage value for its B6 commit.
+2. Before returning that old value to A, let B commit a distinct C3 reward to the same storage. Return A's already-captured value and finish its write. Confirm both forward and reverse directions with the original code. Use the persistence entry point for the deterministic test, then use both supported UI flows in the real-browser check.
+3. Create a third store from the resulting disk state before any compensating action. Both verified records and 150 XP must be durable once fixed. Observe the failing 75 XP case in the baseline. A mere storage event or in-memory merge after the fact does not repair a cold reload.
+
+Scope
+Make acknowledged scoring mutations durable as one logical transaction, or use independent operation records with stable identities and a correct replay. Preserve XP and valid completion in v1 saves and handle an older tab that remains open during upgrade. Preferences, failed writes, retry and reset must follow declared semantics without losing an unrelated successful operation. Keep meaningful feedback for pending writes. Preserve six districts, Synapse Weaver, controls and the non-WebGL classroom route. Limit this round to progress durability and the relevant regression.
+
+Regression
+- Deterministically interleave two distinct rewards in both directions. Verify both records and 150 XP after cold reload, in addition to the existing sequential orders.
+- Race the same confirmed reward. One durable reward, one 75 XP increment. Test a concurrent audio preference change, blocked writes, multiple pending operations, repeated retry, and migration of a valid legacy profile without duplicate XP. Exercise reset and older tabs.
+- Use real same-origin tabs with a forced interleave or an observable transaction barrier. Close and reopen both before reading the result. Keep a proper failure or pending state when storage is unavailable.
+- Preserve 0 XP at B6 30 cm / 660 nm / 0.01% CO2 and 75 XP at a valid 0.10%. Preserve zero for untouched, incorrect and reset C3, and 75 XP once for the qualifying observation. Keep Tab, focus, search, 390 × 844 and no-WebGL paths usable.
+
+Release gate
+Hold PR #1 until a new exact head passes independent overlap tests and the build and test suites. After the authorized merge and deployment, identify the public build and rerun both valid and invalid scoring plus the reload tests. Use the production site for scored classroom work only after two confirmed practicals survive cold reload and a teacher validates the accessible route.

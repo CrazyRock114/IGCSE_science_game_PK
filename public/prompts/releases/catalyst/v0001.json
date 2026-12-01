@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "round": "Release Round 1.1 · Then Start Round 2",
+  "published_at": "2026-12-01T15:25:18.083Z",
+  "repo": "mkey1588-glitch/IGCSE_Science",
+  "base_sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+  "base_ref": "refs/heads/claude/round-1-1",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/claude/round-1-1",
+    "pr": 2
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
+  "review_snapshot": "2026-12-01.1",
+  "review_scope": "candidate",
+  "approval": {
+    "kind": "baseline"
+  },
+  "release_gate": {
+    "merge": "同意合并 PR #2 的 c77b540",
+    "deploy": "生产仍是 097449e，合并部署后验指纹",
+    "pilot": "先验证 1.1 生产再跑限量计分路线"
+  },
+  "prompt_url": "/prompts/releases/catalyst/v0001.txt",
+  "sha256": "76172ea169ce0d5a504e7657b316407d853e460bf5eba3565c1d99b4b6d47b98"
+}
