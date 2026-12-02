@@ -1399,6 +1399,567 @@
           }
         }
       }
+    },
+    {
+      "id": "2026-12-02.7",
+      "date": "2026-12-02",
+      "review": {
+        "project": "veridia",
+        "scope": "live",
+        "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+        "note": "AntiJ 隔离 Chrome 技术复现。总控核对线上指纹 72582181 对应 08fc53b。两轮首次退出码均为 0，本地同源夹具 80 XP、生产教师预览 120 XP、过期提交 0 新 XP、有效提交 420 XP 一次。早期失败缺原始命令和日志，分歧待对齐。账号与实现作者相同，正式独立签核待完成。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "f511e3a59e05efda402a3509db9a5cb109af8828",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "非计分课堂彩排讲义候选",
+            "gateBadge": "PR #1 可合并"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "非计分课堂彩排讲义 PR #1 的 f511e3a 可合并",
+            "deploy": "生产游戏 44a1eda 通过复验",
+            "pilot": "小规模计分试点由教师监考，学校实体设备待核验"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "097449e9addb93d7f23becee06049f3949053a61",
+            "scores": [
+              7,
+              6,
+              5,
+              5,
+              8,
+              9,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+            "scores": [
+              8,
+              8,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 候选",
+            "gateBadge": "PR #2 合并复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "同意合并 PR #2 的 c77b540",
+            "deploy": "生产仍是 097449e，合并部署后验指纹",
+            "pilot": "先验证 1.1 生产再跑限量计分路线"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "非计分演练讲义候选",
+            "gateBadge": "PR #3 可合并"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "总控建议合并非计分讲义 PR #3 的 bc6375b，待独立签核",
+            "deploy": "08fc53b 已上线，两轮技术复跑通过。早期 XP 分歧待对齐",
+            "pilot": "计分待独立签核、授课教师批准、实体设备与辅助技术验证"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+            "scores": [
+              7,
+              7,
+              6,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 · PR #1 最新候选",
+            "gateBadge": "PR #1 暂缓：重置后存档"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #1 暂缓，需修跨重置的同项写入",
+            "deploy": "生产保持 b4819f6，候选待修复",
+            "pilot": "暂缓计分试点，可供非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #2 已合并，重置修复待下一份候选",
+            "deploy": "d6d959c 已在生产，常规交错修复通过",
+            "pilot": "重置后复活旧任务与 XP，计分暂缓"
+          }
+        }
+      }
+    },
+    {
+      "id": "2026-12-02.8",
+      "date": "2026-12-02",
+      "review": {
+        "project": "fieldwork",
+        "scope": "candidate",
+        "sha": "f511e3a59e05efda402a3509db9a5cb109af8828",
+        "note": "AntiJ 独立复验 f511e3a，PR 作者 CrazyRock114，评审 mkey1588-glitch。总控核对唯一讲义差异及 16/16 生产资源。25.15 mL 接受并刷新保留，粗测、过冲和离群值被拒，390×844 无 WebGL 键盘实操通过。可合并讲义及开展非计分彩排，计分由教师批准。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "f511e3a59e05efda402a3509db9a5cb109af8828",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "非计分课堂彩排讲义候选",
+            "gateBadge": "PR #1 第三方复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "非计分讲义 PR #1 的 f511e3a 通过 AntiJ 独立复验，可合并",
+            "deploy": "生产游戏 44a1eda 通过复验",
+            "pilot": "可安排非计分彩排。计分需教师批准与学校设备核验"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "097449e9addb93d7f23becee06049f3949053a61",
+            "scores": [
+              7,
+              6,
+              5,
+              5,
+              8,
+              9,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+            "scores": [
+              8,
+              8,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 候选",
+            "gateBadge": "PR #2 合并复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "同意合并 PR #2 的 c77b540",
+            "deploy": "生产仍是 097449e，合并部署后验指纹",
+            "pilot": "先验证 1.1 生产再跑限量计分路线"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "非计分演练讲义候选",
+            "gateBadge": "PR #3 可合并"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "总控建议合并非计分讲义 PR #3 的 bc6375b，待独立签核",
+            "deploy": "08fc53b 已上线，两轮技术复跑通过。早期 XP 分歧待对齐",
+            "pilot": "计分待独立签核、授课教师批准、实体设备与辅助技术验证"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+            "scores": [
+              7,
+              7,
+              6,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 · PR #1 最新候选",
+            "gateBadge": "PR #1 暂缓：重置后存档"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #1 暂缓，需修跨重置的同项写入",
+            "deploy": "生产保持 b4819f6，候选待修复",
+            "pilot": "暂缓计分试点，可供非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #2 已合并，重置修复待下一份候选",
+            "deploy": "d6d959c 已在生产，常规交错修复通过",
+            "pilot": "重置后复活旧任务与 XP，计分暂缓"
+          }
+        }
+      }
+    },
+    {
+      "id": "2026-12-02.9",
+      "date": "2026-12-02",
+      "review": {
+        "project": "veridia",
+        "scope": "candidate",
+        "sha": "bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac",
+        "note": "AntiJ 技术复现 bc6375b。总控确认仅追加 45 行 SYN-C3 讲义，生产 08fc53b 指纹相符。错引 48.8 /min 被拒，12.2 /min 通过，刷新后 0 XP、0/13，无已接受的计分证据。账号与 PR 作者相同，独立签核待完成。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "f511e3a59e05efda402a3509db9a5cb109af8828",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "非计分课堂彩排讲义候选",
+            "gateBadge": "PR #1 第三方复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "非计分讲义 PR #1 的 f511e3a 通过 AntiJ 独立复验，可合并",
+            "deploy": "生产游戏 44a1eda 通过复验",
+            "pilot": "可安排非计分彩排。计分需教师批准与学校设备核验"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "097449e9addb93d7f23becee06049f3949053a61",
+            "scores": [
+              7,
+              6,
+              5,
+              5,
+              8,
+              9,
+              8
+            ],
+            "label": "Round 1 已上线"
+          },
+          "candidate": {
+            "sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
+            "scores": [
+              8,
+              8,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 候选",
+            "gateBadge": "PR #2 合并复验通过"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "同意合并 PR #2 的 c77b540",
+            "deploy": "生产仍是 097449e，合并部署后验指纹",
+            "pilot": "先验证 1.1 生产再跑限量计分路线"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "非计分演练讲义候选",
+            "gateBadge": "PR #3 待独立签核"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "PR #3 的 bc6375b 通过技术复验，待无作者冲突的评审者签核",
+            "deploy": "08fc53b 已上线，两轮技术复跑通过。早期 XP 分歧待对齐",
+            "pilot": "计分待独立签核、授课教师批准、实体设备与辅助技术验证"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+            "scores": [
+              7,
+              7,
+              6,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 · PR #1 最新候选",
+            "gateBadge": "PR #1 暂缓：重置后存档"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #1 暂缓，需修跨重置的同项写入",
+            "deploy": "生产保持 b4819f6，候选待修复",
+            "pilot": "暂缓计分试点，可供非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #2 已合并，重置修复待下一份候选",
+            "deploy": "d6d959c 已在生产，常规交错修复通过",
+            "pilot": "重置后复活旧任务与 XP，计分暂缓"
+          }
+        }
+      }
     }
   ]
 }

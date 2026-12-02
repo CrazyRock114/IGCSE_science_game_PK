@@ -19,7 +19,7 @@ export const scopes = [
 export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
   { title: 'Solara 修复交错写，重置仍拦计分', body: '线上 70.5 → 72，两项实操交错后均冷读 240 XP。成功重置后，旧标签页切换音效可恢复 450 XP 的任务奖励，计分试点暂缓。' },
-  { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交复验。计分课堂等待教师确认。' },
+  { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交技术复验。早期 XP 分歧待对齐，独立签核与计分课堂授权待完成。' },
   { title: 'CATALYST 两次退回后通过', body: 'c77b540 为 77.5，已完成旧档两种升级路径和实操复验。PR #2 待合并，生产仍为 66。其叙事与交互强项贯穿首版到候选。' },
   { title: 'Veridian Bay 修复不同奖励互相覆盖', body: '候选 68 → 69.5。两种交错顺序冷读均保留 B6、C3 共 150 XP。旧标签页仍可覆盖重置后确认的 B6，PR #1 暂缓合并。' },
   { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的第二条 PR 退回两次，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
@@ -30,6 +30,10 @@ const catalystRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science';
 const veridiaRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_OrchCarbonHigh';
 const bayRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh';
 const solaraRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra';
+const antiJIssue = 'https://github.com/CrazyRock114/IGCSE_science_game_PK/issues/4';
+const antiJProduction = antiJIssue + '#issuecomment-7347781273';
+const antiJFieldwork = antiJIssue + '#issuecomment-7347798970';
+const antiJSynapse = antiJIssue + '#issuecomment-7347818682';
 
 const fieldworkLive = {
   sha: '44a1eda3ea9799d5df6f90592a56778c1c14ff98',
@@ -68,10 +72,10 @@ export const agents = [
       why: ['读数丰富，P4.4 在 0.96 A 时给出错误的 0.96 W。', '首版温室不足量的比较可领取 100 XP。', '过期标签页的普通变更可把已获得的 100 XP 写回 0。', '任务菜单、键盘可达和轻量文本路线成型。', '广泛覆盖三科目标与可配置实验。', '任务式科考站清晰，叙事比岛屿 RPG 简练。', '首版可构建，边界读数、证据与并发漏测。'],
     },
     live: fieldworkLive,
-    candidate: { ...fieldworkLive, sha: 'f511e3a59e05efda402a3509db9a5cb109af8828', label: '非计分课堂彩排讲义候选', gateBadge: 'PR #1 可合并', kind: 'pass' },
+    candidate: { ...fieldworkLive, sha: 'f511e3a59e05efda402a3509db9a5cb109af8828', label: '非计分课堂彩排讲义候选', gateBadge: 'PR #1 第三方复验通过', kind: 'pass' },
     promptTitle: 'Round 4 · Classroom Pilot',
-    release: { merge: '非计分课堂彩排讲义 PR #1 的 f511e3a 可合并', deploy: '生产游戏 44a1eda 通过复验', pilot: '小规模计分试点由教师监考，学校实体设备待核验' },
-    releaseSummary: 'Round 3.1 生产版的混合版本存档通过复验。课堂彩排讲义通过独立审查，可合并供教师开展非计分彩排。学校实体设备检查和实际课堂彩排待完成。',
+    release: { merge: '非计分讲义 PR #1 的 f511e3a 通过 AntiJ 独立复验，可合并', deploy: '生产游戏 44a1eda 通过复验', pilot: '可安排非计分彩排。计分需教师批准与学校设备核验' },
+    releaseSummary: 'AntiJ 独立复验了 f511e3a 讲义及 44a1eda 线上流程，建议合并讲义并开展非计分彩排。学校实体设备与计分课堂需教师另行核验。',
     timeline: [
       { date: '2026-11-27', sha: 'b5d5695', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '科考站幕间、三科实验和任务已可玩。发现温室无效比较计分、物理读数和多标签存档缺口。' },
       { date: '2026-11-27', sha: '27cca0a', title: 'Round 1 · 首批可靠性修复', state: '历史提交', kind: 'wait', note: '补上温室同控比较、首批物理公式和存档合并。剩余公式中间值后续仍需复核。' },
@@ -80,6 +84,7 @@ export const agents = [
       { date: '2026-11-28', sha: 'c921a82', title: 'Round 3.1 · 混合版第二份本地候选', state: '独立退回', kind: 'hold', note: '以该 SHA 为基线的未提交构建。同毫秒的旧事件键排在新版前面时，已接受的试次、完成和 20 XP 可全部回退。' },
       { date: '2026-11-28', sha: '44a1eda', title: 'Round 3.1 · 正式版', state: '生产通过', kind: 'pass', note: '固定时钟两种顺序均通过。新版先提交保留 25.05 mL 试次、完成和 20 XP。旧版先改则过期提交为 0 XP。' },
       { date: '2026-12-02', sha: 'f511e3a', url: fieldworkRepo + '/pull/1', title: 'PR #1 · 非计分课堂彩排讲义', state: '准合并', kind: 'pass', note: '基准为 44a1eda，仅新增 40 行讲义。生产窄屏文本路线的五个目标入口与水库入口通过，候选浏览器回归 21/21 与 5/5。' },
+      { date: '2026-12-02', sha: 'f511e3a', url: antiJFieldwork, title: 'AntiJ · 独立讲义复验', state: '通过，可合并', kind: 'pass', note: '现网四项流程正反例通过。滴定接受 25.15 mL 并在刷新后保留结果，粗测、过冲和离群值均被拒。窄屏无 WebGL 的运动键盘路线完成。' },
     ],
     checks: [
       '本次取样实际重跑 npm run check。通过 650 个目标实验与 1,866 个设置，以及用旧版 c921a82 模块运行的固定时钟回归。生产存档脚本与 44a1eda 逐字节一致。',
@@ -87,12 +92,14 @@ export const agents = [
       '首版 P4.4 在 0.96 A、0.5 Ω 的 0.96 W 已更正为 0.4608 W。P2.1.3 在 14 mL 得 357.1429 kPa，保存、计算和刷新共用未舍入值。',
       '既有独立浏览器验收覆盖 Round 1 / 2 / 3 的任务、实操和 capstone。轮次中记录的两次本地退回以提交基线标记。',
       'f511e3a 的 npm run check、构建和差异检查通过。独立 Chrome 复跑 Round 2 通过 21/21，Round 3 通过 5/5。生产 44a1eda 在 390×844 禁用 WebGL 时，复测 Journal 五个实操目标、Connections 水库入口和键盘运行碘液试验通过。',
+      '总控核对 f511e3a 仅新增 40 行讲义，生产 16/16 资源与 44a1eda 逐字节一致。AntiJ 用不同于 PR 作者的账号提交独立评审证据，并在 390×844 无 WebGL 的 Chrome 环境中用键盘完成 P1.2/6，页面水平溢出 0 px。实体设备待验。',
     ],
     limits: '尚未在真实学生课堂、实体触屏上做评估。建议教师监考并确认学校设备上的浏览器。',
     links: [
       { name: '同毫秒固定时钟回归', url: fieldworkRepo + '/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/scripts/check-mixed-titration-order.mjs' },
       { name: '滴定浏览器回归', url: fieldworkRepo + '/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/scripts/round2-browser-check.js' },
       { name: '非计分课堂彩排讲义 PR #1', url: fieldworkRepo + '/pull/1' },
+      { name: 'AntiJ 独立讲义复验', url: antiJFieldwork },
     ],
   },
   {
@@ -148,10 +155,10 @@ export const agents = [
       why: ['B06 等实验可测，但跨组件读数和指示剂存在科学误差。', '部分阈值阻止无效提交，尚无严格的两试次引用约束。', '通过整份快照存档，标签页写入可覆盖。', '岛屿导航和部分实验依赖 3D 与鼠标。', '三科课程和综合危机形成学习架构。', '岛屿与跨区知识图谱有可辨识体验。', '有课程数据审计，缺少跨标签、旧档与评分边界验证。'],
     },
     live: veridiaLive,
-    candidate: { ...veridiaLive, sha: 'bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac', label: '非计分演练讲义候选', gateBadge: 'PR #3 可合并', kind: 'pass' },
+    candidate: { ...veridiaLive, sha: 'bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac', label: '非计分演练讲义候选', gateBadge: 'PR #3 待独立签核', kind: 'wait' },
     promptTitle: 'Round 2 · SYN-C3 Classroom Pilot Readiness',
-    release: { merge: '非计分演练讲义 PR #3 的 bc6375b 可合并', deploy: '运行版本 08fc53b 已上线并通过生产复验', pilot: '计分待授课教师签核、实体设备与读屏验证' },
-    releaseSummary: 'PR #3 在 08fc53b 基线上追加非计分演练讲义，候选 bc6375b 可合并。生产实测错引拒绝、正确预览与刷新后均为 0 XP，键盘与窄屏通过。计分课堂仍待教师、设备与辅助技术核验。',
+    release: { merge: 'PR #3 的 bc6375b 通过技术复验，待无作者冲突的评审者签核', deploy: '08fc53b 已上线，两轮技术复跑通过。早期 XP 分歧待对齐', pilot: '计分待独立签核、授课教师批准、实体设备与辅助技术验证' },
+    releaseSummary: '总控和 AntiJ 在同一生产指纹上复跑两轮通过。先前 XP 报告的原始失败命令和断言待核对。非计分讲义也通过两方技术复验。AntiJ 与实现使用同一 GitHub 账号，正式独立签核待完成。',
     timeline: [
       { date: '2026-11-29', sha: 'd50dc4c', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '跨学科危机和地图可玩，初次存档、科学读数和低图形路线不足。' },
       { date: '2026-11-29', sha: 'cd00e45', title: '公开 v2 · 内容和美术', state: '历史提交', kind: 'wait', note: '增强材质、器材细节、课程数据和岛屿。尚未修正核心存档门槛。' },
@@ -164,6 +171,8 @@ export const agents = [
       { date: '2026-11-30', sha: '9490ef5', title: 'PR #2 · SYN-C3 v2.0', state: '通过独立复跑', kind: 'pass', note: '错引被拒，旧试次 0 XP，80% 新版本成功并且重复只记一笔 300 XP。模型和讲义采用 8 kW 回收参数。' },
       { date: '2026-12-02', sha: '08fc53b', title: 'Round 2 · 合并后生产复验', state: '生产通过', kind: 'pass', note: 'GitHub 记录 PR #1 先于 PR #2 合并。生产主脚本与 08fc53b 重建结果逐字节一致，两轮浏览器回归通过。' },
       { date: '2026-12-02', sha: 'bc6375b', url: veridiaRepo + '/pull/3', title: 'PR #3 · 非计分演练讲义', state: '准合并', kind: 'pass', note: '父提交为 08fc53b，仅追加 45 行。全新 Chrome 存档复跑 20% 和 60% 正反例及键盘窄屏，刷新仍为 0 XP、无已完成或已接受实操证据。' },
+      { date: '2026-12-02', sha: '08fc53b', url: antiJProduction, title: 'AntiJ · 生产 XP 技术复现', state: '通过，早期分歧待对齐', kind: 'wait', note: '两轮首次退出码均为 0。本地同源旧版夹具刷新保留 80 XP。线上教师预览保留 120 XP，过期提交新增 0 XP，正确提交双标签均为 420 XP。早期原始失败记录待补。' },
+      { date: '2026-12-02', sha: 'bc6375b', url: antiJSynapse, title: 'AntiJ · 非计分讲义技术复现', state: '通过，待独立签核', kind: 'wait', note: '错引 48.8 /min 被拒，修正为 12.2 /min 后验证通过。刷新后 0 XP、0/13，计分证据集合为空。审查证据与 PR 作者账号相同。' },
     ],
     checks: [
       '4bb98d9 复跑构建、课程脚本和 Chrome Round 1 套件。实测顺序、双失败、重试中新增失败、同源旧标签页、C07 / B06 和键盘。HTTP 预览缺默认图标导致资源日志 404，功能断言均通过。',
@@ -172,10 +181,14 @@ export const agents = [
       '在生产 08fc53b 重跑两轮 Chrome 验证。两次并发地标写入均为 80 XP，重试期间追加操作后的冷读为 160 XP。SYN-C3 过期提交为 0 XP，80% 最新试次成功后两标签均为 420 XP，重复提交无新增奖励。',
       '补充复跑以 08fc53b 和生产指纹 72582181 锁定目标。Chrome 158 中两轮通过。Round 1 旧版静音后刷新保留 80 XP 用的是本地同源夹具。Round 2 生产教师预览保留原有 120 XP。Round 1 记录的资源 404 告警保留在测试日志。',
       'bc6375b 在锁定依赖下通过课程校验、构建和差异检查，生产入口字节与本地构建一致。新档按讲义验证错填 A 行 48.8 /min 被拒，改为 12.2 /min 可完成预览。刷新仍 0 XP、0/13，390×844 无页面或弹窗横向溢出，Escape 恢复焦点。Round 2 正常计分、旧档、去重和过期保护复跑通过。',
+      'AntiJ 使用隔离 Chrome 158 复跑了 08fc53b 的两轮浏览器脚本。总控复核线上入口指纹 72582181。AntiJ 的 GitHub 账号与实现 PR 作者相同，试跑记录归为技术复现。早期 80 XP 和 120 XP 报告缺原始日志，结果待对齐。',
+      '总控核对 bc6375b 仅追加 45 行教师演练说明。AntiJ 复跑 20% / 60% 对照、错引拒分、窄屏和焦点恢复。刷新后保存的数据为 0 XP、无已完成危机，已接受计分证据集合为空。',
     ],
     limits: '已复验 Chrome 键盘与窄屏模拟，以及生产环境的非计分演练。授课教师签核、课堂实体设备与外部读屏软件待验证。',
     links: [
       { name: '并发存档 PR #1', url: veridiaRepo + '/pull/1' },
+      { name: 'AntiJ 生产 XP 技术复现', url: antiJProduction },
+      { name: 'AntiJ 非计分讲义技术复现', url: antiJSynapse },
       { name: '计分和物理模型 PR #2', url: veridiaRepo + '/pull/2' },
       { name: '非计分演练讲义 PR #3', url: veridiaRepo + '/pull/3' },
       { name: 'SYN-C3 v2.0 热量模型', url: veridiaRepo + '/blob/08fc53b388054fcca8a5bd81aa6d8f606cf63131/src/simulation/synC3Model.ts' },
