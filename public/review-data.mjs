@@ -34,6 +34,7 @@ const solaraRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra'
 const antiJIssue = 'https://github.com/CrazyRock114/IGCSE_science_game_PK/issues/4';
 const antiJProduction = antiJIssue + '#issuecomment-7347781273';
 const antiJFieldwork = antiJIssue + '#issuecomment-7347798970';
+const antiJFieldworkMain = antiJIssue + '#issuecomment-7352955206';
 const antiJSynapse = antiJIssue + '#issuecomment-7347818682';
 
 const fieldworkLive = {
@@ -87,6 +88,7 @@ export const agents = [
       { date: '2026-12-02', sha: 'f511e3a', url: fieldworkRepo + '/pull/1', title: 'PR #1 · 非计分课堂彩排讲义', state: '准合并', kind: 'pass', note: '基准为 44a1eda，仅新增 40 行讲义。生产窄屏文本路线的五个目标入口与水库入口通过，候选浏览器回归 21/21 与 5/5。' },
       { date: '2026-12-02', sha: 'f511e3a', url: antiJFieldwork, title: 'AntiJ · 独立讲义复验', state: '通过，可合并', kind: 'pass', note: '现网四项流程正反例通过。滴定接受 25.15 mL 并在刷新后保留结果，粗测、过冲和离群值均被拒。窄屏无 WebGL 的运动键盘路线完成。' },
       { date: '2026-12-03', sha: '20dbf74', url: fieldworkRepo + '/commit/' + fieldworkRehearsalMerge, title: 'PR #1 · 讲义合并复验', state: '已合并', kind: 'pass', note: 'main 合并了经复验的 f511e3a。父提交间的唯一源码差异是新增 40 行课堂彩排讲义。现有检查、构建和 16 项线上运行资源对照通过。' },
+      { date: '2026-12-03', sha: '20dbf74', url: antiJFieldworkMain, title: 'AntiJ · 合并后独立复验', state: '回执通过', kind: 'pass', note: '复验确认 main 仅增加 40 行非计分彩排讲义。即使文件树一致，用旧候选 f511e3a 作为预期 main 也会被精确 SHA 校验拒绝。' },
     ],
     checks: [
       '本次取样实际重跑 npm run check。通过 650 个目标实验与 1,866 个设置，以及用旧版 c921a82 模块运行的固定时钟回归。生产存档脚本与 44a1eda 逐字节一致。',
@@ -96,6 +98,7 @@ export const agents = [
       'f511e3a 的 npm run check、构建和差异检查通过。独立 Chrome 复跑 Round 2 通过 21/21，Round 3 通过 5/5。生产 44a1eda 在 390×844 禁用 WebGL 时，复测 Journal 五个实操目标、Connections 水库入口和键盘运行碘液试验通过。',
       '总控核对 f511e3a 仅新增 40 行讲义，生产 16/16 资源与 44a1eda 逐字节一致。AntiJ 用不同于 PR 作者的账号提交独立评审证据，并在 390×844 无 WebGL 的 Chrome 环境中用键盘完成 P1.2/6，页面水平溢出 0 px。实体设备待验。',
       '合并后复验 20dbf74 与 f511e3a 的 Git 文件树完全一致。npm run check、npm run build、差异检查及 16/16 线上运行资源逐字节对照均通过。',
+      'AntiJ 通过 PK Issue #4 回写合并后讲义的正反例。总控对照派单 7350728748 与回执 7352955206、两个账号、远端 main、讲义摘要和实际差异。结论限于 20dbf74 的非计分彩排讲义。',
     ],
     limits: '尚未在真实学生课堂、实体触屏上做评估。建议教师监考并确认学校设备上的浏览器。',
     links: [
@@ -103,6 +106,7 @@ export const agents = [
       { name: '滴定浏览器回归', url: fieldworkRepo + '/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/scripts/round2-browser-check.js' },
       { name: '非计分课堂彩排讲义 PR #1', url: fieldworkRepo + '/pull/1' },
       { name: 'AntiJ 独立讲义复验', url: antiJFieldwork },
+      { name: 'AntiJ 合并后独立评审回执', url: antiJFieldworkMain },
       { name: 'main 中的非计分彩排讲义', url: fieldworkRepo + '/blob/' + fieldworkRehearsalMerge + '/docs/classroom-dry-run.md' },
     ],
   },
