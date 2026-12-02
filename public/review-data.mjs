@@ -1,4 +1,4 @@
-export const snapshotDate = '2026-12-02';
+export const snapshotDate = '2026-12-03';
 
 export const metrics = [
   { name: '科学模型与读数', short: '科学读数', weight: 20, description: '典型值与边界、单位、图表与台面读数、提示与讲义是否一致。' },
@@ -12,7 +12,7 @@ export const metrics = [
 
 export const scopes = [
   { id: 'first', label: '首个可玩版', description: '锁定每个项目第一个可玩提交。用于同一原始提示词的公平交付对比。' },
-  { id: 'live', label: '当前线上版', description: '以 2026 年 12 月 2 日 JST 从公开生产域名取样的资源为准。' },
+  { id: 'live', label: '当前线上版', description: '以各项目最近核对过的生产域名资源为准。核验日期与提交见历史记录。' },
   { id: 'candidate', label: '最新候选或已部署新版', description: '每个项目的最新可复验提交。待合并、可合并与已经生产上线的状态见验收追踪。' },
 ];
 
@@ -26,6 +26,7 @@ export const findings = [
 ];
 
 const fieldworkRepo = 'https://github.com/CrazyRock114/IGCSE_science_game';
+const fieldworkRehearsalMerge = '20dbf744079e9fab0e0800511d52fcec87e6543b';
 const catalystRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science';
 const veridiaRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_OrchCarbonHigh';
 const bayRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh';
@@ -72,10 +73,10 @@ export const agents = [
       why: ['读数丰富，P4.4 在 0.96 A 时给出错误的 0.96 W。', '首版温室不足量的比较可领取 100 XP。', '过期标签页的普通变更可把已获得的 100 XP 写回 0。', '任务菜单、键盘可达和轻量文本路线成型。', '广泛覆盖三科目标与可配置实验。', '任务式科考站清晰，叙事比岛屿 RPG 简练。', '首版可构建，边界读数、证据与并发漏测。'],
     },
     live: fieldworkLive,
-    candidate: { ...fieldworkLive, sha: 'f511e3a59e05efda402a3509db9a5cb109af8828', label: '非计分课堂彩排讲义候选', gateBadge: 'PR #1 第三方复验通过', kind: 'pass' },
+    candidate: { ...fieldworkLive, sha: fieldworkRehearsalMerge, label: '已合并的非计分课堂彩排讲义', gateBadge: 'PR #1 已合并', kind: 'pass' },
     promptTitle: 'Round 4 · Classroom Pilot',
-    release: { merge: '非计分讲义 PR #1 的 f511e3a 通过 AntiJ 独立复验，可合并', deploy: '生产游戏 44a1eda 通过复验', pilot: '可安排非计分彩排。计分需教师批准与学校设备核验' },
-    releaseSummary: 'AntiJ 独立复验了 f511e3a 讲义及 44a1eda 线上流程，建议合并讲义并开展非计分彩排。学校实体设备与计分课堂需教师另行核验。',
+    release: { merge: '非计分讲义 PR #1 已合并至 main 20dbf74', deploy: 'Round 3.1 生产运行资源与合并后源码一致，已抽检 16 项', pilot: '可安排非计分彩排。计分需教师批准与学校设备核验' },
+    releaseSummary: '经过 AntiJ 独立复验的非计分课堂彩排讲义已合并至 main 20dbf74。合并后检查、构建及生产运行资源对照通过。学校实体设备与计分课堂需教师另行核验。',
     timeline: [
       { date: '2026-11-27', sha: 'b5d5695', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '科考站幕间、三科实验和任务已可玩。发现温室无效比较计分、物理读数和多标签存档缺口。' },
       { date: '2026-11-27', sha: '27cca0a', title: 'Round 1 · 首批可靠性修复', state: '历史提交', kind: 'wait', note: '补上温室同控比较、首批物理公式和存档合并。剩余公式中间值后续仍需复核。' },
@@ -85,6 +86,7 @@ export const agents = [
       { date: '2026-11-28', sha: '44a1eda', title: 'Round 3.1 · 正式版', state: '生产通过', kind: 'pass', note: '固定时钟两种顺序均通过。新版先提交保留 25.05 mL 试次、完成和 20 XP。旧版先改则过期提交为 0 XP。' },
       { date: '2026-12-02', sha: 'f511e3a', url: fieldworkRepo + '/pull/1', title: 'PR #1 · 非计分课堂彩排讲义', state: '准合并', kind: 'pass', note: '基准为 44a1eda，仅新增 40 行讲义。生产窄屏文本路线的五个目标入口与水库入口通过，候选浏览器回归 21/21 与 5/5。' },
       { date: '2026-12-02', sha: 'f511e3a', url: antiJFieldwork, title: 'AntiJ · 独立讲义复验', state: '通过，可合并', kind: 'pass', note: '现网四项流程正反例通过。滴定接受 25.15 mL 并在刷新后保留结果，粗测、过冲和离群值均被拒。窄屏无 WebGL 的运动键盘路线完成。' },
+      { date: '2026-12-03', sha: '20dbf74', url: fieldworkRepo + '/commit/' + fieldworkRehearsalMerge, title: 'PR #1 · 讲义合并复验', state: '已合并', kind: 'pass', note: 'main 合并了经复验的 f511e3a。父提交间的唯一源码差异是新增 40 行课堂彩排讲义。现有检查、构建和 16 项线上运行资源对照通过。' },
     ],
     checks: [
       '本次取样实际重跑 npm run check。通过 650 个目标实验与 1,866 个设置，以及用旧版 c921a82 模块运行的固定时钟回归。生产存档脚本与 44a1eda 逐字节一致。',
@@ -93,6 +95,7 @@ export const agents = [
       '既有独立浏览器验收覆盖 Round 1 / 2 / 3 的任务、实操和 capstone。轮次中记录的两次本地退回以提交基线标记。',
       'f511e3a 的 npm run check、构建和差异检查通过。独立 Chrome 复跑 Round 2 通过 21/21，Round 3 通过 5/5。生产 44a1eda 在 390×844 禁用 WebGL 时，复测 Journal 五个实操目标、Connections 水库入口和键盘运行碘液试验通过。',
       '总控核对 f511e3a 仅新增 40 行讲义，生产 16/16 资源与 44a1eda 逐字节一致。AntiJ 用不同于 PR 作者的账号提交独立评审证据，并在 390×844 无 WebGL 的 Chrome 环境中用键盘完成 P1.2/6，页面水平溢出 0 px。实体设备待验。',
+      '合并后复验 20dbf74 与 f511e3a 的 Git 文件树完全一致。npm run check、npm run build、差异检查及 16/16 线上运行资源逐字节对照均通过。',
     ],
     limits: '尚未在真实学生课堂、实体触屏上做评估。建议教师监考并确认学校设备上的浏览器。',
     links: [
@@ -100,6 +103,7 @@ export const agents = [
       { name: '滴定浏览器回归', url: fieldworkRepo + '/blob/44a1eda3ea9799d5df6f90592a56778c1c14ff98/scripts/round2-browser-check.js' },
       { name: '非计分课堂彩排讲义 PR #1', url: fieldworkRepo + '/pull/1' },
       { name: 'AntiJ 独立讲义复验', url: antiJFieldwork },
+      { name: 'main 中的非计分彩排讲义', url: fieldworkRepo + '/blob/' + fieldworkRehearsalMerge + '/docs/classroom-dry-run.md' },
     ],
   },
   {
