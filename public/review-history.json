@@ -2708,6 +2708,193 @@
           }
         }
       }
+    },
+    {
+      "id": "2026-12-05.3",
+      "date": "2026-12-05",
+      "review": {
+        "project": "catalyst",
+        "scope": "live",
+        "sha": "99bea7968d2f5103108e8ac4cc49712c20448aee",
+        "note": "99bea79 生产匹配 65/65 文件，官方浏览器 9/9，Pondweed 正反例通过。早期档已由 Round 1 重答后，新版两道不同题均正确，XP 95→115，两个目标刷新仍为 level 2。实操计分由候选 8 调为 7，线上 66→75.5，第 4→第 3，Round 2 暂缓。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "20dbf744079e9fab0e0800511d52fcec87e6543b",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "已合并的非计分课堂彩排讲义",
+            "gateBadge": "PR #1 已合并"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "非计分讲义 PR #1 已合并至 main 20dbf74",
+            "deploy": "Round 3.1 生产运行资源与合并后源码一致，已抽检 16 项",
+            "pilot": "可安排非计分彩排。计分需教师批准与学校设备核验"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "99bea7968d2f5103108e8ac4cc49712c20448aee",
+            "scores": [
+              8,
+              7,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "a1475f46eb06d62852d354b095f59457666fc8f3",
+            "scores": [
+              8,
+              7,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "已合并的 Round 1.1 候选",
+            "gateBadge": "生产复验发现旧档阻断"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "授权的 a1475f4 已合并为 main 99bea79，文件树一致",
+            "deploy": "Vercel 正式域名与 99bea79 的 65 个构建文件一致",
+            "pilot": "Round 2 与计分课堂暂缓。需完成迁移档不同题的掌握升级修复及生产复验"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "非计分演练讲义候选",
+            "gateBadge": "PR #3 待独立签核"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "PR #3 的 bc6375b 通过技术复验，待无作者冲突的评审者签核",
+            "deploy": "08fc53b 已上线，两轮技术复跑通过。早期 XP 分歧待对齐",
+            "pilot": "计分待独立签核、授课教师批准、实体设备与辅助技术验证"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+            "scores": [
+              7,
+              7,
+              6,
+              7,
+              7,
+              8,
+              7
+            ],
+            "label": "Round 1 · PR #1 最新候选",
+            "gateBadge": "PR #1 暂缓：重置后存档"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #1 暂缓，需修跨重置的同项写入",
+            "deploy": "生产保持 b4819f6，候选待修复",
+            "pilot": "暂缓计分试点，可供非计分试玩"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线",
+            "gateBadge": "已上线，计分暂缓"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "PR #2 已合并，重置修复待下一份候选",
+            "deploy": "d6d959c 已在生产，常规交错修复通过",
+            "pilot": "重置后复活旧任务与 XP，计分暂缓"
+          }
+        }
+      }
     }
   ]
 }

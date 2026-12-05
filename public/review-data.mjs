@@ -20,9 +20,9 @@ export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
   { title: 'Solara 修复交错写，重置仍拦计分', body: '线上 70.5 → 72，两项实操交错后均冷读 240 XP。成功重置后，旧标签页切换音效可恢复 450 XP 的任务奖励，计分试点暂缓。' },
   { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交技术复验。早期 XP 分歧待对齐，独立签核与计分课堂授权待完成。' },
-  { title: 'CATALYST 候选解除键盘阻断', body: 'a1475f4 的 Esc、焦点恢复和三种旧档路径均通过，候选从 76.5 恢复至 77.5。尚待维护者合并发版，生产仍为 66。' },
+  { title: 'CATALYST 线上升至第三，补修旧档掌握', body: '生产 66 → 75.5，排名第 4 → 第 3。实际生产中，含两项旧标识的 P1.4 存档在答对两道不同现版题后仍卡在 level 2。按相同权重计分，实操计分维度较候选下调 1 档。Round 2 暂缓。' },
   { title: 'Veridian Bay 修复不同奖励互相覆盖', body: '候选 68 → 69.5。两种交错顺序冷读均保留 B6、C3 共 150 XP。旧标签页仍可覆盖重置后确认的 B6，PR #1 暂缓合并。' },
-  { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的第二条 PR 退回两次，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
+  { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的 PR #2 三次退回，合并后生产复验又发现一处旧档阻断，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
 ];
 
 const fieldworkRepo = 'https://github.com/CrazyRock114/IGCSE_science_game';
@@ -53,6 +53,15 @@ const veridiaLive = {
   asset: '/assets/index-DlCFMUZE.js',
   digest: '72582181e35e7bca289d9be1c0155f9c6ebc293c291f4e3a92f8627bc7312b8f',
   why: ['C07 和 B06 的显示与模型吻合，SYN-C3 v2.0 参数与教师讲义相符。', '生产拒绝换引、过期试次及重复评分，合法的最新试次授 300 XP 一次。', '生产实测 IDB、Web Locks、旧版隔离、两操作重试及重试期间新操作。', '生产真实键盘可做 C07、SYN-K1 和 SYN-C3，390 px 模拟视口无横向溢出。', '45 模块、72 个课纲检查点、72 条链接与 13 场跨学科危机。', '延续 v2 岛屿探索，并加入保育温室决策。', '生产主脚本匹配精确构建，课程验证与两轮生产 Chrome 复跑通过。'],
+};
+
+const catalystLive = {
+  sha: '99bea7968d2f5103108e8ac4cc49712c20448aee',
+  label: 'Round 1.1 已上线',
+  scores: [8, 7, 6, 7, 8, 9, 9],
+  asset: '/assets/index-D_HmAr8f.js',
+  digest: 'b1ca8838722958c8cb45c26de02cf8a424b5159cb2f4200741c82f50d066372e',
+  why: ['Pondweed 同条件两种顺序都表明 42 → 61 气泡/分钟，棱镜的白光与红光对比符合实验现象。', '同题重答和答题冒充实操均受控。证据装满的混合旧档答对明确不同的第二道现版题后仍无法升级。', '旧档的任务和 XP 可恢复，重答和刷新结果可追踪。整档跨标签并发仍待验证。', '全键盘完成首章，390×844 触控模拟通过。密度测验 Esc 关闭并恢复焦点。', '按课纲目标映射动手证据，70 条清单仍待教师核对。', '延续 Lumen Lab 剧情、角色和星座交互。', '授权合并、Vercel 状态及 65 项生产文件交叉核验。串行单测 307/307、生产浏览器回归 9/9，通过定向浏览器测试复现旧档边界。'],
 };
 
 const solaraLive = {
@@ -118,21 +127,11 @@ export const agents = [
       sha: '8ee5538ac546986ba205ef8390195cc015e91efb', scores: [6, 4, 4, 4, 8, 9, 6],
       why: ['多个实验读数可见，Pondweed 提示及光学实操边界存在差异。', '答题与实验步骤的证据混杂，典型动作可跳过评分门槛。', '能回读单标签档，旧证据与多标签合并缺乏保护。', '首章关键操作依赖鼠标，窄屏和失去 WebGL 后的路径受限。', '广覆盖课纲，支持星座式追踪。', '剧情、NPC、任务、探索反馈形成完整的游玩循环。', '可构建和核验内容，缺少对实操证据的负例。'],
     },
-    live: {
-      sha: '097449e9addb93d7f23becee06049f3949053a61', label: 'Round 1 已上线',
-      scores: [7, 6, 5, 5, 8, 9, 8],
-      asset: '/assets/index-HGYrO1H4.js',
-      digest: '3f97e2fa72350e8d2648c3591dadeaa08692eea43c374d1de9bd0d824a06396e',
-      why: ['修正轮次读数，光合顺序引导与光学证据仍待修。', '试次快照和 tier 证据增强，同题误升和答题转实操仍可影响掌握。', '保留兼容格式和更好的恢复，旧证据重答及整档快照仍有缺口。', '有键盘与焦点改动，显微镜识别仍拦住键盘首章。', '课纲图谱和 Core / Extended 分层。', '原有 NPC 剧情和探索强项完整。', '多项实操、存档和 UI 回归已常态化。'],
-    },
-    candidate: {
-      sha: 'a1475f46eb06d62852d354b095f59457666fc8f3', label: 'Round 1.1 候选',
-      gateBadge: 'PR #2 候选验收通过', kind: 'pass', scores: [8, 8, 6, 7, 8, 9, 9],
-      why: ['光合两个试次的读数与反馈顺序一致，棱镜仅接受实际色散。', '控制变量、对照充分性、题目身份和棱镜实操被显式校验。', '修复 Round 1 与更早旧档的直读与已迁移重答。多标签整档覆盖未纳入。', '真实键盘可通首章，390×844 目镜和点击已复验。数字答题框的 Esc 只关闭测验，并恢复到当前练习按钮。', '按步骤映射课纲门槛，70 条清单仍需教师核对。', 'Lumen Lab 故事、角色和星座交互延续。', '锁定依赖安装、构建及链接检查通过。Vitest 307/307、Playwright 9/9。'],
-    },
-    promptTitle: 'Round 1.1 · Merge the verified candidate and verify production',
-    release: { merge: 'a1475f4 通过独立候选验收，可由 Agent 2 按授权合并', deploy: '生产仍为 097449e。待 Agent 2 发版后核对实际生产指纹和浏览器回归', pilot: 'Round 2 待 Round 1.1 生产复验。计分另待教师与实操证据验证' },
-    releaseSummary: 'a1475f4 在同一 PR 修复数字答题框的 Esc 和 Codex 重绘后的焦点交接。独立复验确认 307 项单测、9 项浏览器用例及链接检查通过。合并发版由开发维护者执行，Round 2 待生产复验。',
+    live: catalystLive,
+    candidate: { ...catalystLive, sha: 'a1475f46eb06d62852d354b095f59457666fc8f3', label: '已合并的 Round 1.1 候选', gateBadge: '生产复验发现旧档阻断', kind: 'hold' },
+    promptTitle: 'Round 1.1.1 · Preserve mastery progression in migrated saves',
+    release: { merge: '授权的 a1475f4 已合并为 main 99bea79，文件树一致', deploy: 'Vercel 正式域名与 99bea79 的 65 个构建文件一致', pilot: 'Round 2 与计分课堂暂缓。需完成迁移档不同题的掌握升级修复及生产复验' },
+    releaseSummary: 'Round 1.1 已发布到正确的生产构建。同一道题保持 Practised 的保护、Pondweed、Prism、首章键盘、数值题 Esc 和窄屏均通过。已在 Round 1 重答过的早期存档，答对两道不同现版题后领到 20 XP，掌握等级仍为 2。Round 2 待专项修复通过。',
     timeline: [
       { date: '2026-11-26', sha: '8ee5538', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'Lumen Lab 剧情、NPC、扫描和星座组成完整首章。计分证据与键盘可达性不足。' },
       { date: '2026-11-26', sha: '732a4e4', title: '早期同格式存档样本', state: '旧档来源', kind: 'wait', note: '在该版本采集的真实旧存档用于后续单题重答以及已迁移存档复测。' },
@@ -142,19 +141,22 @@ export const agents = [
       { date: '2026-11-30', sha: 'c77b540', title: 'Round 1.1 · PR #2 三审', state: '准合并', kind: 'pass', note: 'Round 1 与更早旧档直接及已迁移均保持 practised，旧奖励保留。不同题可以升 mastery。Pondweed 和 Prism 负例通过。' },
       { date: '2026-12-05', sha: 'c77b540', url: catalystRepo + '/pull/2', title: 'Round 1.1 · 合并前键盘复验', state: '独立退回', kind: 'hold', note: '浏览器 6/8。焦点在密度数值题输入框时 Esc 留在测验，Tab 到 Check 后 Esc 可关闭。两条旧档回归受阻。Agent 2 修复并提交新 HEAD。' },
       { date: '2026-12-05', sha: 'a1475f4', url: catalystRepo + '/pull/2', title: 'Round 1.1 · Esc 修复复验', state: '候选通过', kind: 'pass', note: '数字框 Esc 关闭当前测验并恢复 Codex 的练习按钮。旧档重答、键盘首章、窄屏和棱镜复跑均通过。待 Agent 2 合并发版。' },
+      { date: '2026-12-05', sha: '99bea79', url: catalystRepo + '/commit/99bea7968d2f5103108e8ac4cc49712c20448aee', title: 'Round 1.1 · 生产复验', state: 'Round 2 阻断', kind: 'hold', note: '授权 HEAD 的合并和 65 个生产文件均核实。已重答的早期档连续答对两道不同现版题，XP 95 → 105 → 115，两个目标始终 level 2，刷新仍为 115 XP 和 level 2。候选与生产按同一文件树重评为 75.5。' },
     ],
     checks: [
-      '生产仍引用 Round 1 的 index-HGYrO1H4.js，SHA-256 与 097449e 对应。PR #2 为 a1475f4，GitHub 显示可干净合并。',
-      '从 a1475f4 的精确检出运行锁定依赖安装、307 项单测、116 模块构建、215 条链接及 9 项浏览器回归。Round 1、更早旧档及曾由 Round 1 再保存的旧档重答保持 Practised。数字框 Esc 关闭后焦点恢复，刷新后 XP、掌握和证据保持。',
-      '在已审候选上，四条历史 Chrome 存档路径覆盖 Round 1 及 pre-Round 1 直接升级与已升级再开。同一道题仍为 level 2，旧 XP 和任务保留。不同题可达 level 3。',
-      'Pondweed 的配对读数 42 / 61，两种记录顺序都给出相同的科学解释。只有真实棱镜白光色散或红光观察能按步骤授信，答题和不合格组合不授实操。',
-      '此前在 c77b540 通过 304 个组件／逻辑用例、8 条浏览器用例和 6 条额外定向检查。12 月 5 日复跑单测 304/304、生产构建、链接检查通过，浏览器 6/8。',
-      '独立 Chrome 以 Round 1 真实样本 Continue → Codex → P1.4 Density → 数值练习。答案框聚焦时 Esc 未移除测验，Tab 到 Check 后再按 Esc 仅关闭测验。两次关闭尝试前后均为 85 XP、两项密度目标 level 2。',
+      'GitHub PR #2 的已授权 HEAD a1475f4 是 main 99bea79 的第二父提交，两者 Git 文件树相同。Vercel 对 99bea79 的部署检查成功，65 个构建文件与正式域名逐字节一致。',
+      '正式域名的 9 条项目浏览器回归全过。三种直接或早期写回的旧档重复同题保持 level 2，正常答题 XP 与任务保留。全键盘完成 Lumen Lab 首章并交任务。',
+      '在 10 cm、25 °C，使用固定测量噪声的两种顺序均读到 Medium 42、High 61 气泡/分钟，反馈相同且说明高 CO₂ 时光照限制。12 cm 干扰与 35 °C 干扰均未计为有效对照，恢复相同条件后通过。',
+      '实际棱镜的答案和选色不会增加动手证据。白光与红光操作后才增加实操，刷新保留结果。数值题 Esc 只关练习、恢复 Codex 焦点，85 XP、等级与证据保持。390×844 模拟触控的目镜和星座通过。',
+      '补测生产上的 preRound1RepeatedInRound1。24 g / 10 cm³ 答 2.4，另一道 270 g / 20 cm³ 答 13.5，反馈均正确。三个旧／新证据槽被占后，新题键未保存，两个目标刷新后仍为 Practised，任务保持且 XP 为 115。对照的普通旧档可达到 Mastered。',
+      '锁定安装、116 模块构建、215 条链接和差异检查通过。单测首次与浏览器并行运行时两条 Grid 用例达到 5 秒超时，保留默认超时串行重跑为 307/307。',
     ],
-    limits: '公开生产尚未更新。实体触屏、无 WebGL 替代路径、整档跨标签并发及 70 条清单的教学映射仍缺证据。',
+    limits: '实体触屏、无 WebGL 替代路径、整档跨标签并发及 70 条清单的教学映射待独立验证。旧档掌握修复放行前可进行非计分体验。',
     links: [
       { name: 'Round 1 发布 PR', url: catalystRepo + '/pull/1' },
-      { name: 'Round 1.1 候选 PR', url: catalystRepo + '/pull/2' },
+      { name: 'Round 1.1 合并 PR', url: catalystRepo + '/pull/2' },
+      { name: '生产 Vercel 部署', url: 'https://vercel.com/mkey1588-glitchs-projects/igcse-science/DpThJooKd1gEMtU4nSPpeMUzcmRE' },
+      { name: '旧档证据保留代码', url: catalystRepo + '/blob/99bea7968d2f5103108e8ac4cc49712c20448aee/src/core/state.js#L149' },
       { name: '实操证据映射', url: catalystRepo + '/blob/c77b54042f8d743ec3d042223d1e7d2b48bb0c64/src/lab/practical.js' },
     ],
   },
