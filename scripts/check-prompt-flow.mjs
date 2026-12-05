@@ -175,6 +175,16 @@ try {
   assert.throws(() => selectIndependentReview({ ...reviewContext, head: work, reviews: [review] }), /exact draft head/);
   assert.throws(() => selectIndependentReview({ ...reviewContext, reviews: [{ ...review, body: review.body.split('\n')[0] }] }), /evidence/);
   assert.throws(() => selectIndependentReview({ ...reviewContext, reviews: [review, { ...review, id: 14, state: 'CHANGES_REQUESTED' }] }), /requested changes/);
+
+  const catalystContext = {
+    ...reviewContext,
+    project: 'catalyst',
+    eligible: new Set([...reviewContext.eligible, 'mkey1588-glitch']),
+  };
+  const catalystReview = { ...review, body: review.body.replace(' ' + project + ' v0002 ', ' catalyst v0002 ') };
+  const conflictedReview = { ...catalystReview, id: 12, user: { login: 'mkey1588-glitch' } };
+  assert.throws(() => selectIndependentReview({ ...catalystContext, reviews: [conflictedReview] }), /distinct eligible/);
+  assert.equal(selectIndependentReview({ ...catalystContext, reviews: [conflictedReview, catalystReview] }).id, catalystReview.id);
   console.log(JSON.stringify({
     project, source_sha: original.base_sha,
     freshness: 'old production manifest stopped a fresh enrollment',
