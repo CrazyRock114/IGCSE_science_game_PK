@@ -37,44 +37,49 @@
       }
     },
     "catalyst": {
-      "version": 2,
-      "round": "Round 1.1.1 · Preserve migrated mastery progression",
+      "version": 3,
+      "round": "Round 1.1.1 follow-up",
       "repo": "mkey1588-glitch/IGCSE_Science",
-      "base_sha": "99bea7968d2f5103108e8ac4cc49712c20448aee",
-      "base_ref": "refs/heads/main",
+      "base_sha": "c456d74b2ece1f02823556e20faef39fb4af964b",
+      "base_ref": "refs/heads/codex/igcse-prompts/catalyst/v0002",
       "target": {
-        "mode": "new_pr",
+        "mode": "existing_pr",
         "ref": "refs/heads/codex/igcse-prompts/catalyst/v0002",
-        "pr": null
+        "pr": 3
       },
-      "requires": [],
+      "requires": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "99bea7968d2f5103108e8ac4cc49712c20448aee"
+        }
+      ],
       "risk": "high",
-      "risk_reason": "Legacy save compatibility and assessment evidence retention on a verified production build",
-      "review_snapshot": "2026-12-05.3",
-      "review_scope": "live",
+      "risk_reason": "Retention of verified evidence in format-2 saves and release gating",
+      "review_snapshot": "2026-12-05.5",
+      "review_scope": "candidate",
       "release_gate": {
-        "merge": "授权的 a1475f4 已合并为 main 99bea79，文件树一致",
-        "deploy": "Vercel 正式域名与 99bea79 的 65 个构建文件一致",
-        "pilot": "Round 2 与计分课堂暂缓。需完成迁移档不同题的掌握升级修复及生产复验"
+        "merge": "PR #3 暂缓。c456d74 修复原升级阻断，已掌握的满槽旧档仍缺可识别证据",
+        "deploy": "生产保持 99bea79。PR #3 的热修复尚未发布",
+        "pilot": "Round 2 需通过热修复生产复验。计分仍需实体设备及教师核验"
       },
-      "prompt_url": "/prompts/releases/catalyst/v0002.txt",
-      "sha256": "9dbc4f662e5b9dbe433961eed69f65cc08e68660d7191a48753f6585be4ea3d3",
-      "revision": 7,
-      "state": "hold",
-      "state_reason": "Delivered in game PR #3 at c456d74b2ece1f02823556e20faef39fb4af964b. The mastery fix passed. The original scope requires retaining distinct current answers when inherited keys fill an already-mastered record. A follow-up draft requires review.",
-      "published_at": "2026-12-05T07:01:49.273Z",
-      "updated_at": "2026-12-05T14:07:59.418Z",
+      "prompt_url": "/prompts/releases/catalyst/v0003.txt",
+      "sha256": "0a88579dc8dc671b76b2ae9b60aeb875e249176c2dc8917322010b6bd60cc20a",
+      "revision": 8,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-05T17:04:55.817Z",
+      "updated_at": "2026-12-05T17:04:55.817Z",
       "approval": {
         "kind": "dual",
         "independent": {
           "login": "mkey1588-glitch",
-          "pr": 5,
-          "review_id": 6200885112,
-          "head": "66759e0fb1503f41e67546c22dfd2fc64c6a6e2d"
+          "pr": 6,
+          "review_id": 6204488200,
+          "head": "43c51d92b47c00b196bbfac52cc905a428736e63"
         },
         "primary": "CrazyRock114",
         "published_by": "CrazyRock114",
-        "draft_sha256": "f5fa1220a5adf51ea1cac01d1d60f0142885deda8e8f2014d0cef4d3cf04bb84"
+        "draft_sha256": "adf79cee1ede09e7743ecd0b30da0a504c584aaa89a2bbc70d7d635fc558a25d"
       }
     },
     "veridia": {
@@ -113,68 +118,91 @@
       }
     },
     "bay": {
-      "version": 1,
-      "revision": 2,
-      "round": "Round 1.1 · Save Both Confirmed Rewards",
-      "state": "hold",
-      "state_reason": "bay:v0002 awaits formal independent prompt review in PK PR #2. It targets the post-reset reward fix in existing game PR #1.",
-      "published_at": "2026-12-01T15:25:18.083Z",
-      "updated_at": "2026-12-05T06:39:43.946Z",
+      "version": 2,
+      "round": "Round 1.1 · Preserve Post-Reset Rewards",
       "repo": "mkey1588-glitch/IGCSE_Science_4CarbonHigh",
-      "base_sha": "f939d594bac9a0e951bcbdab0a1c14a6c149abb0",
+      "base_sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
       "base_ref": "refs/heads/round-1/trustworthy-practical-credit",
       "target": {
         "mode": "existing_pr",
         "ref": "refs/heads/round-1/trustworthy-practical-credit",
         "pr": 1
       },
-      "requires": [],
+      "requires": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "b4819f651d6396028563fc0350674cde1276ea40"
+        }
+      ],
       "risk": "high",
-      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
-      "review_snapshot": "2026-12-01.1",
+      "risk_reason": "Fix cross-reset loss of an already confirmed practical and XP",
+      "review_snapshot": "2026-12-02.2",
       "review_scope": "candidate",
-      "approval": {
-        "kind": "baseline"
-      },
       "release_gate": {
-        "merge": "PR #1 暂缓，需修交错存档",
-        "deploy": "生产没有 Round 1 修复",
-        "pilot": "仅适合非计分试玩"
+        "merge": "PR #1 暂缓，需修跨重置的同项写入",
+        "deploy": "生产保持 b4819f6，候选待修复",
+        "pilot": "暂缓计分试点，可供非计分试玩"
       },
-      "prompt_url": "/prompts/releases/bay/v0001.txt",
-      "sha256": "c3bd9f9d43f62e26faed33426aeadff63f3cec1e9c0676144b0a5381e95ef252"
+      "prompt_url": "/prompts/releases/bay/v0002.txt",
+      "sha256": "1090342cb4e62ba6cd7b23c14ec41083f750223ed08b3c33b31b0a25bb39ab5f",
+      "revision": 3,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-05T17:04:42.806Z",
+      "updated_at": "2026-12-05T17:04:42.806Z",
+      "approval": {
+        "kind": "dual",
+        "independent": {
+          "login": "mkey1588-glitch",
+          "pr": 2,
+          "review_id": 6204470975,
+          "head": "3ff778f3a41a8ae51ac63d1cdb6c5bdf8fadfebf"
+        },
+        "primary": "CrazyRock114",
+        "published_by": "CrazyRock114",
+        "draft_sha256": "e69183391f4b970958f0c70c285befbe56c2a8c326d2808033965e2e029fa133"
+      }
     },
     "solara": {
-      "version": 1,
-      "revision": 2,
-      "round": "Round 1.1 · Make Production Saves Durable",
-      "state": "hold",
-      "state_reason": "solara:v0002 awaits formal independent prompt review in PK PR #3. It targets durable reset in a new game PR from d6d959c.",
-      "published_at": "2026-12-01T15:25:18.083Z",
-      "updated_at": "2026-12-05T06:39:44.181Z",
+      "version": 2,
+      "round": "Round 1.2 · Durable Profile Reset",
       "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
-      "base_sha": "19a118dd73d88e1654c0e5fbe39856bb54083955",
+      "base_sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
       "base_ref": "refs/heads/main",
       "target": {
         "mode": "new_pr",
-        "ref": "refs/heads/codex/igcse-prompts/solara/v0001",
+        "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
         "pr": null
       },
       "requires": [],
       "risk": "high",
-      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
-      "review_snapshot": "2026-12-01.1",
-      "review_scope": "candidate",
-      "approval": {
-        "kind": "baseline"
-      },
+      "risk_reason": "Fix cross-tab resurrection of old quest credit after a confirmed reset",
+      "review_snapshot": "2026-12-02.3",
+      "review_scope": "live",
       "release_gate": {
-        "merge": "Round 1 已合并，后续存档修复待开 PR",
-        "deploy": "19a118d 已在生产，练习路线可用",
-        "pilot": "同底稿交错修补并复验之前暂缓"
+        "merge": "PR #2 已合并，重置修复待下一份候选",
+        "deploy": "d6d959c 已在生产，常规交错修复通过",
+        "pilot": "重置后复活旧任务与 XP，计分暂缓"
       },
-      "prompt_url": "/prompts/releases/solara/v0001.txt",
-      "sha256": "d9b49674c7ee44d961a20a814b3a2238d570beabbac5e703b74964a624693869"
+      "prompt_url": "/prompts/releases/solara/v0002.txt",
+      "sha256": "e10502533d10067a43aba2bde0f2caba1f54f768f2540f822288094795d7524d",
+      "revision": 3,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-05T17:04:49.041Z",
+      "updated_at": "2026-12-05T17:04:49.041Z",
+      "approval": {
+        "kind": "dual",
+        "independent": {
+          "login": "mkey1588-glitch",
+          "pr": 3,
+          "review_id": 6204483866,
+          "head": "cebeb87a5e89a02c0670c1501b6e5fd824b31cba"
+        },
+        "primary": "CrazyRock114",
+        "published_by": "CrazyRock114",
+        "draft_sha256": "fa43d34762b0249941be84298e9d804928efe1a9f343aedb776fe6f0c0f1411d"
+      }
     }
   }
 }

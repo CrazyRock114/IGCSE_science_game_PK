@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "round": "Round 1.1 · Preserve Post-Reset Rewards",
+  "repo": "mkey1588-glitch/IGCSE_Science_4CarbonHigh",
+  "base_sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+  "base_ref": "refs/heads/round-1/trustworthy-practical-credit",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/round-1/trustworthy-practical-credit",
+    "pr": 1
+  },
+  "requires": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "b4819f651d6396028563fc0350674cde1276ea40"
+    }
+  ],
+  "risk": "high",
+  "risk_reason": "Fix cross-reset loss of an already confirmed practical and XP",
+  "review_snapshot": "2026-12-02.2",
+  "review_scope": "candidate",
+  "release_gate": {
+    "merge": "PR #1 暂缓，需修跨重置的同项写入",
+    "deploy": "生产保持 b4819f6，候选待修复",
+    "pilot": "暂缓计分试点，可供非计分试玩"
+  },
+  "prompt_url": "/prompts/releases/bay/v0002.txt",
+  "sha256": "1090342cb4e62ba6cd7b23c14ec41083f750223ed08b3c33b31b0a25bb39ab5f",
+  "published_at": "2026-12-05T17:04:42.806Z",
+  "approval": {
+    "kind": "dual",
+    "independent": {
+      "login": "mkey1588-glitch",
+      "pr": 2,
+      "review_id": 6204470975,
+      "head": "3ff778f3a41a8ae51ac63d1cdb6c5bdf8fadfebf"
+    },
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "e69183391f4b970958f0c70c285befbe56c2a8c326d2808033965e2e029fa133"
+  }
+}

@@ -1,0 +1,28 @@
+Project: catalyst
+Repository: mkey1588-glitch/IGCSE_Science
+Version: v0003
+Base SHA: c456d74b2ece1f02823556e20faef39fb4af964b
+
+# CATALYST Round 1.1.1 follow-up — Retain stable answers in full legacy evidence
+
+Continue the existing game PR #3 from the exact HEAD above. Its base is production main 99bea7968d2f5103108e8ac4cc49712c20448aee. The reviewed fix now lets the captured early learner progress from Practised to Mastered. Close the remaining evidence-retention case in the same PR.
+
+## Reproduce
+
+1. Copy the saved profile named round1 from tests/component/fixtures/legacy-saves.json into a disposable browser fixture. At P1.4.1 and P1.4.2, set the format-2 correct-answer lists to gen-P1.4-0.11, gen-P1.4-0.22, and gen-P1.4-0.33, and keep both objectives at level 3. This simulates the three random generated-answer keys Round 1 could store. Keep the fixture's other state and 85 XP.
+2. Open a fresh Chrome profile with that save, select Continue, and open P1.4 Density in the Codex. From Practise this topic, correctly answer any two different generated stone-density questions. A confirmed pair is 540 g / 10 cm³ and 135 g / 10 cm³. Use the number box, Enter for feedback and Escape to return to the Codex.
+3. Check both density objectives and reload the same profile. Both objectives remain Mastered and XP advances from 85 to 95 to 105, as expected. The defect is that both saved lists still contain exactly the three old random keys and zero stable keys from the two new answers.
+
+## Scope and compatibility
+
+Limit the patch to bounded correct-answer evidence retention and targeted tests. Retain both identifiable current answers for each affected objective when inherited random keys occupy the capacity. Keep the earned level 3 and normal rewards through the first answer, the second answer and reload. Treat an unresolved old generated key as ambiguous when a stable answer can replace it with the earned level preserved.
+
+Preserve the format-2 save schema, the existing capacity, bank and lab identities, valid practical-plus-answer mastery, previously earned mastery, quests, settings, links, and XP. Keep the current tier, UI, keyboard behavior and experiment calculations. The earlier mixed legacy capture that starts with a v1 placeholder and one random key must still require two genuinely different current answers to reach level 3.
+
+## Regression and release
+
+- Add a failing-before regression for the all-random filled record. Use the same public Codex keyboard route for the browser check. Assert both stable keys are distinct and persisted for both objectives. Cold-load and check the unchanged level 3, 105 XP, bounded lists and existing quest state. Repeat one of the two items and verify one saved key for that item and the existing XP policy.
+- Retain the captured preRound1RepeatedInRound1 control with 95, 105 and 115 XP and levels 2, 2 and 3, as well as the ordinary Round 1 control with 85, 95 and 105 XP and levels 2, 2 and 3. A duplicate stable item must still leave an otherwise Practised profile at level 2.
+- Exercise a full saved list with identifiable bank or lab keys and a valid practical-plus-answer route. Verify that the retained evidence still supports mastery after reload. Keep the first chapter, number-box Escape, Pondweed, Prism and narrow-screen regressions.
+- Run npm ci, npm test, npm run build, npm run test:browser, node tools/check-links.mjs and git diff --check. Update game PR #3 with the exact new HEAD, the focused before/after evidence and the test results.
+- Merge and production publication follow the exact revised candidate review and release authorization. After deployment, independently match production to main and replay both the captured learner progression and the full legacy list. Round 2 remains paused pending that production acceptance. Scored classroom use requires its separate teacher decision.

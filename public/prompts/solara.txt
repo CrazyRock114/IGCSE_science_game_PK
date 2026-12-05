@@ -1,25 +1,25 @@
-Solara Isle Round 1.1 — Make the deployed progress ledger durable
+Project: solara
+Repository: mkey1588-glitch/IGCSE_Science_4NeonExtra
+Version: v0002
+Base SHA: d6d959cbaf55e7405c2ec08cc14701f9d3b6816a
 
-Start from the deployed Round 1 merge 19a118dd73d88e1654c0e5fbe39856bb54083955.
-Repository: https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra
-Production: https://igcse-science-4neonextra.vercel.app/
+# Solara Isle Round 1.2 — Keep an intentional reset durable across tabs
 
-Release blocker
-Production passed the B8 potometer, B6 calibration, normal save, keyboard, mobile and no-WebGL paths. A deterministic test at the actual ProgressStoreController boundary still retained only 120 of 240 XP after two successful concurrent operations. Hold scored classroom use until the acknowledged records are durable.
+Start a small new PR from the pinned production main commit. Keep the improved event ledger, B8 potometer and fair-test evidence, keyboard routes, and the no-WebGL workbench. Focus on the profile reset boundary.
 
-Reproduce
-1. Construct two controllers on a new shared storage fixture, both reading the same initial v2 state. Start a B6 lab completion in A and capture its old disk read.
-2. Before returning that saved read, commit a distinct B3 completion in B, using the same timestamp and shared storage. Both commits report success and 120 XP. Return A's old value, finish A and open a third controller directly from disk. The production code retains only B6 and 120 XP.
-3. Reverse the order and test a verified B8 result plus another lab. In the real UI use separate same-origin tabs and a controlled transaction interleave. Verify immediate confirmation, cold reload, and the evidence record as well as the total.
+## Reproduce before editing
 
-Scope
-Protect distinct events and their evidence through overlaps, failures and replay. Make reward acknowledgment match durable state. Keep v1-to-v2 compatibility, prior XP, and the label for legacy B8 credit. Genuine B8 verification of a legacy profile must add the appropriate evidence while awarding the practical at most once. Keep BioDome, the existing potometer and chart, the island, Nexus and 2D route. Use the smallest durable fix and include a clear retry state for unavailable storage.
+1. Use a disposable Chrome profile on one origin. Complete B3 at zero external salt. Complete B6 at 28 °C, 0.15% dissolved CO2 and 100% LED. For B8, record the baseline at 0.5 m/s and the second reading at 3 m/s, holding other variables fixed. The three lab records and the completed first quest q1 give 810 XP.
+2. Open tab B to that same profile. In tab A choose Reset progress and confirm. Check that A shows 0 XP and no lab or quest records remain on disk.
+3. Keep B open and use only its sound toggle. Open a cold third tab. At this SHA it shows q1 and 450 XP, while B3, B6 and B8 stay deleted. Record the XP and event IDs before reset, after reset, and after the stale preference write.
 
-Regressions
-- Force both interleaving orders and tie timestamps. Verify full records and 240 XP across fresh tabs with no further write. Concurrent duplicate completion gives 120 XP once. Include a concurrent sound change and browser storage failures with multiple pending operations and repeated retry.
-- Verify separation of preference changes from scoring, compatibility with a valid v1 profile that remains open, and a cold reload without a repair action. Old B8 photosynthesis-derived credit remains historical and unverified.
-- On the ordinary route prove increasing airflow raises B8 uptake, increasing humidity lowers it, and chart and readout agree. Reject duplicate or confounded readings. Verify B6 55/73 bubbles/min at 28 °C and 0.15% CO2 for light settings 30/100.
-- Run npm test, npm run build, and the existing Chrome suite. Add the new overlap test before the implementation and retain keyboard focus restoration, 390 × 844 navigation, no-WebGL B6/B8 and 3D Nexus/C7 smoke paths.
+## Scope and compatibility
 
-Release gate
-Open a focused PR and attach baseline failure, fixed results, and the exact commit. Merge and deploy with release authorization after independent verification. Fingerprint production, repeat the browser and durability gates from the public build, and confirm a graded pilot only after the expected evidence and XP survive the forced overlap, retry and fresh reload.
+Treat a successful explicit reset as a durable boundary for progress and evidence. Stale in-memory snapshots, preference changes and old pending writes must be unable to restore older rewards or remove valid work earned after reset. Allow legitimate post-reset labs to earn credit once. Keep legitimate legacy imports and historical B8 credit readable before any intentional reset, with existing XP deduplication. Retain the successful distinct-event interleavings and honest pending status on storage failure. Review the reset result after a failed operation and after recovery. Limit changes to reset, replay, synchronization and their tests.
+
+## Required regression and release gates
+
+- Replay the exact browser path with two existing tabs and a cold third tab. Expect 0 XP, no q1 and no older B8 evidence after the stale sound toggle. After reload and a further preference change the cleared profile stays clear.
+- Cover a pre-reset pending operation retried late, both orderings around a legitimate post-reset lab, another same-reward attempt, and conversion of a legacy save with and without a confirmed reset. The valid new lab earns its expected XP once while the old records stay cleared. Check lab state, evidence, quest state and XP together.
+- Keep B3/B6 and B8/B6 forced overlap at 240 XP after cold load, failure/retry without inflated durable XP, the open-v1 compatibility path and B8 evidence gates. Run `npm test`, `npm run build`, `npm run test:e2e` and `git diff --check`. State where the browser result is measured and which cases are controlled storage fixtures.
+- Merge review requires valid post-reset credit and a durable cleared profile on the exact candidate. After deployment, fingerprint production assets and rerun the stale-sound path under a disposable profile. A scored classroom pilot can proceed only after production passes the reset and existing evidence gates and the teacher checks the classroom devices.

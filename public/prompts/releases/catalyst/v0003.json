@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "round": "Round 1.1.1 follow-up",
+  "repo": "mkey1588-glitch/IGCSE_Science",
+  "base_sha": "c456d74b2ece1f02823556e20faef39fb4af964b",
+  "base_ref": "refs/heads/codex/igcse-prompts/catalyst/v0002",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/codex/igcse-prompts/catalyst/v0002",
+    "pr": 3
+  },
+  "requires": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "99bea7968d2f5103108e8ac4cc49712c20448aee"
+    }
+  ],
+  "risk": "high",
+  "risk_reason": "Retention of verified evidence in format-2 saves and release gating",
+  "review_snapshot": "2026-12-05.5",
+  "review_scope": "candidate",
+  "release_gate": {
+    "merge": "PR #3 暂缓。c456d74 修复原升级阻断，已掌握的满槽旧档仍缺可识别证据",
+    "deploy": "生产保持 99bea79。PR #3 的热修复尚未发布",
+    "pilot": "Round 2 需通过热修复生产复验。计分仍需实体设备及教师核验"
+  },
+  "prompt_url": "/prompts/releases/catalyst/v0003.txt",
+  "sha256": "0a88579dc8dc671b76b2ae9b60aeb875e249176c2dc8917322010b6bd60cc20a",
+  "published_at": "2026-12-05T17:04:55.817Z",
+  "approval": {
+    "kind": "dual",
+    "independent": {
+      "login": "mkey1588-glitch",
+      "pr": 6,
+      "review_id": 6204488200,
+      "head": "43c51d92b47c00b196bbfac52cc905a428736e63"
+    },
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "adf79cee1ede09e7743ecd0b30da0a504c584aaa89a2bbc70d7d635fc558a25d"
+  }
+}

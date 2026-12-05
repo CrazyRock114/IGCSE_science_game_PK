@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "round": "Round 1.2 · Durable Profile Reset",
+  "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+  "base_sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Fix cross-tab resurrection of old quest credit after a confirmed reset",
+  "review_snapshot": "2026-12-02.3",
+  "review_scope": "live",
+  "release_gate": {
+    "merge": "PR #2 已合并，重置修复待下一份候选",
+    "deploy": "d6d959c 已在生产，常规交错修复通过",
+    "pilot": "重置后复活旧任务与 XP，计分暂缓"
+  },
+  "prompt_url": "/prompts/releases/solara/v0002.txt",
+  "sha256": "e10502533d10067a43aba2bde0f2caba1f54f768f2540f822288094795d7524d",
+  "published_at": "2026-12-05T17:04:49.041Z",
+  "approval": {
+    "kind": "dual",
+    "independent": {
+      "login": "mkey1588-glitch",
+      "pr": 3,
+      "review_id": 6204483866,
+      "head": "cebeb87a5e89a02c0670c1501b6e5fd824b31cba"
+    },
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "fa43d34762b0249941be84298e9d804928efe1a9f343aedb776fe6f0c0f1411d"
+  }
+}

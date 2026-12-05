@@ -1,25 +1,27 @@
-Veridian Bay Round 1.1 — Keep both confirmed practical rewards
+Project: bay
+Repository: mkey1588-glitch/IGCSE_Science_4CarbonHigh
+Version: v0002
+Base SHA: 8eb0f449bfd7fd386e579a2a47fab17608d60a71
 
-Continue in PR #1 from f939d594bac9a0e951bcbdab0a1c14a6c149abb0.
-Repository: https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh
-Production: https://igcse-science-4carbonhigh.vercel.app/
+# Veridian Bay Round 1.1 — Keep confirmed progress across profile reset
 
-Release blocker
-The Round 1 B6/C3 practical checks and browser fallback pass. A read-merge-write overlap still loses a previously confirmed practical. The independent persistence test reported both operations accepted, then a fresh store retained B6 and 75 XP among an expected B6 + C3 and 150 XP.
+Continue PR #1 on round-1/trustworthy-practical-credit from the pinned SHA. Its production prerequisite is main at b4819f651d6396028563fc0350674cde1276ea40. Keep the per-reward durability fix, the B6 and C3 acceptance rules, and the text-first and keyboard-accessible routes.
 
-Reproduce before fixing
-1. Use a disposable profile, one shared storage adapter and two separately constructed game stores. Begin with no B6/C3 rewards. Let A capture the old storage value for its B6 commit.
-2. Before returning that old value to A, let B commit a distinct C3 reward to the same storage. Return A's already-captured value and finish its write. Confirm both forward and reverse directions with the original code. Use the persistence entry point for the deterministic test, then use both supported UI flows in the real-browser check.
-3. Create a third store from the resulting disk state before any compensating action. Both verified records and 150 XP must be durable once fixed. Observe the failing 75 XP case in the baseline. A mere storage event or in-memory merge after the fact does not repair a cold reload.
+## Reproduce before editing
 
-Scope
-Make acknowledged scoring mutations durable as one logical transaction, or use independent operation records with stable identities and a correct replay. Preserve XP and valid completion in v1 saves and handle an older tab that remains open during upgrade. Preferences, failed writes, retry and reset must follow declared semantics without losing an unrelated successful operation. Keep meaningful feedback for pending writes. Preserve six districts, Synapse Weaver, controls and the non-WebGL classroom route. Limit this round to progress durability and the relevant regression.
+1. Build this candidate and start two Chrome tabs on one isolated origin with a disposable profile. Turn on the candidate's transaction barrier with `?debugBarrier=1`.
+2. Verify C3 once to put 75 XP into the old profile. For the valid C3 route, select Moles (mode 2) and the 48 dm³ oxygen result. In tab A, open B6, set 30 cm, 660 nm and 0.10% CO2, and hold the next persistence snapshot before verifying. Wait for the held-write indicator.
+3. Return tab B to the title screen, use Reset Profile and confirm. Cold-load a third tab and check for 0 XP and no completed labs. In tab B, verify B6 with the same valid readings in the new profile. Check that a fresh tab has B6 and 75 XP.
+4. Back in tab A, release the old held B6 write. A new cold tab currently reads 0 XP and loses B6. Record the profile generation, completion, evidence available in the UI, and XP before and after. The held write and the new reward use the same reward identifier.
 
-Regression
-- Deterministically interleave two distinct rewards in both directions. Verify both records and 150 XP after cold reload, in addition to the existing sequential orders.
-- Race the same confirmed reward. One durable reward, one 75 XP increment. Test a concurrent audio preference change, blocked writes, multiple pending operations, repeated retry, and migration of a valid legacy profile without duplicate XP. Exercise reset and older tabs.
-- Use real same-origin tabs with a forced interleave or an observable transaction barrier. Close and reopen both before reading the result. Keep a proper failure or pending state when storage is unavailable.
-- Preserve 0 XP at B6 30 cm / 660 nm / 0.01% CO2 and 75 XP at a valid 0.10%. Preserve zero for untouched, incorrect and reset C3, and 75 XP once for the qualifying observation. Keep Tab, focus, search, 390 × 844 and no-WebGL paths usable.
+## Scope and compatibility
 
-Release gate
-Hold PR #1 until a new exact head passes independent overlap tests and the build and test suites. After the authorized merge and deployment, identify the public build and rerun both valid and invalid scoring plus the reload tests. Use the production site for scored classroom work only after two confirmed practicals survive cold reload and a teacher validates the accessible route.
+Protect the newly confirmed reward from writes and retries that began before the successful reset. A reset must clear the old profile and its pending rewards. A legitimate post-reset verification can earn the reward once. Check the reset boundary in durable storage and replay as well as in each tab's memory. Use the existing profile representation and compatible migrations where possible. Keep historical saves readable and preserve their legitimate progress until the learner requests a reset. Limit changes to persistence, reset behavior and their tests.
+
+## Required regression and release gates
+
+- Keep both B6/C3 orderings: an old snapshot and a different committed reward must cold-load both labs and 150 XP. Keep the existing storage-failure retry and duplicate-reward checks.
+- Add the exact cross-reset case and its reverse ordering. A held old B6 write alone earns nothing after reset. A valid new B6 earns 75 XP exactly once, and a late write or retry from the old generation leaves that record intact. Check both tabs and a cold third tab.
+- Exercise a failed write followed by a reset and a retry. Exercise sound or another harmless preference in a stale tab, and verify that it cannot restore the old profile or discard new work. Test a valid older save with no reset and one explicit reset from that save.
+- Run the project's locked install, test and build commands, plus `git diff --check`. Include a real two-tab browser replay and separate it from storage-adapter assertions. Preserve the keyboard and no-WebGL routes.
+- PR #1 is ready for merge review after all gates pass on the exact new head and an independent reviewer reproduces both the fix and the existing positive path. Verify production asset bytes and replay the cross-reset case after deployment. Keep the scored classroom pilot on hold through those gates and the teacher's classroom check.
