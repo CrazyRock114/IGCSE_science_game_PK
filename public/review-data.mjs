@@ -20,14 +20,16 @@ export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
   { title: 'Solara 修复交错写，重置仍拦计分', body: '线上 70.5 → 72，两项实操交错后均冷读 240 XP。成功重置后，旧标签页切换音效可恢复 450 XP 的任务奖励，计分试点暂缓。' },
   { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交技术复验。早期 XP 分歧待对齐，独立签核与计分课堂授权待完成。' },
-  { title: 'CATALYST 线上升至第三，补修旧档掌握', body: '生产 66 → 75.5，排名第 4 → 第 3。实际生产中，含两项旧标识的 P1.4 存档在答对两道不同现版题后仍卡在 level 2。按相同权重计分，实操计分维度较候选下调 1 档。Round 2 暂缓。' },
+  { title: 'CATALYST 候选修复旧档升级，仍缺满槽证据', body: '生产 75.5，候选 77.5，两者各居第三。PR #3 的真实迁移存档在 115 XP 升至 level 3。已有三个 Round 1 随机键的格式 2 存档维持 level 3 和正常 XP，但仍丢弃两道现版题的证据。Round 2 等候选修复与生产复验。' },
   { title: 'Veridian Bay 修复不同奖励互相覆盖', body: '候选 68 → 69.5。两种交错顺序冷读均保留 B6、C3 共 150 XP。旧标签页仍可覆盖重置后确认的 B6，PR #1 暂缓合并。' },
   { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的 PR #2 三次退回，合并后生产复验又发现一处旧档阻断，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
 ];
 
 const fieldworkRepo = 'https://github.com/CrazyRock114/IGCSE_science_game';
 const fieldworkRehearsalMerge = '20dbf744079e9fab0e0800511d52fcec87e6543b';
+const fieldworkKeyboard = '21f10122dbbf347f86f7dca73dd1a1038af8c95a';
 const catalystRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science';
+const catalystRetention = 'c456d74b2ece1f02823556e20faef39fb4af964b';
 const veridiaRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_OrchCarbonHigh';
 const bayRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh';
 const solaraRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra';
@@ -35,6 +37,8 @@ const antiJIssue = 'https://github.com/CrazyRock114/IGCSE_science_game_PK/issues
 const antiJProduction = antiJIssue + '#issuecomment-7347781273';
 const antiJFieldwork = antiJIssue + '#issuecomment-7347798970';
 const antiJFieldworkMain = antiJIssue + '#issuecomment-7352955206';
+const antiJFieldworkKeyboard = antiJIssue + '#issuecomment-7439246609';
+const antiJTimer = antiJIssue + '#issuecomment-7433085437';
 const antiJSynapse = antiJIssue + '#issuecomment-7347818682';
 
 const fieldworkLive = {
@@ -83,10 +87,18 @@ export const agents = [
       why: ['读数丰富，P4.4 在 0.96 A 时给出错误的 0.96 W。', '首版温室不足量的比较可领取 100 XP。', '过期标签页的普通变更可把已获得的 100 XP 写回 0。', '任务菜单、键盘可达和轻量文本路线成型。', '广泛覆盖三科目标与可配置实验。', '任务式科考站清晰，叙事比岛屿 RPG 简练。', '首版可构建，边界读数、证据与并发漏测。'],
     },
     live: fieldworkLive,
-    candidate: { ...fieldworkLive, sha: fieldworkRehearsalMerge, label: '已合并的非计分课堂彩排讲义', gateBadge: 'PR #1 已合并', kind: 'pass' },
+    candidate: {
+      ...fieldworkLive, sha: fieldworkKeyboard, label: '非计分彩排键盘回归 PR #2', gateBadge: '总控通过，已派独立复验', kind: 'wait',
+      why: [
+        ...fieldworkLive.why.slice(0, 3),
+        '390×844、无 WebGL 下四站完整键盘路线通过。学校设备和真实课堂待验。',
+        ...fieldworkLive.why.slice(4, 6),
+        '新增可重跑的四站键盘回归，静态检查、构建和刷新一致性通过。',
+      ],
+    },
     promptTitle: 'Round 4 · Classroom Pilot',
-    release: { merge: '非计分讲义 PR #1 已合并至 main 20dbf74', deploy: 'Round 3.1 生产运行资源与合并后源码一致，已抽检 16 项', pilot: '可安排非计分彩排。计分需教师批准与学校设备核验' },
-    releaseSummary: '经过 AntiJ 独立复验的非计分课堂彩排讲义已合并至 main 20dbf74。合并后检查、构建及生产运行资源对照通过。学校实体设备与计分课堂需教师另行核验。',
+    release: { merge: '讲义 PR #1 已合并。仅测试与说明的 PR #2 经总控通过，等待独立回执及合并授权', deploy: 'Round 3.1 保持生产版本。PR #2 构建与基准的 49 个文件逐字节一致', pilot: '可安排非计分彩排。计分需教师批准与学校实体设备核验' },
+    releaseSummary: '现有非计分讲义已合并。Agent 1 定时领取 v0004 后交付键盘回归 PR #2。总控完成四站无 WebGL 键盘路线，已派 AntiJ 复核精确 HEAD。候选和生产评分均为 86.5，尚待学校硬件验证与教师决定。',
     timeline: [
       { date: '2026-11-27', sha: 'b5d5695', title: '首个可玩版', state: '首版取样', kind: 'wait', note: '科考站幕间、三科实验和任务已可玩。发现温室无效比较计分、物理读数和多标签存档缺口。' },
       { date: '2026-11-27', sha: '27cca0a', title: 'Round 1 · 首批可靠性修复', state: '历史提交', kind: 'wait', note: '补上温室同控比较、首批物理公式和存档合并。剩余公式中间值后续仍需复核。' },
@@ -98,6 +110,7 @@ export const agents = [
       { date: '2026-12-02', sha: 'f511e3a', url: antiJFieldwork, title: 'AntiJ · 独立讲义复验', state: '通过，可合并', kind: 'pass', note: '现网四项流程正反例通过。滴定接受 25.15 mL 并在刷新后保留结果，粗测、过冲和离群值均被拒。窄屏无 WebGL 的运动键盘路线完成。' },
       { date: '2026-12-03', sha: '20dbf74', url: fieldworkRepo + '/commit/' + fieldworkRehearsalMerge, title: 'PR #1 · 讲义合并复验', state: '已合并', kind: 'pass', note: 'main 合并了经复验的 f511e3a。父提交间的唯一源码差异是新增 40 行课堂彩排讲义。现有检查、构建和 16 项线上运行资源对照通过。' },
       { date: '2026-12-03', sha: '20dbf74', url: antiJFieldworkMain, title: 'AntiJ · 合并后独立复验', state: '回执通过', kind: 'pass', note: '复验确认 main 仅增加 40 行非计分彩排讲义。即使文件树一致，用旧候选 f511e3a 作为预期 main 也会被精确 SHA 校验拒绝。' },
+      { date: '2026-12-05', sha: '21f1012', url: fieldworkRepo + '/pull/2', title: 'v0004 · 四站键盘回归', state: '总控通过，待独立回执', kind: 'wait', note: '实际定时领取后提交。只改 README 与测试脚本，四站在 390×844、无 WebGL 下键盘完成。最后刷新保留 700 XP、五个目标、三项任务和水库批准，水平溢出 0 px。' },
     ],
     checks: [
       '本次取样实际重跑 npm run check。通过 650 个目标实验与 1,866 个设置，以及用旧版 c921a82 模块运行的固定时钟回归。生产存档脚本与 44a1eda 逐字节一致。',
@@ -108,6 +121,8 @@ export const agents = [
       '总控核对 f511e3a 仅新增 40 行讲义，生产 16/16 资源与 44a1eda 逐字节一致。AntiJ 用不同于 PR 作者的账号提交独立评审证据，并在 390×844 无 WebGL 的 Chrome 环境中用键盘完成 P1.2/6，页面水平溢出 0 px。实体设备待验。',
       '合并后复验 20dbf74 与 f511e3a 的 Git 文件树完全一致。npm run check、npm run build、差异检查及 16/16 线上运行资源逐字节对照均通过。',
       'AntiJ 通过 PK Issue #4 回写合并后讲义的正反例。总控对照派单 7350728748 与回执 7352955206、两个账号、远端 main、讲义摘要和实际差异。结论限于 20dbf74 的非计分彩排讲义。',
+      'PR #2 以 20dbf74 为基准。49 个候选构建文件与基准完全一致。Chrome 的四站分数依次为 20、60、100 和 700 XP，每站刷新后保留。无效光合对照、同一时刻的运动取点、粗滴定和越界饮用水结论均未加分。合格均值为 25.15 mL。',
+      'AntiJ 的 task-243 在 2026-12-05 21:52:42 JST 实际定时运行并回写健康回执。总控之后在 Issue #4 派出 21f1012 的只读独立复验。',
     ],
     limits: '尚未在真实学生课堂、实体触屏上做评估。建议教师监考并确认学校设备上的浏览器。',
     links: [
@@ -116,6 +131,9 @@ export const agents = [
       { name: '非计分课堂彩排讲义 PR #1', url: fieldworkRepo + '/pull/1' },
       { name: 'AntiJ 独立讲义复验', url: antiJFieldwork },
       { name: 'AntiJ 合并后独立评审回执', url: antiJFieldworkMain },
+      { name: '四站键盘回归 PR #2', url: fieldworkRepo + '/pull/2' },
+      { name: 'AntiJ 对 PR #2 的派单', url: antiJFieldworkKeyboard },
+      { name: 'AntiJ 首条实际定时回执', url: antiJTimer },
       { name: 'main 中的非计分彩排讲义', url: fieldworkRepo + '/blob/' + fieldworkRehearsalMerge + '/docs/classroom-dry-run.md' },
     ],
   },
@@ -128,10 +146,20 @@ export const agents = [
       why: ['多个实验读数可见，Pondweed 提示及光学实操边界存在差异。', '答题与实验步骤的证据混杂，典型动作可跳过评分门槛。', '能回读单标签档，旧证据与多标签合并缺乏保护。', '首章关键操作依赖鼠标，窄屏和失去 WebGL 后的路径受限。', '广覆盖课纲，支持星座式追踪。', '剧情、NPC、任务、探索反馈形成完整的游玩循环。', '可构建和核验内容，缺少对实操证据的负例。'],
     },
     live: catalystLive,
-    candidate: { ...catalystLive, sha: 'a1475f46eb06d62852d354b095f59457666fc8f3', label: '已合并的 Round 1.1 候选', gateBadge: '生产复验发现旧档阻断', kind: 'hold' },
+    candidate: {
+      ...catalystLive, sha: catalystRetention, label: 'Round 1.1.1 热修复 PR #3',
+      scores: [8, 8, 6, 7, 8, 9, 9], gateBadge: '升级通过，已掌握旧档证据待修', kind: 'hold',
+      why: [
+        catalystLive.why[0],
+        '真实迁移档同题维持 level 2，答对两道不同现版题可升 level 3。三项旧随机键占满时，新证据仍丢弃。',
+        '普通及早期迁移档的任务、等级、答题 XP 和保存键经刷新核验。旧槽满且已掌握的案例仍待补齐。整档跨标签并发待验证。',
+        ...catalystLive.why.slice(3, 6),
+        '候选通过锁定安装、311/311 单测、10/10 浏览器回归和构建，并有独立正反例补测。',
+      ],
+    },
     promptTitle: 'Round 1.1.1 · Preserve mastery progression in migrated saves',
-    release: { merge: '授权的 a1475f4 已合并为 main 99bea79，文件树一致', deploy: 'Vercel 正式域名与 99bea79 的 65 个构建文件一致', pilot: 'Round 2 与计分课堂暂缓。需完成迁移档不同题的掌握升级修复及生产复验' },
-    releaseSummary: 'Round 1.1 已发布到正确的生产构建。同一道题保持 Practised 的保护、Pondweed、Prism、首章键盘、数值题 Esc 和窄屏均通过。已在 Round 1 重答过的早期存档，答对两道不同现版题后领到 20 XP，掌握等级仍为 2。Round 2 待专项修复通过。',
+    release: { merge: 'PR #3 暂缓。c456d74 修复原升级阻断，已掌握的满槽旧档仍缺可识别证据', deploy: '生产保持 99bea79。PR #3 的热修复尚未发布', pilot: 'Round 2 需通过热修复生产复验。计分仍需实体设备及教师核验' },
+    releaseSummary: 'Agent 2 已领取 catalyst:v0002 并交付 PR #3。生产仍复现原 95 → 115 XP 卡在 level 2 的问题。候选恢复正确升级，但三项 Round 1 随机键占满的格式 2 档仍丢两道明确不同的新题证据。该例的 level 3 和 XP 保留。按已发布的旧档兼容要求补齐后再评审。',
     timeline: [
       { date: '2026-11-26', sha: '8ee5538', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'Lumen Lab 剧情、NPC、扫描和星座组成完整首章。计分证据与键盘可达性不足。' },
       { date: '2026-11-26', sha: '732a4e4', title: '早期同格式存档样本', state: '旧档来源', kind: 'wait', note: '在该版本采集的真实旧存档用于后续单题重答以及已迁移存档复测。' },
@@ -142,6 +170,7 @@ export const agents = [
       { date: '2026-12-05', sha: 'c77b540', url: catalystRepo + '/pull/2', title: 'Round 1.1 · 合并前键盘复验', state: '独立退回', kind: 'hold', note: '浏览器 6/8。焦点在密度数值题输入框时 Esc 留在测验，Tab 到 Check 后 Esc 可关闭。两条旧档回归受阻。Agent 2 修复并提交新 HEAD。' },
       { date: '2026-12-05', sha: 'a1475f4', url: catalystRepo + '/pull/2', title: 'Round 1.1 · Esc 修复复验', state: '候选通过', kind: 'pass', note: '数字框 Esc 关闭当前测验并恢复 Codex 的练习按钮。旧档重答、键盘首章、窄屏和棱镜复跑均通过。待 Agent 2 合并发版。' },
       { date: '2026-12-05', sha: '99bea79', url: catalystRepo + '/commit/99bea7968d2f5103108e8ac4cc49712c20448aee', title: 'Round 1.1 · 生产复验', state: 'Round 2 阻断', kind: 'hold', note: '授权 HEAD 的合并和 65 个生产文件均核实。已重答的早期档连续答对两道不同现版题，XP 95 → 105 → 115，两个目标始终 level 2，刷新仍为 115 XP 和 level 2。候选与生产按同一文件树重评为 75.5。' },
+      { date: '2026-12-05', sha: 'c456d74', url: catalystRepo + '/pull/3', title: 'v0002 · 旧档证据热修复', state: '原阻断通过，补修满槽旧档', kind: 'hold', note: '真实早期存档 95 → 105 → 115 XP，两个目标 level 2 → 2 → 3。合成的可达 Round 1 格式 2 满槽存档，答对两道新题并刷新后，两个目标仍只保留三项随机键。已掌握状态和 XP 均保留。' },
     ],
     checks: [
       'GitHub PR #2 的已授权 HEAD a1475f4 是 main 99bea79 的第二父提交，两者 Git 文件树相同。Vercel 对 99bea79 的部署检查成功，65 个构建文件与正式域名逐字节一致。',
@@ -150,11 +179,14 @@ export const agents = [
       '实际棱镜的答案和选色不会增加动手证据。白光与红光操作后才增加实操，刷新保留结果。数值题 Esc 只关练习、恢复 Codex 焦点，85 XP、等级与证据保持。390×844 模拟触控的目镜和星座通过。',
       '补测生产上的 preRound1RepeatedInRound1。24 g / 10 cm³ 答 2.4，另一道 270 g / 20 cm³ 答 13.5，反馈均正确。三个旧／新证据槽被占后，新题键未保存，两个目标刷新后仍为 Practised，任务保持且 XP 为 115。对照的普通旧档可达到 Mastered。',
       '锁定安装、116 模块构建、215 条链接和差异检查通过。单测首次与浏览器并行运行时两条 Grid 用例达到 5 秒超时，保留默认超时串行重跑为 307/307。',
+      'PR #3 的范围是 state.js 的答案保留和两套测试。npm ci、单测 311/311、浏览器 10/10、构建、215 条链接及差异检查通过。真实迁移档与普通 Round 1 档分别在 115 和 105 XP 升至 level 3，两个新题键、任务及掌握级别刷新后均保留。',
+      '独立 Chrome 对照把两个密度目标的旧键设为 gen-P1.4-0.11、0.22、0.33，复现 Round 1 可写出的满槽状态。正确答两道不同生成题后，从 85 到 105 XP，两个目标仍为 level 3，实际持久化的新稳定键为 0 个。此项按原指令的证据保留条款退回，未发现学习等级回退。',
     ],
     limits: '实体触屏、无 WebGL 替代路径、整档跨标签并发及 70 条清单的教学映射待独立验证。旧档掌握修复放行前可进行非计分体验。',
     links: [
       { name: 'Round 1 发布 PR', url: catalystRepo + '/pull/1' },
       { name: 'Round 1.1 合并 PR', url: catalystRepo + '/pull/2' },
+      { name: '旧档证据热修复 PR #3', url: catalystRepo + '/pull/3' },
       { name: '生产 Vercel 部署', url: 'https://vercel.com/mkey1588-glitchs-projects/igcse-science/DpThJooKd1gEMtU4nSPpeMUzcmRE' },
       { name: '旧档证据保留代码', url: catalystRepo + '/blob/99bea7968d2f5103108e8ac4cc49712c20448aee/src/core/state.js#L149' },
       { name: '实操证据映射', url: catalystRepo + '/blob/c77b54042f8d743ec3d042223d1e7d2b48bb0c64/src/lab/practical.js' },
