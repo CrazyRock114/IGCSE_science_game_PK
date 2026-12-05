@@ -1,0 +1,29 @@
+{
+  "project": "fieldwork",
+  "author": "CrazyRock114",
+  "task": {
+    "version": 4,
+    "round": "Round 4 preparation · Keyboard-only rehearsal regression",
+    "repo": "CrazyRock114/IGCSE_science_game",
+    "base_sha": "20dbf744079e9fab0e0800511d52fcec87e6543b",
+    "base_ref": "refs/heads/main",
+    "target": {
+      "mode": "new_pr",
+      "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0004",
+      "pr": null
+    },
+    "requires": [],
+    "risk": "low",
+    "risk_reason": "Test-only keyboard and text-first walkthrough on existing unscored rehearsal routes",
+    "review_snapshot": "2026-12-05.1",
+    "review_scope": "candidate",
+    "release_gate": {
+      "merge": "非计分讲义 PR #1 已合并至 main 20dbf74",
+      "deploy": "Round 3.1 生产运行资源与合并后源码一致，已抽检 16 项",
+      "pilot": "可安排非计分彩排。计分需教师批准与学校设备核验"
+    },
+    "prompt_url": "/prompts/releases/fieldwork/v0004.txt",
+    "sha256": "f4e27509bbebc387afce4968d417e2d7adea69c8535fc785f27e2c9e979d7c85"
+  },
+  "body": "Project: fieldwork\nRepository: CrazyRock114/IGCSE_science_game\nVersion: v0004\nBase SHA: 20dbf744079e9fab0e0800511d52fcec87e6543b\n\n# FIELDWORK Round 4 preparation — Complete the keyboard-only rehearsal regression\n\nThe merged classroom guide in docs/classroom-dry-run.md describes four unscored rehearsal stations. The current Round 2 browser suite completes the full practicals at desktop width and checks entry, layout, mode selection, and a sample titration row at narrow width. The narrow Round 3 capstone case drives the DOM directly. Add a repeatable release check that follows a learner through all four stations with real keyboard events in the same 390 by 844 browser profile with WebGL disabled.\n\n## Reproduce the coverage gap\n\nBuild this exact commit and inspect scripts/round2-browser-check.js and scripts/round3-browser-check.js. Run the existing narrow checks and record which actions they exercise. Open the built game from its home screen in a disposable profile. Use Journal and Connections, follow the teacher guide, and record whether any control is missing, changes focus unexpectedly, or forces pointer input.\n\n## Scope\n\nLimit the PR to the keyboard regression, its fixtures if needed, and short instructions to run it. Reuse the project's build and browser tools. Use normal browser key events for learner actions, with selectors and state reads reserved for assertions. Work on an isolated local origin and use synthetic readings. Keep production assets, curriculum, numerical models, scoring, XP, saves, and the rehearsal guide unchanged. Report any uncovered product defect with its smallest reproducible key sequence and observed result for a separate fix.\n\n## Required observations\n\n- Greenhouse B6.1/4. Enter from Journal, record a controlled leaf contrast and reject a confounded comparison. Verify the guided comparisons with the preserved iodine observations.\n- Motion P1.2/6 and P1.2/7. Use the readings table and distinct times. Reject a same-time or wrong-unit answer. Verify the guided B-to-D values of 2.5 m/s, 0.50 m/s², and 8 m on the corresponding tools.\n- Titration C12.2/1 and C12.2/2. Use the apparatus controls and text scale, reject an ineligible run, and select the guided concordant pair. Verify the 25.05 mL Trial 1 titre, 25.15 mL mean and the saved analysis after reload.\n- Reservoir. Navigate from Connections, collect and cite real saved readings and submit the guided recovery plan. Reject either a drinking-water claim unsupported by turbidity or a power unit used in place of energy. Verify approval and its persistence after reload.\n- Record the viewport, disabled WebGL state, browser version, per-station results, horizontal overflow and completion/XP before and after reload. Each valid completion and reward should persist once. Label this run as browser emulation. Keep physical classroom hardware verification separate.\n\n## Submission and release\n\nRun the new regression, the existing Round 2 and Round 3 browser checks, npm run check, npm run build, and git diff --check. Report the full candidate SHA and the results for each station. If a product defect blocks completion, preserve the failing run and report it before submission. Review this PR as test coverage for the unscored rehearsal. Product release and scored classroom authorization follow their existing separate checks.\n"
+}
