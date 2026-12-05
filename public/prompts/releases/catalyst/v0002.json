@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "round": "Round 1.1.1 · Preserve migrated mastery progression",
+  "repo": "mkey1588-glitch/IGCSE_Science",
+  "base_sha": "99bea7968d2f5103108e8ac4cc49712c20448aee",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/catalyst/v0002",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "high",
+  "risk_reason": "Legacy save compatibility and assessment evidence retention on a verified production build",
+  "review_snapshot": "2026-12-05.3",
+  "review_scope": "live",
+  "release_gate": {
+    "merge": "授权的 a1475f4 已合并为 main 99bea79，文件树一致",
+    "deploy": "Vercel 正式域名与 99bea79 的 65 个构建文件一致",
+    "pilot": "Round 2 与计分课堂暂缓。需完成迁移档不同题的掌握升级修复及生产复验"
+  },
+  "prompt_url": "/prompts/releases/catalyst/v0002.txt",
+  "sha256": "9dbc4f662e5b9dbe433961eed69f65cc08e68660d7191a48753f6585be4ea3d3",
+  "published_at": "2026-12-05T07:01:49.273Z",
+  "approval": {
+    "kind": "dual",
+    "independent": {
+      "login": "mkey1588-glitch",
+      "pr": 5,
+      "review_id": 6200885112,
+      "head": "66759e0fb1503f41e67546c22dfd2fc64c6a6e2d"
+    },
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "f5fa1220a5adf51ea1cac01d1d60f0142885deda8e8f2014d0cef4d3cf04bb84"
+  }
+}

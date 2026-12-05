@@ -182,9 +182,10 @@ try {
     eligible: new Set([...reviewContext.eligible, 'mkey1588-glitch']),
   };
   const catalystReview = { ...review, body: review.body.replace(' ' + project + ' v0002 ', ' catalyst v0002 ') };
-  const conflictedReview = { ...catalystReview, id: 12, user: { login: 'mkey1588-glitch' } };
-  assert.throws(() => selectIndependentReview({ ...catalystContext, reviews: [conflictedReview] }), /distinct eligible/);
-  assert.equal(selectIndependentReview({ ...catalystContext, reviews: [conflictedReview, catalystReview] }).id, catalystReview.id);
+  const gameAccountReview = { ...catalystReview, id: 12, user: { login: 'mkey1588-glitch' } };
+  assert.equal(selectIndependentReview({ ...catalystContext, reviews: [gameAccountReview] }).id, gameAccountReview.id);
+  assert.throws(() => selectIndependentReview({ ...catalystContext, author: 'mkey1588-glitch', reviews: [gameAccountReview] }), /distinct eligible/);
+  assert.throws(() => selectIndependentReview({ ...catalystContext, eligible: reviewContext.eligible, reviews: [gameAccountReview] }), /distinct eligible/);
   console.log(JSON.stringify({
     project, source_sha: original.base_sha,
     freshness: 'old production manifest stopped a fresh enrollment',

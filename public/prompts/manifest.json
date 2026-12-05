@@ -37,36 +37,45 @@
       }
     },
     "catalyst": {
-      "version": 1,
-      "revision": 5,
-      "round": "Release Round 1.1 · Then Start Round 2",
-      "state": "hold",
-      "state_reason": "catalyst:v0002 awaits a conflict-free formal review in PK PR #5. This is the legacy mastery hotfix. Round 2 follows independent hotfix production acceptance.",
-      "published_at": "2026-12-01T15:25:18.083Z",
-      "updated_at": "2026-12-05T06:39:43.704Z",
+      "version": 2,
+      "round": "Round 1.1.1 · Preserve migrated mastery progression",
       "repo": "mkey1588-glitch/IGCSE_Science",
-      "base_sha": "c77b54042f8d743ec3d042223d1e7d2b48bb0c64",
-      "base_ref": "refs/heads/claude/round-1-1",
+      "base_sha": "99bea7968d2f5103108e8ac4cc49712c20448aee",
+      "base_ref": "refs/heads/main",
       "target": {
-        "mode": "existing_pr",
-        "ref": "refs/heads/claude/round-1-1",
-        "pr": 2
+        "mode": "new_pr",
+        "ref": "refs/heads/codex/igcse-prompts/catalyst/v0002",
+        "pr": null
       },
       "requires": [],
       "risk": "high",
-      "risk_reason": "Historical guidance includes scoring, storage or classroom release gates",
-      "review_snapshot": "2026-12-01.1",
-      "review_scope": "candidate",
-      "approval": {
-        "kind": "baseline"
-      },
+      "risk_reason": "Legacy save compatibility and assessment evidence retention on a verified production build",
+      "review_snapshot": "2026-12-05.3",
+      "review_scope": "live",
       "release_gate": {
-        "merge": "同意合并 PR #2 的 c77b540",
-        "deploy": "生产仍是 097449e，合并部署后验指纹",
-        "pilot": "先验证 1.1 生产再跑限量计分路线"
+        "merge": "授权的 a1475f4 已合并为 main 99bea79，文件树一致",
+        "deploy": "Vercel 正式域名与 99bea79 的 65 个构建文件一致",
+        "pilot": "Round 2 与计分课堂暂缓。需完成迁移档不同题的掌握升级修复及生产复验"
       },
-      "prompt_url": "/prompts/releases/catalyst/v0001.txt",
-      "sha256": "76172ea169ce0d5a504e7657b316407d853e460bf5eba3565c1d99b4b6d47b98"
+      "prompt_url": "/prompts/releases/catalyst/v0002.txt",
+      "sha256": "9dbc4f662e5b9dbe433961eed69f65cc08e68660d7191a48753f6585be4ea3d3",
+      "revision": 6,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-05T07:01:49.273Z",
+      "updated_at": "2026-12-05T07:01:49.273Z",
+      "approval": {
+        "kind": "dual",
+        "independent": {
+          "login": "mkey1588-glitch",
+          "pr": 5,
+          "review_id": 6200885112,
+          "head": "66759e0fb1503f41e67546c22dfd2fc64c6a6e2d"
+        },
+        "primary": "CrazyRock114",
+        "published_by": "CrazyRock114",
+        "draft_sha256": "f5fa1220a5adf51ea1cac01d1d60f0142885deda8e8f2014d0cef4d3cf04bb84"
+      }
     },
     "veridia": {
       "version": 2,

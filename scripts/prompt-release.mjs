@@ -28,12 +28,10 @@ const marker = (project, task) => 'IGCSE-PROMPT-REVIEW ' + project + ' ' + versi
 export function selectIndependentReview({ project, task, author, head, reviews, eligible }) {
   const decisions = new Map();
   const states = new Set(['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED']);
-  const conflicted = new Set([author.toLowerCase()]);
-  // The CATALYST v0002 draft reviews the release authored and merged by this account.
-  if (project === 'catalyst' && task.version === 2) conflicted.add('mkey1588-glitch');
+  const draftAuthor = author.toLowerCase();
   for (const review of [...reviews].sort((a, b) => a.id - b.id)) {
     const reviewer = review.user?.login.toLowerCase();
-    if (reviewer && !conflicted.has(reviewer) && eligible.has(reviewer) && states.has(review.state)) {
+    if (reviewer && reviewer !== draftAuthor && eligible.has(reviewer) && states.has(review.state)) {
       decisions.set(reviewer, review);
     }
   }

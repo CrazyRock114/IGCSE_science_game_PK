@@ -1,22 +1,27 @@
-CATALYST — Release Round 1.1, then start the Round 2 evidence pilot
+Project: catalyst
+Repository: mkey1588-glitch/IGCSE_Science
+Version: v0002
+Base SHA: 99bea7968d2f5103108e8ac4cc49712c20448aee
 
-Repository: https://github.com/mkey1588-glitch/IGCSE_Science
-Production: https://igcse-science.vercel.app/
-Accepted PR #2 head: c77b54042f8d743ec3d042223d1e7d2b48bb0c64
-Current production baseline: 097449e9addb93d7f23becee06049f3949053a61
+# CATALYST Round 1.1.1 — Let migrated learners earn mastery from distinct new answers
 
-Stage A — Release the independently accepted Round 1.1
-Keep PR #2 focused on the accepted diff. Confirm the head and its checks before merging with release authorization. On the public domain, identify the served build and reproduce the following with a fresh browser profile and captured legacy saves:
-1. Capture one correct conversion from a Round 1 save and a pre-Round 1 save. Replay each through direct loading and through an already-migrated save. Answer the same generated question again. The objective stays at practised (level 2), original XP and quest state survive reload, and a different question can reach mastery. A legacy placeholder can retain pre-existing credit without making a repeat look distinct.
-2. Hold temperature and lamp distance fixed in Pondweed. Record the Medium and High CO2 trials in both orders. The observed 42/61 pair gets the same explanation in either order. A confounded pair must fail.
-3. In Prism, answer first without performing the work. Submit an unqualified colour/angle combination. Neither may grant practical evidence. Perform the actual white-light dispersion and the qualifying red observation, then repeat. Each objective receives its proper credit once.
-4. Complete the first chapter using real Tab, arrows, Enter, Space, WASD, and E. Confirm Enter on a number box leaves feedback visible. At 390 × 844 verify the eyepiece does not overlap the panel and can be used with touch emulation.
+Open a small hotfix PR from the pinned production main. PR #2 is already merged. Its Escape, focus, fair-test, Prism, and legacy anti-inflation fixes are the baseline.
 
-Stage B — One additional evidence-led inquiry
-After Stage A passes on production, choose one existing lab beyond the first chapter for a teacher-reviewable inquiry. Reuse a Lumen Lab NPC, the Constellation, and existing experiment code. Require two independently valid controlled observations, one explanation that cites those observations, and one distinct assessment item. Provide specific feedback for a missing, confounded or reused observation. Verify that reading, repeating a generated item or toggling tiers does not grant a hands-on or Supplement credit. Review the chosen lab's practical-objective mapping with a teacher or flag it for review.
+## Reproduce on the pinned build
 
-Scope and regressions
-Preserve the story, XP balances, version-2 save compatibility, and existing valid master's evidence. Keep deployment acceptance and Round 2 feature work in separate commits or PRs. Add real captured-save positive and negative fixtures and include an older tab or interrupted-save check for any newly scored evidence you introduce. If persistence can replace already confirmed work, hold scored use and document the exact failure. Keep broader migrations, map redesigns and content expansion out of this pass.
+1. Load the checked-in Chrome capture named preRound1RepeatedInRound1 from tests/component/fixtures/legacy-saves.json into a fresh disposable profile before opening the game. It represents a file carried from 732a4e4 and answered again in 097449e. Open Continue, let the game save, and reload. In Codex → P1.4 Density, both objectives show Practised. The starting XP is 95.
+2. Open Practice from that Codex page. Answer the generated 24 g / 10 cm³ question with 2.4 g/cm³. Confirm the normal 10 XP and leave the practice screen. The levels correctly stay at 2. The question evidence now contains the v1-answer placeholder, a Round 1 random ID, and one identifiable current generated ID.
+3. Correctly answer a different generated density question for the same two objectives, for example 270 g / 20 cm³ with 13.5 g/cm³, as observed on production. The learner sees Correct and reaches 115 XP, yet the distinct stable ID is discarded. Both levels stay at 2 after loading the profile again. The two current stable question IDs are sufficient for level 3 under the existing mastery rule.
 
-Release gate
-Pass the full component, production build, link, and browser suites. Record exact commit and domain, one clean keyboard chapter, both Pondweed orders, genuine Prism credit, and all four old-save paths. Enter Round 2 development after Stage A passes on production. Recommend a scored Stage B classroom pilot only after its normal and negative evidence paths persist consistently and a teacher has reviewed the inquiry.
+## Scope and compatibility
+
+Fix the per-objective answer evidence retention in the existing version-2 save format. Preserve legitimate historical credit, XP, quests, links, settings and practical credit. Ambiguous inherited evidence can retain existing Practised credit. An identical question or a redraw of its stable identity still represents one item. Two separately identified current answers must both be retained even when ambiguous legacy entries already occupy the old capacity. Keep persisted answer evidence bounded and readable. Preserve bank-question identities and the existing valid practical-plus-answer route.
+
+Limit the implementation to answer evidence retention, any necessary safe normalization, and the focused regression tests. Keep the accepted product design, current experiments and readings, Tier rules, XP values, and keyboard and touch behavior.
+
+## Regression and release criteria
+
+- Add positive and negative tests with the unmodified captured preRound1RepeatedInRound1 save and a format-2 save that already has the three-entry saturated state. Repeat the identical 24 g / 10 cm³ question, then answer a distinct question. Verify the stored keys, levels 2 then 3, 95 → 105 → 115 XP on the original capture, and the same quest state and evidence after cold reload. Include a further answer after the saturated state to prove older files recover.
+- Keep direct pre-Round 1, a save written again by Round 1, a normal Round 1 save, and a new profile compatible. Replaying one identical stable item stays at level 2. Two genuine current answers promote correctly. Existing valid mastery, genuine practical credit, and legitimate rewards survive reload.
+- Use the real Codex controls and at least one actual keyboard practice route in the browser. Keep the numeric Enter feedback and Escape focus restoration, Pondweed, Prism, keyboard first chapter, and 390 by 844 checks. Run the locked install, npm test, npm run build, npm run test:browser, node tools/check-links.mjs, and git diff --check. Report the complete PR head and visible/serialized evidence.
+- Merge review requires the exact candidate to pass the old-save failure and its positive and negative controls. After approved merge and Vercel production deployment, fingerprint the build and replay the captured legacy case on the canonical domain. Release Round 2 only after this production check passes independently. Scored classroom use follows its separate evidence and teacher checks.
