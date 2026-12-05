@@ -1,0 +1,31 @@
+{
+  "version": 4,
+  "round": "Round 4 preparation · Keyboard-only rehearsal regression",
+  "repo": "CrazyRock114/IGCSE_science_game",
+  "base_sha": "20dbf744079e9fab0e0800511d52fcec87e6543b",
+  "base_ref": "refs/heads/main",
+  "target": {
+    "mode": "new_pr",
+    "ref": "refs/heads/codex/igcse-prompts/fieldwork/v0004",
+    "pr": null
+  },
+  "requires": [],
+  "risk": "low",
+  "risk_reason": "Test-only keyboard and text-first walkthrough on existing unscored rehearsal routes",
+  "review_snapshot": "2026-12-05.1",
+  "review_scope": "candidate",
+  "release_gate": {
+    "merge": "非计分讲义 PR #1 已合并至 main 20dbf74",
+    "deploy": "Round 3.1 生产运行资源与合并后源码一致，已抽检 16 项",
+    "pilot": "可安排非计分彩排。计分需教师批准与学校设备核验"
+  },
+  "prompt_url": "/prompts/releases/fieldwork/v0004.txt",
+  "sha256": "f4e27509bbebc387afce4968d417e2d7adea69c8535fc785f27e2c9e979d7c85",
+  "published_at": "2026-12-05T02:46:30.755Z",
+  "approval": {
+    "kind": "primary",
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "6f05c8db94ad42374c00804d818dc83f8ba09df5c88d718ebbf3a2dbf9f13562"
+  }
+}
