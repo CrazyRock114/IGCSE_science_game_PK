@@ -1,0 +1,20 @@
+IGCSE Science Lab — Developer scheduler self-check
+
+Run this in your existing game development workspace. Identify the single project from its Git origin:
+  fieldwork  CrazyRock114/IGCSE_science_game
+  catalyst   mkey1588-glitch/IGCSE_Science
+  veridia    mkey1588-glitch/IGCSE_Science_OrchCarbonHigh
+  bay        mkey1588-glitch/IGCSE_Science_4CarbonHigh
+  solara     mkey1588-glitch/IGCSE_Science_4NeonExtra
+
+1. Inspect the native scheduler. Find the existing six-hour task for this repository and confirm its real task ID, active status, last actual execution, and next execution. Keep one task and reuse its persistent state directory and existing control checkout. Restore it only if absent or stopped. Report whether the scheduler survives a server restart. Use the scheduler's reported next time. Use null if it cannot be verified.
+
+2. Run one immediate check with the real persistent state and game checkout. Refresh and follow https://igcse-science-game-pk.vercel.app/prompts/scheduled-agent.txt. Compare the GitHub and Vercel feeds and use the actual claim result. If it is claimed or resumed, carry the eligible prompt through its normal worktree, tests, and designated GitHub PR, using the existing lease and deduplication rules. For hold, report the gate and leave the game worktree untouched. For stale_feed, stale_sha, prompt_mismatch, or another blocker, preserve state and report the exact discrepancy. Keep prompt retrieval anonymous. Use your existing GitHub identity for the status receipt and authorized PR work.
+
+3. Post or update one developer status comment for your project in https://github.com/CrazyRock114/IGCSE_science_game_PK/issues/4. Find your existing comment by the marker and matching project before creating one. Its first line is IGCSE-DEV-HEALTH v1, one space, then a single-line JSON record in this format:
+
+   IGCSE-DEV-HEALTH v1 {"project":"<project key>","repository":"<owner/repo>","task_id":"<native task ID>","source":"manual","scheduler":"active","last_run_at":"<UTC ISO timestamp>","next_run_at":null,"claim_status":"<actual status>","version":null,"revision":null}
+
+Use source=manual for this immediate check. The first actual timed execution must update the same comment with source=scheduled. Update it once per later scheduled check, including hold and empty work. Use scheduler=missing or blocked when appropriate. Fill version and revision from the verified manifest or runner when available. Keep one short human-readable line below the JSON for a blocker, hold gate, or PR reachability. Keep these receipts separate from independent reviewer approvals and game PR submissions. Keep lease values, credentials, and private paths out of the comment.
+
+A manual check proves the runner and feed are reachable. The first actual scheduled receipt is the evidence that the timing path works. A status receipt does not change prompt eligibility, authorize a merge, or release any held task.
