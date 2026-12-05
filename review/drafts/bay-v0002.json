@@ -1,0 +1,34 @@
+{
+  "project": "bay",
+  "author": "CrazyRock114",
+  "task": {
+    "version": 2,
+    "round": "Round 1.1 · Preserve Post-Reset Rewards",
+    "repo": "mkey1588-glitch/IGCSE_Science_4CarbonHigh",
+    "base_sha": "8eb0f449bfd7fd386e579a2a47fab17608d60a71",
+    "base_ref": "refs/heads/round-1/trustworthy-practical-credit",
+    "target": {
+      "mode": "existing_pr",
+      "ref": "refs/heads/round-1/trustworthy-practical-credit",
+      "pr": 1
+    },
+    "requires": [
+      {
+        "ref": "refs/heads/main",
+        "sha": "b4819f651d6396028563fc0350674cde1276ea40"
+      }
+    ],
+    "risk": "high",
+    "risk_reason": "Fix cross-reset loss of an already confirmed practical and XP",
+    "review_snapshot": "2026-12-02.2",
+    "review_scope": "candidate",
+    "release_gate": {
+      "merge": "PR #1 暂缓，需修跨重置的同项写入",
+      "deploy": "生产保持 b4819f6，候选待修复",
+      "pilot": "暂缓计分试点，可供非计分试玩"
+    },
+    "prompt_url": "/prompts/releases/bay/v0002.txt",
+    "sha256": "1090342cb4e62ba6cd7b23c14ec41083f750223ed08b3c33b31b0a25bb39ab5f"
+  },
+  "body": "Project: bay\nRepository: mkey1588-glitch/IGCSE_Science_4CarbonHigh\nVersion: v0002\nBase SHA: 8eb0f449bfd7fd386e579a2a47fab17608d60a71\n\n# Veridian Bay Round 1.1 — Keep confirmed progress across profile reset\n\nContinue PR #1 on round-1/trustworthy-practical-credit from the pinned SHA. Its production prerequisite is main at b4819f651d6396028563fc0350674cde1276ea40. Keep the per-reward durability fix, the B6 and C3 acceptance rules, and the text-first and keyboard-accessible routes.\n\n## Reproduce before editing\n\n1. Build this candidate and start two Chrome tabs on one isolated origin with a disposable profile. Turn on the candidate's transaction barrier with `?debugBarrier=1`.\n2. Verify C3 once to put 75 XP into the old profile. For the valid C3 route, select Moles (mode 2) and the 48 dm³ oxygen result. In tab A, open B6, set 30 cm, 660 nm and 0.10% CO2, and hold the next persistence snapshot before verifying. Wait for the held-write indicator.\n3. Return tab B to the title screen, use Reset Profile and confirm. Cold-load a third tab and check for 0 XP and no completed labs. In tab B, verify B6 with the same valid readings in the new profile. Check that a fresh tab has B6 and 75 XP.\n4. Back in tab A, release the old held B6 write. A new cold tab currently reads 0 XP and loses B6. Record the profile generation, completion, evidence available in the UI, and XP before and after. The held write and the new reward use the same reward identifier.\n\n## Scope and compatibility\n\nProtect the newly confirmed reward from writes and retries that began before the successful reset. A reset must clear the old profile and its pending rewards. A legitimate post-reset verification can earn the reward once. Check the reset boundary in durable storage and replay as well as in each tab's memory. Use the existing profile representation and compatible migrations where possible. Keep historical saves readable and preserve their legitimate progress until the learner requests a reset. Limit changes to persistence, reset behavior and their tests.\n\n## Required regression and release gates\n\n- Keep both B6/C3 orderings: an old snapshot and a different committed reward must cold-load both labs and 150 XP. Keep the existing storage-failure retry and duplicate-reward checks.\n- Add the exact cross-reset case and its reverse ordering. A held old B6 write alone earns nothing after reset. A valid new B6 earns 75 XP exactly once, and a late write or retry from the old generation leaves that record intact. Check both tabs and a cold third tab.\n- Exercise a failed write followed by a reset and a retry. Exercise sound or another harmless preference in a stale tab, and verify that it cannot restore the old profile or discard new work. Test a valid older save with no reset and one explicit reset from that save.\n- Run the project's locked install, test and build commands, plus `git diff --check`. Include a real two-tab browser replay and separate it from storage-adapter assertions. Preserve the keyboard and no-WebGL routes.\n- PR #1 is ready for merge review after all gates pass on the exact new head and an independent reviewer reproduces both the fix and the existing positive path. Verify production asset bytes and replay the cross-reset case after deployment. Keep the scored classroom pilot on hold through those gates and the teacher's classroom check.\n"
+}
