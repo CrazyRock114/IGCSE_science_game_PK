@@ -1,4 +1,4 @@
-export const snapshotDate = '2026-12-03';
+export const snapshotDate = '2026-12-05';
 
 export const metrics = [
   { name: '科学模型与读数', short: '科学读数', weight: 20, description: '典型值与边界、单位、图表与台面读数、提示与讲义是否一致。' },
@@ -20,7 +20,7 @@ export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
   { title: 'Solara 修复交错写，重置仍拦计分', body: '线上 70.5 → 72，两项实操交错后均冷读 240 XP。成功重置后，旧标签页切换音效可恢复 450 XP 的任务奖励，计分试点暂缓。' },
   { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交技术复验。早期 XP 分歧待对齐，独立签核与计分课堂授权待完成。' },
-  { title: 'CATALYST 两次退回后通过', body: 'c77b540 为 77.5，已完成旧档两种升级路径和实操复验。PR #2 待合并，生产仍为 66。其叙事与交互强项贯穿首版到候选。' },
+  { title: 'CATALYST 数值测验发现合并阻断', body: 'c77b540 的候选分从 77.5 调为 76.5。数字答案框吞掉 Esc，导致两条旧档浏览器回归无法继续。Agent 2 修复并提交新 HEAD 后复验，生产为 66。' },
   { title: 'Veridian Bay 修复不同奖励互相覆盖', body: '候选 68 → 69.5。两种交错顺序冷读均保留 B6、C3 共 150 XP。旧标签页仍可覆盖重置后确认的 B6，PR #1 暂缓合并。' },
   { title: '迭代质量由复验闭环衡量', body: 'SYNAPSE 的两条 PR 各经历两次独立退回，CATALYST 的第二条 PR 退回两次，FIELDWORK 的 3.1 发布候选退回两次。记录实际阻断、触发方式和最终结果，样本次数与范围不足以推断模型普遍表现。' },
 ];
@@ -127,12 +127,12 @@ export const agents = [
     },
     candidate: {
       sha: 'c77b54042f8d743ec3d042223d1e7d2b48bb0c64', label: 'Round 1.1 候选',
-      gateBadge: 'PR #2 合并复验通过', kind: 'pass', scores: [8, 8, 6, 7, 8, 9, 9],
-      why: ['光合两个试次的读数与反馈顺序一致，棱镜仅接受实际色散。', '控制变量、对照充分性、题目身份和棱镜实操被显式校验。', '修复 Round 1 与更早旧档的直读与已迁移重答。多标签整档覆盖未纳入。', '真实键盘可通首章，390×844 目镜和点击已复验，仍依赖 3D。', '按步骤映射课纲门槛，70 条清单仍需教师核对。', 'Lumen Lab 故事、角色和星座交互延续。', '304 项单测、8 条浏览器用例及独立旧档重放。'],
+      gateBadge: 'PR #2 待修复 Esc', kind: 'hold', scores: [8, 8, 6, 7, 8, 9, 8],
+      why: ['光合两个试次的读数与反馈顺序一致，棱镜仅接受实际色散。', '控制变量、对照充分性、题目身份和棱镜实操被显式校验。', '修复 Round 1 与更早旧档的直读与已迁移重答。多标签整档覆盖未纳入。', '真实键盘可通首章，390×844 目镜和点击已复验。数字答题框聚焦时 Esc 无法关闭练习。', '按步骤映射课纲门槛，70 条清单仍需教师核对。', 'Lumen Lab 故事、角色和星座交互延续。', '304 项单测通过，浏览器复跑 6/8。两条旧档用例因真实 Esc 问题卡住。'],
     },
-    promptTitle: 'Release Round 1.1 · Then Start Round 2',
-    release: { merge: '同意合并 PR #2 的 c77b540', deploy: '生产仍是 097449e，合并部署后验指纹', pilot: '先验证 1.1 生产再跑限量计分路线' },
-    releaseSummary: 'PR #2 两次退回后，c77b540 通过独立复验并可合并。线上仍是 Round 1。生产复跑完成后进入 Round 2。',
+    promptTitle: 'Round 1.1 · Fix Escape in numeric practice quizzes',
+    release: { merge: '暂缓合并 c77b540。Agent 2 修复 Esc 后提交新 HEAD', deploy: '现网 Round 1 的指纹对应 097449e。Round 1.1 待修复和发版', pilot: 'Round 2 开发先验收 Round 1.1 生产。计分另待教师与实操证据验证' },
+    releaseSummary: 'c77b540 在复跑中暴露密度测验的键盘问题。答案框聚焦时 Esc 无法关窗，两条旧档用例因此卡在答题前。Agent 2 在同一 PR 修复后提交新 HEAD，总控独立复验后再进入合并、部署和 Round 2 判断。',
     timeline: [
       { date: '2026-11-26', sha: '8ee5538', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'Lumen Lab 剧情、NPC、扫描和星座组成完整首章。计分证据与键盘可达性不足。' },
       { date: '2026-11-26', sha: '732a4e4', title: '早期同格式存档样本', state: '旧档来源', kind: 'wait', note: '在该版本采集的真实旧存档用于后续单题重答以及已迁移存档复测。' },
@@ -140,12 +140,14 @@ export const agents = [
       { date: '2026-11-29', sha: '3725b02', title: 'Round 1.1 · PR #2 一审', state: '独立退回', kind: 'hold', note: '首章键盘已可走通。旧档重答可误升掌握，Pondweed 反馈与读数矛盾，棱镜答题可误计实操。' },
       { date: '2026-11-29', sha: 'bd13dfe', title: 'Round 1.1 · PR #2 二审', state: '独立退回', kind: 'hold', note: '光合和棱镜通过。更早存档直接升级或已迁移的记录，仍可把继承占位证据与同题计为两项。' },
       { date: '2026-11-30', sha: 'c77b540', title: 'Round 1.1 · PR #2 三审', state: '准合并', kind: 'pass', note: 'Round 1 与更早旧档直接及已迁移均保持 practised，旧奖励保留。不同题可以升 mastery。Pondweed 和 Prism 负例通过。' },
+      { date: '2026-12-05', sha: 'c77b540', url: catalystRepo + '/pull/2', title: 'Round 1.1 · 合并前键盘复验', state: '独立退回', kind: 'hold', note: '浏览器 6/8。焦点在密度数值题输入框时 Esc 留在测验，Tab 到 Check 后 Esc 可关闭。两条旧档回归受阻。Agent 2 修复并提交新 HEAD。' },
     ],
     checks: [
       '生产 HTML 仍引用 index-HGYrO1H4.js，和已审 Round 1 指纹相同。PR #2 保持开放，c77b540 是已审候选。',
       '在已审候选上，四条历史 Chrome 存档路径覆盖 Round 1 及 pre-Round 1 直接升级与已升级再开。同一道题仍为 level 2，旧 XP 和任务保留。不同题可达 level 3。',
       'Pondweed 的配对读数 42 / 61，两种记录顺序都给出相同的科学解释。只有真实棱镜白光色散或红光观察能按步骤授信，答题和不合格组合不授实操。',
-      '本次在 c77b540 重新构建并通过 304 个组件／逻辑用例。对同一 SHA 的既有独立验收通过 8 条浏览器用例和 6 条额外定向检查。',
+      '此前在 c77b540 通过 304 个组件／逻辑用例、8 条浏览器用例和 6 条额外定向检查。12 月 5 日复跑单测 304/304、生产构建、链接检查通过，浏览器 6/8。',
+      '独立 Chrome 以 Round 1 真实样本 Continue → Codex → P1.4 Density → 数值练习。答案框聚焦时 Esc 未移除测验，Tab 到 Check 后再按 Esc 仅关闭测验。两次关闭尝试前后均为 85 XP、两项密度目标 level 2。',
     ],
     limits: '公开生产尚未更新。实体触屏、无 WebGL 替代路径、整档跨标签并发及 70 条清单的教学映射仍缺证据。',
     links: [
