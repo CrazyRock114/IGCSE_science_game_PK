@@ -1,4 +1,4 @@
-export const snapshotDate = '2026-12-06';
+export const snapshotDate = '2026-12-07';
 
 export const metrics = [
   { name: '科学模型与读数', short: '科学读数', weight: 20, description: '典型值与边界、单位、图表与台面读数、提示与讲义是否一致。' },
@@ -18,7 +18,7 @@ export const scopes = [
 
 export const findings = [
   { title: 'FIELDWORK 保持线上第一', body: '65.5 → 86.5，线上的 +21 分由存档 +9、实操 +6、科学读数 +4、工程验证 +2 贡献。混合版本的两次阻断在 44a1eda 一并消除。' },
-  { title: 'Solara 修复旧音效回写，重试仍会清除新进度', body: '线上和候选均为 72 分。真实标签页验证，重置后正常完成 B6 可获得 120 XP，但旧重置重试会开启下一世代，冷读清为 0 XP。合并、上线和计分仍有阻断。' },
+  { title: 'Solara 保住新 B6，旧重置关联实验仍可入账', body: '线上和候选均为 72 分。两种旧重置重试均保留 120 XP。若 A 在失败的重置后先挂起 B3，B 成功重置并确认 B6 后，A 重试仍能将旧 B3 写入新档并把冷读增至 240 XP。' },
   { title: 'SYNAPSE 从线上第四升到第二', body: '60 → 80.5。两条 PR 按顺序合并，最终生产构建通过存档重试与并发、C07 / B06 一致性、SYN-C3 错引与过期提交技术复验。早期 XP 分歧待对齐，独立签核与计分课堂授权待完成。' },
   { title: 'CATALYST 候选修复满槽旧档', body: '生产 75.5，候选 79，两者各居第三。真实迁移档在 115 XP 升到 level 3。已掌握的满槽旧档保留两道新题证据，冷读仍为 level 3。Round 2 等授权发版和生产复验。' },
   { title: 'Veridian Bay 候选保护重置后的奖励', body: '候选 69.5 → 72，并列第四。真实 Chrome 固定两种重置交错顺序均保留新 B6 与 75 XP。两个不同奖励交错仍冷读 150 XP。游戏 PR #1 待合并及发版授权。' },
@@ -34,7 +34,7 @@ const veridiaRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_OrchCarbon
 const bayRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4CarbonHigh';
 const bayResetGuard = '80f825bdc16c7b04813d4a61d4d5efe3c5e93303';
 const solaraRepo = 'https://github.com/mkey1588-glitch/IGCSE_Science_4NeonExtra';
-const solaraResetRetry = '43c7d9db2d12d3062cb49d0327b41cfabac5c12c';
+const solaraRetryQueue = '325872ba38495c91aa7dc299eac56656c431485e';
 const antiJIssue = 'https://github.com/CrazyRock114/IGCSE_science_game_PK/issues/4';
 const antiJProduction = antiJIssue + '#issuecomment-7347781273';
 const antiJFieldwork = antiJIssue + '#issuecomment-7347798970';
@@ -301,17 +301,17 @@ export const agents = [
     },
     live: solaraLive,
     candidate: {
-      ...solaraLive, sha: solaraResetRetry, label: 'Round 1.2 · 重置修复 PR #3', gateBadge: '重置重试可清空新进度', kind: 'hold',
+      ...solaraLive, sha: solaraRetryQueue, label: 'Round 1.2 · 重试续修 PR #3', gateBadge: '旧挂起实验可计入新档', kind: 'hold',
       why: [
         ...solaraLive.why.slice(0, 2),
-        '正常重置和旧音效路径已保护。较早的失败重置在新 B6 已持久化后重试，或同一已写入标记再次重试，均会清除新世代 120 XP。',
+        '两种失败重置都不会重置新世代。若旧页在重置未成功时挂起 B3，另一页的成功重置后仍能在同一世代多写入 120 XP。',
         ...solaraLive.why.slice(3, 6),
-        '类型检查、构建、18 项单测和 7 组浏览器回归通过。独立双标签故障注入稳定复现旧重置重试的两个边界。',
+        '类型检查、构建、20 项单测和 8 组项目浏览器回归通过。独立 Chrome 复验两条已修的重置路线，另发现旧挂起 B3 计分反例。',
       ],
     },
     promptTitle: 'Round 1.2 · Prevent Progress From Returning After Reset',
-    release: { merge: 'PR #3 暂缓，旧重置重试会清除新的已确认进度', deploy: 'd6d959c 仍为生产版。候选先修重置重试，再作生产复验', pilot: '暂缓计分。重置和 XP 门槛通过后由教师核验课堂设备' },
-    releaseSummary: 'Agent 5 定时领取 v0002，交付 PR #3。生产旧音效可恢复 450 XP 的问题在候选已处理。本轮受控 Chrome 两标签实测，旧重置在另一页成功重置并重新完成 B6 后可以再次清空档案。同一重置只写成边界标记后，重试也会重复清空。候选继续补修。',
+    release: { merge: 'PR #3 暂缓，旧挂起实验可在新档增加奖励', deploy: '生产为 d6d959c。补修旧队列边界后复验线上', pilot: '计分待完整重置与 XP 验收，另需教师核验课堂设备' },
+    releaseSummary: 'v0003 已交付游戏 PR #3，任务定时回执确认已完成。两个旧 Reset Retry Save 例均保留 B6、120 XP 和同一个重置 token。A 在一个最终被另一页替代的重置后挂起 B3 时，A 点重试仍会将 B3 计入新档。冷读从 120 XP 升至 240 XP。候选继续补修。',
     timeline: [
       { date: '2026-11-30', sha: '920c44d', title: '首个可玩版', state: '首版取样', kind: 'wait', note: 'B6 标定 55 / 73 正常，B8 仍进入光合装置，能错误授 120 XP。' },
       { date: '2026-11-30', sha: '4dbbd40', title: 'Round 1 · PR #1', state: '已合并', kind: 'wait', note: '独立泡泡式蒸腾计、实验证据、v2 进度、键盘与低图形路径。' },
@@ -319,6 +319,7 @@ export const agents = [
       { date: '2026-12-01', sha: '19a118d', title: 'Round 1 · 同底稿交错补测', state: '拦计分试点', kind: 'hold', note: '两次合法的存档边界调用各确认 120 XP。以同一时间戳交错读写后新开 store 只保留 B6 和 120 XP，另一 B3 奖励消失。' },
       { date: '2026-12-02', sha: 'd6d959c', title: 'Round 1.1 · PR #2 生产复验', state: '拦计分试点', kind: 'hold', note: '真实 Chrome 双标签定序，两项实操交错后均保留。另测常规页面操作，成功重置到 0 XP，旧标签页仅切换音效后冷读恢复 q1 和 450 XP，三个实操仍为空。' },
       { date: '2026-12-06', sha: '43c7d9d', url: solaraRepo + '/pull/3', title: 'v0002 · 重置边界独立复验', state: '退回，旧重试清除新进度', kind: 'hold', note: 'A 旧重置失败时 B 成功重置并重新完成 B6，冷读 120 XP。A 恢复后点 Retry Save，冷读进入世代 2 且为 0 XP。若 A 已写入边界但最后一步失败，同一 token 重试也擦除新 B6。' },
+      { date: '2026-12-07', sha: '325872b', url: solaraRepo + '/pull/3#issuecomment-7455258647', title: 'v0003 · 已挂起实验的边界复验', state: '退回，旧实验跨重置计分', kind: 'hold', note: '两种重置重试和新主动重置均通过。另一页确认新档后，旧失败重置关联的 B3 仍会在世代 1 同一 token 下计分。冷读出现 B3 与 B6 共 240 XP，期望仅 B6 和 120 XP。' },
     ],
     checks: [
       '19a118d 构建、11 个单测通过。生产主脚本同本地逐字节一致，生产 Chrome 套件六组通过。',
@@ -327,6 +328,8 @@ export const agents = [
       'd6d959c 构建、14 个单测通过，生产主脚本与该提交重建结果逐字节一致。生产 Chrome 套件六组通过，两组强制交错在新标签页各保留 240 XP，并保留 B8 记录。故障状态为 0 确认 XP，恢复后为 240 XP。',
       '43c7d9d 的类型检查、18 个单测、生产构建、差异检查及 7 组浏览器回归通过。原 810 XP 重置为 0 XP，旧标签页切换音效后仍为 0 XP。总控在真实 Chrome 标签中用单键可控故障触发 Reset Pending。单次失败后的正常重试清为世代 1 和 0 XP。另一页已重置或同一标记已落盘时，重试前后的冷读都从世代 1、B6、120 XP 回到世代 2、空记录、0 XP。',
       '另测生产普通操作，无需人工暂停写入。做完 B3、B6、B8 和 q1，开两个标签页共有 810 XP。A 点击 Reset progress 后为 0 XP，B 只切换音效，新开 C 只显示 q1 和 450 XP，三个实验均无记录。',
+      '325872b 锁定安装、类型检查、20 个单测、构建、差异检查及 8 组项目浏览器回归通过。真实 Chrome 双标签每次只对 A 一个键阻断写入。旧请求被替代和同一标记已提交两例，重试后都保留世代 1 同一 token、B6 与 120 XP；新主动重置仍能开启世代 2。',
+      '同一受控浏览器中，A 重置未提交时排队 B3，B 成功另建世代 1 并保存 B6。A 重试后冷读包含 B3、B6 和 240 XP。对照中 B 不重置，A 自己的边界成功提交时仅 B3 得 120 XP。',
     ],
     limits: '未检查每个旧实验的评分与方程。自然跨标签竞争频率与实体触屏表现仍待验证。',
     links: [
@@ -334,7 +337,8 @@ export const agents = [
       { name: 'Round 1.1 存档 PR #2', url: solaraRepo + '/pull/2' },
       { name: 'Round 1.1 浏览器回归', url: solaraRepo + '/blob/d6d959cbaf55e7405c2ec08cc14701f9d3b6816a/tests/e2e/round1.spec.mjs' },
       { name: '重置修复游戏 PR #3', url: solaraRepo + '/pull/3' },
-      { name: '候选重试实现', url: solaraRepo + '/blob/' + solaraResetRetry + '/src/state/progressStore.ts#L1182' },
+      { name: '候选挂起操作边界', url: solaraRepo + '/blob/' + solaraRetryQueue + '/src/state/progressStore.ts#L1170' },
+      { name: '开发者 v0003 交付', url: solaraRepo + '/pull/3#issuecomment-7455258647' },
       { name: '生产存档实现', url: solaraRepo + '/blob/d6d959cbaf55e7405c2ec08cc14701f9d3b6816a/src/state/progressStore.ts' },
     ],
   },

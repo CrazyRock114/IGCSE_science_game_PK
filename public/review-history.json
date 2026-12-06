@@ -4017,6 +4017,193 @@
           }
         }
       }
+    },
+    {
+      "id": "2026-12-07.1",
+      "date": "2026-12-07",
+      "review": {
+        "project": "solara",
+        "scope": "candidate",
+        "sha": "325872ba38495c91aa7dc299eac56656c431485e",
+        "note": "两种重置重试与新主动重置均通过。额外真实 Chrome 双标签故障实测：重置挂起后队列中的旧 B3 可在新档入账，冷读 120 → 240 XP，仍暂缓合并和计分，候选 72 分。"
+      },
+      "projects": {
+        "fieldwork": {
+          "live": {
+            "sha": "44a1eda3ea9799d5df6f90592a56778c1c14ff98",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "Round 3.1 已上线"
+          },
+          "candidate": {
+            "sha": "21f10122dbbf347f86f7dca73dd1a1038af8c95a",
+            "scores": [
+              9,
+              9,
+              9,
+              8,
+              9,
+              7,
+              9
+            ],
+            "label": "非计分彩排键盘回归 PR #2",
+            "gateBadge": "独立复验通过，待合并授权"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "讲义 PR #1 已合并。仅测试和说明的 PR #2 获独立通过，待授权 Agent 1 合并精确 HEAD",
+            "deploy": "Round 3.1 保持生产版本。PR #2 构建与基准的 49 个文件逐字节一致",
+            "pilot": "可安排非计分彩排。计分需教师批准与学校实体设备核验"
+          }
+        },
+        "catalyst": {
+          "live": {
+            "sha": "99bea7968d2f5103108e8ac4cc49712c20448aee",
+            "scores": [
+              8,
+              7,
+              6,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "80615ce6859b3c8f975f142cecda5e4e98c5fcd1",
+            "scores": [
+              8,
+              8,
+              7,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 1.1.1 热修复 PR #3",
+            "gateBadge": "旧档复验通过，待合并授权"
+          },
+          "reworks": 5,
+          "release": {
+            "merge": "游戏 PR #3 的 80615ce 旧档与浏览器复验通过，待授权 Claude 合并",
+            "deploy": "生产为 99bea79。热修复待 Agent 发版及总控线上复验",
+            "pilot": "Round 2 需通过热修复生产复验。计分另需教师和实体设备核验"
+          }
+        },
+        "veridia": {
+          "live": {
+            "sha": "08fc53b388054fcca8a5bd81aa6d8f606cf63131",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "Round 2 已上线"
+          },
+          "candidate": {
+            "sha": "bc6375bfe7f6a8f62eaf7b0142b5c5ec88a817ac",
+            "scores": [
+              8,
+              8,
+              8,
+              7,
+              8,
+              9,
+              9
+            ],
+            "label": "非计分演练讲义候选",
+            "gateBadge": "PR #3 待独立签核"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "PR #3 的 bc6375b 通过技术复验，待无作者冲突的评审者签核",
+            "deploy": "08fc53b 已上线，两轮技术复跑通过。早期 XP 分歧待对齐",
+            "pilot": "计分待独立签核、授课教师批准、实体设备与辅助技术验证"
+          }
+        },
+        "bay": {
+          "live": {
+            "sha": "b4819f651d6396028563fc0350674cde1276ea40",
+            "scores": [
+              5,
+              3,
+              3,
+              3,
+              7,
+              8,
+              5
+            ],
+            "label": "首版同等生产行为"
+          },
+          "candidate": {
+            "sha": "80f825bdc16c7b04813d4a61d4d5efe3c5e93303",
+            "scores": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 · PR #1 重置续修",
+            "gateBadge": "重置复验通过，待合并授权"
+          },
+          "reworks": 2,
+          "release": {
+            "merge": "游戏 PR #1 的 80f825b 独立复验通过，待授权 Agent 4 合并",
+            "deploy": "生产为 b4819f6。候选待发版和真实生产重置复验",
+            "pilot": "计分试点等线上验收与授课教师检查"
+          }
+        },
+        "solara": {
+          "live": {
+            "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.1 已上线"
+          },
+          "candidate": {
+            "sha": "325872ba38495c91aa7dc299eac56656c431485e",
+            "scores": [
+              7,
+              7,
+              6,
+              8,
+              7,
+              8,
+              8
+            ],
+            "label": "Round 1.2 · 重试续修 PR #3",
+            "gateBadge": "旧挂起实验可计入新档"
+          },
+          "reworks": 4,
+          "release": {
+            "merge": "PR #3 暂缓，旧挂起实验可在新档增加奖励",
+            "deploy": "生产为 d6d959c。补修旧队列边界后复验线上",
+            "pilot": "计分待完整重置与 XP 验收，另需教师核验课堂设备"
+          }
+        }
+      }
     }
   ]
 }

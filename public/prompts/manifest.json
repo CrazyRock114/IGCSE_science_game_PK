@@ -191,11 +191,11 @@
       },
       "prompt_url": "/prompts/releases/solara/v0003.txt",
       "sha256": "6245613bf1b6578872eeeb7f78cf516b9ee86108761cc01c5cbfad2726acae8a",
-      "revision": 5,
-      "state": "ready",
-      "state_reason": "Review complete",
+      "revision": 6,
+      "state": "hold",
+      "state_reason": "Delivered in game PR #3 at 325872ba38495c91aa7dc299eac56656c431485e. Both v0003 retry fixes passed. A lab queued behind a superseded reset can still enter the confirmed peer epoch and inflate cold progress from 120 to 240 XP. Awaiting review of the scoped v0004 follow-up.",
       "published_at": "2026-12-06T09:21:46.673Z",
-      "updated_at": "2026-12-06T09:21:46.673Z",
+      "updated_at": "2026-12-06T15:28:59.582Z",
       "approval": {
         "kind": "dual",
         "independent": {
