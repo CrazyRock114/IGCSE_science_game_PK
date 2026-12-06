@@ -1,25 +1,29 @@
 Project: solara
 Repository: mkey1588-glitch/IGCSE_Science_4NeonExtra
-Version: v0002
-Base SHA: d6d959cbaf55e7405c2ec08cc14701f9d3b6816a
+Version: v0003
+Base SHA: 43c7d9db2d12d3062cb49d0327b41cfabac5c12c
 
-# Solara Isle Round 1.2 — Keep an intentional reset durable across tabs
+# Solara Isle Round 1.2 follow-up — Make a reset retry apply at most once
 
-Start a small new PR from the pinned production main commit. Keep the improved event ledger, B8 potometer and fair-test evidence, keyboard routes, and the no-WebGL workbench. Focus on the profile reset boundary.
+Continue existing game PR #3 at the exact HEAD above. Keep main d6d959cbaf55e7405c2ec08cc14701f9d3b6816a as the prerequisite. Round 1.2 already keeps the original stale sound toggle from restoring q1 after a reset. The remaining blocker is a queued reset that clears a newer confirmed profile when retried.
 
-## Reproduce before editing
+## Reproduce using the candidate production build
 
-1. Use a disposable Chrome profile on one origin. Complete B3 at zero external salt. Complete B6 at 28 °C, 0.15% dissolved CO2 and 100% LED. For B8, record the baseline at 0.5 m/s and the second reading at 3 m/s, holding other variables fixed. The three lab records and the completed first quest q1 give 810 XP.
-2. Open tab B to that same profile. In tab A choose Reset progress and confirm. Check that A shows 0 XP and no lab or quest records remain on disk.
-3. Keep B open and use only its sound toggle. Open a cold third tab. At this SHA it shows q1 and 450 XP, while B3, B6 and B8 stay deleted. Record the XP and event IDs before reset, after reset, and after the stale preference write.
+1. In a fresh Chrome profile on one local origin, open tabs A and B. In A complete B6 at 28 °C, 0.15% dissolved CO2 and 100% LED. Confirm both tabs can load 120 XP and lab:B6 in the initial generation.
+2. In tab A only, temporarily make localStorage.setItem throw QuotaExceededError for solara-isle:v2:reset. Use Reset progress and confirm. A shows Reset Pending, and its old 120 XP is still durable. Keep A open.
+3. In B reset successfully and verify generation 1 and 0 XP. Then complete B6 again, obtaining 120 XP. A cold third tab shows generation 1, 120 XP and lab:B6.
+4. Restore A's storage and click its visible Retry Save. On the pinned candidate, the old reset is applied as generation 2. A new cold tab shows 0 XP and no lab:B6. The original pending reset predated both the verified reset and the new reward.
+5. Repeat with a separate profile. In A allow the reset marker to be written and throw only on the final solara-isle:v2:pref:started write. A shows pending, while the cold profile is already in generation 1. Reopen B, complete B6 and verify 120 XP. Restore A and retry. The candidate advances to generation 2 with the **same** reset token and clears the confirmed reward. This is a retry of a reset whose boundary had already committed.
 
 ## Scope and compatibility
 
-Treat a successful explicit reset as a durable boundary for progress and evidence. Stale in-memory snapshots, preference changes and old pending writes must be unable to restore older rewards or remove valid work earned after reset. Allow legitimate post-reset labs to earn credit once. Keep legitimate legacy imports and historical B8 credit readable before any intentional reset, with existing XP deduplication. Retain the successful distinct-event interleavings and honest pending status on storage failure. Review the reset result after a failed operation and after recovery. Limit changes to reset, replay, synchronization and their tests.
+Limit the change to reset identity, queued retries, durable replay and targeted tests. A retry must keep the identity and originating boundary of the original user action. If that identity is already committed, finish or reconcile it idempotently. If a different confirmed reset supersedes it, discard the older request or require an explicit new Reset progress confirmation. A retry must preserve both the new generation's records and its XP. Report the saved state honestly at the point the durable marker has committed.
 
-## Required regression and release gates
+Keep a failed standalone reset retryable. Keep a learner's later deliberate reset effective even after new work has been earned. Preserve event and evidence key compatibility, existing v1 and historical B8 import before reset, B3/B6 and B8/B6 240 XP interleavings, sound preferences, the B8 model, keyboard and no-WebGL routes. Keep normal rewards and deduplication.
 
-- Replay the exact browser path with two existing tabs and a cold third tab. Expect 0 XP, no q1 and no older B8 evidence after the stale sound toggle. After reload and a further preference change the cleared profile stays clear.
-- Cover a pre-reset pending operation retried late, both orderings around a legitimate post-reset lab, another same-reward attempt, and conversion of a legacy save with and without a confirmed reset. The valid new lab earns its expected XP once while the old records stay cleared. Check lab state, evidence, quest state and XP together.
-- Keep B3/B6 and B8/B6 forced overlap at 240 XP after cold load, failure/retry without inflated durable XP, the open-v1 compatibility path and B8 evidence gates. Run `npm test`, `npm run build`, `npm run test:e2e` and `git diff --check`. State where the browser result is measured and which cases are controlled storage fixtures.
-- Merge review requires valid post-reset credit and a durable cleared profile on the exact candidate. After deployment, fingerprint production assets and rerun the stale-sound path under a disposable profile. A scored classroom pilot can proceed only after production passes the reset and existing evidence gates and the teacher checks the classroom devices.
+## Regression and release
+
+- Add deterministic controller tests and a real browser regression for both reproductions. Separate the simulated per-tab write fault from actual UI actions and cold reload results. Check the reset identity, generation, XP, lab:B6, q1 and B8 evidence before and after the retry. Both cases must retain exactly 120 XP and lab:B6 in generation 1.
+- Keep positive controls for one failed reset with no intervening boundary, successful recovery, and a newly confirmed intentional reset after post-reset learning. Keep duplicate B6 idempotent. Re-run the original 810 XP to zero reset and stale sound toggle, the 240 XP interleavings, and the v1/B8 and fault-recovery checks.
+- Run locked install, npm run typecheck, npm test, npm run build, npm run test:e2e and git diff --check. Report exact game PR #3 HEAD, old and new cold snapshots, and which tests used controlled storage faults.
+- The exact updated PR must pass independent candidate replay before authorized merge. After deployment, fingerprint the canonical production build and replay both retry cases and the original stale-sound path independently. Scored classroom pilot approval follows the separate production and teacher device checks.

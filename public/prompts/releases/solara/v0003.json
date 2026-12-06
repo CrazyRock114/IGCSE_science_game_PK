@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "round": "Round 1.2 follow-up",
+  "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+  "base_sha": "43c7d9db2d12d3062cb49d0327b41cfabac5c12c",
+  "base_ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+    "pr": 3
+  },
+  "requires": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a"
+    }
+  ],
+  "risk": "high",
+  "risk_reason": "Idempotent reset and protection of verified post-reset XP",
+  "review_snapshot": "2026-12-06.2",
+  "review_scope": "candidate",
+  "release_gate": {
+    "merge": "PR #3 暂缓，旧重置重试会清除新的已确认进度",
+    "deploy": "d6d959c 仍为生产版。候选先修重置重试，再作生产复验",
+    "pilot": "暂缓计分。重置和 XP 门槛通过后由教师核验课堂设备"
+  },
+  "prompt_url": "/prompts/releases/solara/v0003.txt",
+  "sha256": "6245613bf1b6578872eeeb7f78cf516b9ee86108761cc01c5cbfad2726acae8a",
+  "published_at": "2026-12-06T09:21:46.673Z",
+  "approval": {
+    "kind": "dual",
+    "independent": {
+      "login": "mkey1588-glitch",
+      "pr": 7,
+      "review_id": 6208255689,
+      "head": "0fb1ebcd09e21728c5112ce98c8df8a83b41c5f1"
+    },
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "ed585f4e4091c44af2aed78126f12b9d7756cf5e4665a33b064fd1d4ac46d3f0"
+  }
+}

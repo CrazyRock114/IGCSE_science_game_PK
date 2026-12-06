@@ -164,44 +164,49 @@
       }
     },
     "solara": {
-      "version": 2,
-      "round": "Round 1.2 · Durable Profile Reset",
+      "version": 3,
+      "round": "Round 1.2 follow-up",
       "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
-      "base_sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a",
-      "base_ref": "refs/heads/main",
+      "base_sha": "43c7d9db2d12d3062cb49d0327b41cfabac5c12c",
+      "base_ref": "refs/heads/codex/igcse-prompts/solara/v0002",
       "target": {
-        "mode": "new_pr",
+        "mode": "existing_pr",
         "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
-        "pr": null
+        "pr": 3
       },
-      "requires": [],
+      "requires": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a"
+        }
+      ],
       "risk": "high",
-      "risk_reason": "Fix cross-tab resurrection of old quest credit after a confirmed reset",
-      "review_snapshot": "2026-12-02.3",
-      "review_scope": "live",
+      "risk_reason": "Idempotent reset and protection of verified post-reset XP",
+      "review_snapshot": "2026-12-06.2",
+      "review_scope": "candidate",
       "release_gate": {
-        "merge": "PR #2 已合并，重置修复待下一份候选",
-        "deploy": "d6d959c 已在生产，常规交错修复通过",
-        "pilot": "重置后复活旧任务与 XP，计分暂缓"
+        "merge": "PR #3 暂缓，旧重置重试会清除新的已确认进度",
+        "deploy": "d6d959c 仍为生产版。候选先修重置重试，再作生产复验",
+        "pilot": "暂缓计分。重置和 XP 门槛通过后由教师核验课堂设备"
       },
-      "prompt_url": "/prompts/releases/solara/v0002.txt",
-      "sha256": "e10502533d10067a43aba2bde0f2caba1f54f768f2540f822288094795d7524d",
-      "revision": 4,
-      "state": "hold",
-      "state_reason": "Delivered in game PR #3 at 43c7d9db2d12d3062cb49d0327b41cfabac5c12c. A queued or already-committed reset can delete confirmed post-reset B6 on Retry Save. The v0003 follow-up requires independent review.",
-      "published_at": "2026-12-05T17:04:49.041Z",
-      "updated_at": "2026-12-06T02:08:55.140Z",
+      "prompt_url": "/prompts/releases/solara/v0003.txt",
+      "sha256": "6245613bf1b6578872eeeb7f78cf516b9ee86108761cc01c5cbfad2726acae8a",
+      "revision": 5,
+      "state": "ready",
+      "state_reason": "Review complete",
+      "published_at": "2026-12-06T09:21:46.673Z",
+      "updated_at": "2026-12-06T09:21:46.673Z",
       "approval": {
         "kind": "dual",
         "independent": {
           "login": "mkey1588-glitch",
-          "pr": 3,
-          "review_id": 6204483866,
-          "head": "cebeb87a5e89a02c0670c1501b6e5fd824b31cba"
+          "pr": 7,
+          "review_id": 6208255689,
+          "head": "0fb1ebcd09e21728c5112ce98c8df8a83b41c5f1"
         },
         "primary": "CrazyRock114",
         "published_by": "CrazyRock114",
-        "draft_sha256": "fa43d34762b0249941be84298e9d804928efe1a9f343aedb776fe6f0c0f1411d"
+        "draft_sha256": "ed585f4e4091c44af2aed78126f12b9d7756cf5e4665a33b064fd1d4ac46d3f0"
       }
     }
   }
