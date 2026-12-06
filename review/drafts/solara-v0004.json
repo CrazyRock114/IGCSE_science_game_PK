@@ -1,0 +1,34 @@
+{
+  "project": "solara",
+  "author": "CrazyRock114",
+  "task": {
+    "version": 4,
+    "round": "Round 1.2 queued lab follow-up",
+    "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+    "base_sha": "325872ba38495c91aa7dc299eac56656c431485e",
+    "base_ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+    "target": {
+      "mode": "existing_pr",
+      "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+      "pr": 3
+    },
+    "requires": [
+      {
+        "ref": "refs/heads/main",
+        "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a"
+      }
+    ],
+    "risk": "high",
+    "risk_reason": "Stale pending lab evidence can inflate confirmed post-reset progress",
+    "review_snapshot": "2026-12-07.1",
+    "review_scope": "candidate",
+    "release_gate": {
+      "merge": "PR #3 暂缓，旧挂起实验可在新档增加奖励",
+      "deploy": "生产为 d6d959c。补修旧队列边界后复验线上",
+      "pilot": "计分待完整重置与 XP 验收，另需教师核验课堂设备"
+    },
+    "prompt_url": "/prompts/releases/solara/v0004.txt",
+    "sha256": "a6193b8d3140e8cb1b996045692065d745676dd96cd98e66a3a0a29de1177717"
+  },
+  "body": "Project: solara\nRepository: mkey1588-glitch/IGCSE_Science_4NeonExtra\nVersion: v0004\nBase SHA: 325872ba38495c91aa7dc299eac56656c431485e\n\n# Solara Isle Round 1.2 follow-up — Keep queued labs within their reset boundary\n\nContinue game PR #3 at the exact HEAD above. Keep main d6d959cbaf55e7405c2ec08cc14701f9d3b6816a as the prerequisite. The two v0003 reset retry cases now preserve the confirmed profile. Close the remaining case in which a lab queued behind an uncommitted reset is later credited to a different reset.\n\n## Reproduce on the pinned candidate\n\n1. Build the candidate and open two tabs, A and B, on one loopback origin in a disposable Chrome profile. Complete B6 in A at 28 °C, 0.15% dissolved CO2 and 100% LED. Both tabs can cold-load epoch 0, 120 XP and lab:B6.\n2. In A only, make Storage.prototype.setItem throw QuotaExceededError for solara-isle:v2:reset. Use the visible Reset progress action and confirm. Keep A open with Retry Save available. While the reset is pending, enter B3 and set external seawater salt concentration to zero. The lab shows pending and A offers Retry Save (2). A cold third tab still loads epoch 0 and 120 XP from B6 alone.\n3. In B, use and confirm Reset progress. Complete B6 again. A cold page now shows actual epoch 1, 120 XP, and only lab:B6. Record the durable reset token and verify B3 has no record.\n4. Restore A's write method and click Retry Save. The pinned candidate correctly discards A's reset. It still writes A's queued B3 into B's epoch 1. A new cold page shows the same token, both lab:B3 and lab:B6, and 240 XP. Neither an epoch change nor a second reset is required to trigger the stale award.\n5. Use a separate profile for the positive control. Perform steps 1 and 2, leave B inactive, then restore A and retry. A's own reset commits once and its associated queued B3 is valid. Cold-load epoch 1, exactly 120 XP and lab:B3, with the original B6 cleared.\n\n## Scope and compatibility\n\nLimit changes to the identity and scope of pending progress, retry replay, status feedback and targeted tests. A pending action that depends on an uncommitted reset may commit to the boundary established by that exact reset intent. The ordinal epoch alone is insufficient because two different intents can preview the same next epoch. If a peer's confirmed reset supersedes the pending intent, discard the dependent old lab, evidence and rewards. Preserve new B's durable profile and distinguish discarded work from saved progress in feedback.\n\nKeep the two v0003 fixes for a superseded reset and for an already committed token whose final preference write failed. Preserve later explicitly confirmed resets, valid post-reset reward deduplication, ordinary 240 XP overlap interleavings, v1 and historical B8 imports before reset, and sound, keyboard and no-WebGL behavior. Retain existing storage key compatibility and normal rewards. A fresh B3 completed after the active reset remains valid and awards its normal XP once.\n\n## Regression and release\n\n- Add deterministic controller coverage and a two-tab Chrome replay with the actual Reset progress, B3, B6 and Retry Save controls and a cold third page. Describe the isolated per-tab write fault. Verify active token, epoch, event IDs, B8 evidence, q1 and XP. After A's retry, the negative case must still have epoch 1, the same token, only lab:B6, and 120 XP.\n- Keep the positive control where A's own reset actually commits and its dependent B3 earns 120 XP once. Include retry idempotence and a fresh B3 workbench action after the confirmed peer reset. A subsequent valid B3 can bring the peer profile to 240 XP through new work.\n- Retain both v0003 reset retry paths, deliberate new resets, reversible storage failure, old audio toggle, legacy import, keyboard/narrow-screen and all existing evidence tests. Run locked install, npm run typecheck, npm test, npm run build, npm run test:e2e and git diff --check. Report full PR #3 HEAD, browser environment and exact cold snapshots.\n- Merge review requires independent replay of this negative case and both positive controls at the exact updated HEAD. After authorized deployment, fingerprint the canonical production assets and rerun the pending-lab and reset-retry cases with a disposable profile. Scored classroom approval follows the separate production and teacher device checks.\n"
+}
