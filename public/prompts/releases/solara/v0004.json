@@ -1,0 +1,42 @@
+{
+  "version": 4,
+  "round": "Round 1.2 queued lab follow-up",
+  "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+  "base_sha": "325872ba38495c91aa7dc299eac56656c431485e",
+  "base_ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+  "target": {
+    "mode": "existing_pr",
+    "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+    "pr": 3
+  },
+  "requires": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a"
+    }
+  ],
+  "risk": "high",
+  "risk_reason": "Stale pending lab evidence can inflate confirmed post-reset progress",
+  "review_snapshot": "2026-12-07.1",
+  "review_scope": "candidate",
+  "release_gate": {
+    "merge": "PR #3 暂缓，旧挂起实验可在新档增加奖励",
+    "deploy": "生产为 d6d959c。补修旧队列边界后复验线上",
+    "pilot": "计分待完整重置与 XP 验收，另需教师核验课堂设备"
+  },
+  "prompt_url": "/prompts/releases/solara/v0004.txt",
+  "sha256": "a6193b8d3140e8cb1b996045692065d745676dd96cd98e66a3a0a29de1177717",
+  "published_at": "2026-12-06T21:29:27.362Z",
+  "approval": {
+    "kind": "dual",
+    "independent": {
+      "login": "mkey1588-glitch",
+      "pr": 8,
+      "review_id": 6213202318,
+      "head": "63dbf247da4ea325dc4e5a2f615f3fdf5924613a"
+    },
+    "primary": "CrazyRock114",
+    "published_by": "CrazyRock114",
+    "draft_sha256": "74aa667576ac70448af9b4ea56fb813382b7a457c7e52eb9bb0e588c556395da"
+  }
+}
