@@ -64,11 +64,11 @@
       },
       "prompt_url": "/prompts/releases/catalyst/v0003.txt",
       "sha256": "0a88579dc8dc671b76b2ae9b60aeb875e249176c2dc8917322010b6bd60cc20a",
-      "revision": 8,
-      "state": "ready",
-      "state_reason": "Review complete",
+      "revision": 9,
+      "state": "hold",
+      "state_reason": "Delivered in game PR #3 at 80615ce6859b3c8f975f142cecda5e4e98c5fcd1. Candidate legacy evidence and browser QA passed. Awaiting authorized merge, deployment and independent production replay before Round 2.",
       "published_at": "2026-12-05T17:04:55.817Z",
-      "updated_at": "2026-12-05T17:04:55.817Z",
+      "updated_at": "2026-12-06T02:11:48.234Z",
       "approval": {
         "kind": "dual",
         "independent": {
@@ -145,11 +145,11 @@
       },
       "prompt_url": "/prompts/releases/bay/v0002.txt",
       "sha256": "1090342cb4e62ba6cd7b23c14ec41083f750223ed08b3c33b31b0a25bb39ab5f",
-      "revision": 3,
-      "state": "ready",
-      "state_reason": "Review complete",
+      "revision": 4,
+      "state": "hold",
+      "state_reason": "Delivered in game PR #1 at 80f825bdc16c7b04813d4a61d4d5efe3c5e93303. Independent candidate reset and ordinary overlap QA passed. Awaiting authorized merge, deployment and independent production replay.",
       "published_at": "2026-12-05T17:04:42.806Z",
-      "updated_at": "2026-12-05T17:04:42.806Z",
+      "updated_at": "2026-12-06T02:11:48.446Z",
       "approval": {
         "kind": "dual",
         "independent": {
@@ -186,11 +186,11 @@
       },
       "prompt_url": "/prompts/releases/solara/v0002.txt",
       "sha256": "e10502533d10067a43aba2bde0f2caba1f54f768f2540f822288094795d7524d",
-      "revision": 3,
-      "state": "ready",
-      "state_reason": "Review complete",
+      "revision": 4,
+      "state": "hold",
+      "state_reason": "Delivered in game PR #3 at 43c7d9db2d12d3062cb49d0327b41cfabac5c12c. A queued or already-committed reset can delete confirmed post-reset B6 on Retry Save. The v0003 follow-up requires independent review.",
       "published_at": "2026-12-05T17:04:49.041Z",
-      "updated_at": "2026-12-05T17:04:49.041Z",
+      "updated_at": "2026-12-06T02:08:55.140Z",
       "approval": {
         "kind": "dual",
         "independent": {
