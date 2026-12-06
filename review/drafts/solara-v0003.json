@@ -1,0 +1,34 @@
+{
+  "project": "solara",
+  "author": "CrazyRock114",
+  "task": {
+    "version": 3,
+    "round": "Round 1.2 follow-up",
+    "repo": "mkey1588-glitch/IGCSE_Science_4NeonExtra",
+    "base_sha": "43c7d9db2d12d3062cb49d0327b41cfabac5c12c",
+    "base_ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+    "target": {
+      "mode": "existing_pr",
+      "ref": "refs/heads/codex/igcse-prompts/solara/v0002",
+      "pr": 3
+    },
+    "requires": [
+      {
+        "ref": "refs/heads/main",
+        "sha": "d6d959cbaf55e7405c2ec08cc14701f9d3b6816a"
+      }
+    ],
+    "risk": "high",
+    "risk_reason": "Idempotent reset and protection of verified post-reset XP",
+    "review_snapshot": "2026-12-06.2",
+    "review_scope": "candidate",
+    "release_gate": {
+      "merge": "PR #3 暂缓，旧重置重试会清除新的已确认进度",
+      "deploy": "d6d959c 仍为生产版。候选先修重置重试，再作生产复验",
+      "pilot": "暂缓计分。重置和 XP 门槛通过后由教师核验课堂设备"
+    },
+    "prompt_url": "/prompts/releases/solara/v0003.txt",
+    "sha256": "6245613bf1b6578872eeeb7f78cf516b9ee86108761cc01c5cbfad2726acae8a"
+  },
+  "body": "Project: solara\nRepository: mkey1588-glitch/IGCSE_Science_4NeonExtra\nVersion: v0003\nBase SHA: 43c7d9db2d12d3062cb49d0327b41cfabac5c12c\n\n# Solara Isle Round 1.2 follow-up — Make a reset retry apply at most once\n\nContinue existing game PR #3 at the exact HEAD above. Keep main d6d959cbaf55e7405c2ec08cc14701f9d3b6816a as the prerequisite. Round 1.2 already keeps the original stale sound toggle from restoring q1 after a reset. The remaining blocker is a queued reset that clears a newer confirmed profile when retried.\n\n## Reproduce using the candidate production build\n\n1. In a fresh Chrome profile on one local origin, open tabs A and B. In A complete B6 at 28 °C, 0.15% dissolved CO2 and 100% LED. Confirm both tabs can load 120 XP and lab:B6 in the initial generation.\n2. In tab A only, temporarily make localStorage.setItem throw QuotaExceededError for solara-isle:v2:reset. Use Reset progress and confirm. A shows Reset Pending, and its old 120 XP is still durable. Keep A open.\n3. In B reset successfully and verify generation 1 and 0 XP. Then complete B6 again, obtaining 120 XP. A cold third tab shows generation 1, 120 XP and lab:B6.\n4. Restore A's storage and click its visible Retry Save. On the pinned candidate, the old reset is applied as generation 2. A new cold tab shows 0 XP and no lab:B6. The original pending reset predated both the verified reset and the new reward.\n5. Repeat with a separate profile. In A allow the reset marker to be written and throw only on the final solara-isle:v2:pref:started write. A shows pending, while the cold profile is already in generation 1. Reopen B, complete B6 and verify 120 XP. Restore A and retry. The candidate advances to generation 2 with the **same** reset token and clears the confirmed reward. This is a retry of a reset whose boundary had already committed.\n\n## Scope and compatibility\n\nLimit the change to reset identity, queued retries, durable replay and targeted tests. A retry must keep the identity and originating boundary of the original user action. If that identity is already committed, finish or reconcile it idempotently. If a different confirmed reset supersedes it, discard the older request or require an explicit new Reset progress confirmation. A retry must preserve both the new generation's records and its XP. Report the saved state honestly at the point the durable marker has committed.\n\nKeep a failed standalone reset retryable. Keep a learner's later deliberate reset effective even after new work has been earned. Preserve event and evidence key compatibility, existing v1 and historical B8 import before reset, B3/B6 and B8/B6 240 XP interleavings, sound preferences, the B8 model, keyboard and no-WebGL routes. Keep normal rewards and deduplication.\n\n## Regression and release\n\n- Add deterministic controller tests and a real browser regression for both reproductions. Separate the simulated per-tab write fault from actual UI actions and cold reload results. Check the reset identity, generation, XP, lab:B6, q1 and B8 evidence before and after the retry. Both cases must retain exactly 120 XP and lab:B6 in generation 1.\n- Keep positive controls for one failed reset with no intervening boundary, successful recovery, and a newly confirmed intentional reset after post-reset learning. Keep duplicate B6 idempotent. Re-run the original 810 XP to zero reset and stale sound toggle, the 240 XP interleavings, and the v1/B8 and fault-recovery checks.\n- Run locked install, npm run typecheck, npm test, npm run build, npm run test:e2e and git diff --check. Report exact game PR #3 HEAD, old and new cold snapshots, and which tests used controlled storage faults.\n- The exact updated PR must pass independent candidate replay before authorized merge. After deployment, fingerprint the canonical production build and replay both retry cases and the original stale-sound path independently. Scored classroom pilot approval follows the separate production and teacher device checks.\n"
+}
